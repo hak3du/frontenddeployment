@@ -333,6 +333,22 @@ footer{background:var(--surface);border-color:var(--edge)}
 .hero-stage .stage-image:not(.is-active):after{opacity:.7}
 @media(max-width:640px){.hero-cinematic .hero-bg-slide.is-active{opacity:.48}.hero-stage .stage-image.is-active{left:10%;width:80%;height:72%;top:13%}}
 @media(prefers-reduced-motion:reduce){.hero-cinematic .hero-bg-slide,.hero-stage .stage-image{transition:none!important;transform:none!important}}
+
+/* Selectable scenes and tactile 3D typography. */
+.hero-image-picker{position:absolute;z-index:15;left:3%;bottom:35px;display:flex;align-items:center;gap:8px;padding:8px;border:1px solid rgba(145,190,204,.25);background:rgba(3,9,15,.72);backdrop-filter:blur(16px);box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.picker-label{padding:0 10px;color:#9bb3bd;font:8px var(--mono);letter-spacing:.16em;white-space:nowrap}
+.hero-scene-btn{width:104px;display:grid;grid-template-rows:43px auto;gap:5px;padding:4px;border:1px solid rgba(145,190,204,.16);background:rgba(255,255,255,.025);color:#b8cbd2;cursor:pointer;text-align:left;transition:border-color .25s,background .25s,transform .25s}
+.hero-scene-btn img{width:100%;height:43px;object-fit:cover;filter:saturate(.65);opacity:.7;transition:filter .25s,opacity .25s}
+.hero-scene-btn span{font:7px var(--mono);letter-spacing:.12em;padding:0 3px 2px}
+.hero-scene-btn:hover,.hero-scene-btn:focus-visible{border-color:rgba(125,233,242,.7);transform:translateY(-3px);outline:none}
+.hero-scene-btn.is-active{border-color:#82dce5;background:rgba(91,208,220,.12);box-shadow:0 0 22px rgba(91,208,220,.12)}
+.hero-scene-btn.is-active img{filter:saturate(1);opacity:1}
+.hero-cinematic .hero-3d-title{perspective:900px;transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--title-rx,0deg)) rotateY(var(--title-ry,0deg));transform-origin:35% 55%;transition:transform .18s ease-out;will-change:transform}
+.hero-cinematic .hero-word{display:inline-block;position:relative;transform:translate3d(var(--word-x,0px),var(--word-y,0px),var(--word-z,0px)) rotateX(var(--word-rx,0deg)) rotateY(var(--word-ry,0deg));transform-style:preserve-3d;transition:transform .2s cubic-bezier(.2,.8,.2,1),text-shadow .3s; text-shadow:0 1px 0 rgba(255,255,255,.13),0 3px 0 rgba(5,18,26,.8),0 10px 24px rgba(0,0,0,.45)}
+.hero-cinematic .hero-word:after{content:attr(data-word);position:absolute;inset:0;z-index:-1;color:rgba(77,201,216,.17);transform:translate3d(0,5px,-18px);filter:blur(1px);pointer-events:none}
+.hero-cinematic .hero-copy:hover .hero-word{text-shadow:0 1px 0 rgba(255,255,255,.2),0 4px 0 rgba(4,17,24,.9),0 14px 34px rgba(0,0,0,.56),0 0 26px rgba(88,210,225,.12)}
+@media(max-width:640px){.hero-image-picker{left:50%;bottom:28px;transform:translateX(-50%);gap:4px;padding:5px;width:max-content;max-width:96%}.picker-label{display:none}.hero-scene-btn{width:88px;grid-template-rows:34px auto}.hero-scene-btn img{height:34px}.hero-cinematic .hero-3d-title{transform:none!important}.hero-cinematic .hero-word{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.hero-cinematic .hero-3d-title,.hero-cinematic .hero-word,.hero-scene-btn{transition:none!important}}
 </style>
 </head>
 <body>
@@ -351,7 +367,7 @@ footer{background:var(--surface);border-color:var(--edge)}
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <div class="eyebrow">Adaptive Hashing Encryption <span class="eyebrow-slash">/</span> Cryptographic research</div>
-      <h1>MAKE<br>CRYPTOGRAPHY<br><span class="outline">VISIBLE.</span></h1>
+      <h1 class="hero-3d-title" aria-label="Make cryptography visible"><span class="hero-word" data-depth="1">MAKE</span><br><span class="hero-word" data-depth="1.5">CRYPTOGRAPHY</span><br><span class="outline hero-word" data-depth="2">VISIBLE.</span></h1>
       <p>AHE is an experimental encryption research project exploring an inspectable workflow across key derivation, post-quantum components and authenticated encryption.</p>
       <div class="hero-actions">
         <a class="btn primary" href="#experience">Explore the system <b>↗</b></a>
@@ -378,6 +394,12 @@ footer{background:var(--surface);border-color:var(--edge)}
       <div class="stage-label stage-label-top"><i></i><span>POST-QUANTUM<br>KEY MATERIAL</span></div>
       <div class="stage-label stage-label-bottom"><i></i><span>AUTHENTICATED<br>DATA PATH</span></div>
       <div class="stage-caption"><span>01 / SYSTEM LANDSCAPE</span><span>CONCEPTUAL VISUALISATION</span></div>
+      <div class="hero-image-picker" role="group" aria-label="Choose hero background">
+        <span class="picker-label">SCENE SELECT</span>
+        <button class="hero-scene-btn is-active" type="button" data-scene="0" aria-label="Show Earth from orbit" aria-pressed="true"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=180&amp;q=70" alt=""><span>01 / ORBIT</span></button>
+        <button class="hero-scene-btn" type="button" data-scene="1" aria-label="Show circuit board" aria-pressed="false"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=180&amp;q=70" alt=""><span>02 / CIRCUIT</span></button>
+        <button class="hero-scene-btn" type="button" data-scene="2" aria-label="Show data centre" aria-pressed="false"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=180&amp;q=70" alt=""><span>03 / INFRA</span></button>
+      </div>
     </div>
   </div>
   <div class="hero-bottomline"><span>RESEARCH / 001</span><span>INSPECT THE WORKFLOW <b>↓</b></span><span>PRETORIA · SOUTH AFRICA</span></div>
@@ -464,19 +486,34 @@ footer{background:var(--surface);border-color:var(--edge)}
 const themeBtn=$("themeBtn");
 const heroSlides=[...document.querySelectorAll(".hero-bg-slide")];
 const heroPanels=[...document.querySelectorAll(".hero-stage .stage-image")];
+const heroSceneButtons=[...document.querySelectorAll(".hero-scene-btn")];
 if(heroSlides.length===heroPanels.length&&heroSlides.length){
- let heroFrame=0;
+ let heroFrame=0,heroTimer=null;
  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const showHeroFrame=i=>{
   heroFrame=(i+heroSlides.length)%heroSlides.length;
   heroSlides.forEach((el,n)=>el.classList.toggle("is-active",n===heroFrame));
   heroPanels.forEach((el,n)=>el.classList.toggle("is-active",n===heroFrame));
+  heroSceneButtons.forEach((el,n)=>{el.classList.toggle("is-active",n===heroFrame);el.setAttribute("aria-pressed",String(n===heroFrame));});
  };
+ const startHeroCycle=()=>{clearInterval(heroTimer);if(!reducedMotion&&!document.hidden)heroTimer=setInterval(()=>showHeroFrame(heroFrame+1),6800);};
  showHeroFrame(0);
- if(!reducedMotion){
-  let heroTimer=setInterval(()=>showHeroFrame(heroFrame+1),6800);
-  document.addEventListener("visibilitychange",()=>{clearInterval(heroTimer);if(!document.hidden)heroTimer=setInterval(()=>showHeroFrame(heroFrame+1),6800);});
- }
+ heroSceneButtons.forEach(btn=>btn.addEventListener("click",()=>{showHeroFrame(Number(btn.dataset.scene));startHeroCycle();}));
+ startHeroCycle();
+ document.addEventListener("visibilitychange",startHeroCycle);
+}
+const heroCopy=document.querySelector(".hero-copy"),heroTitle=document.querySelector(".hero-3d-title");
+if(heroCopy&&heroTitle&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+ const words=[...heroTitle.querySelectorAll(".hero-word")];
+ words.forEach(w=>w.dataset.word=w.textContent);
+ heroCopy.addEventListener("pointermove",e=>{
+  if(e.pointerType==="touch")return;
+  const r=heroCopy.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  heroTitle.style.setProperty("--title-rx",(-y*5).toFixed(2)+"deg");
+  heroTitle.style.setProperty("--title-ry",(x*7).toFixed(2)+"deg");
+  words.forEach((w,i)=>{const d=Number(w.dataset.depth)||1;w.style.setProperty("--word-x",(x*5*d).toFixed(1)+"px");w.style.setProperty("--word-y",(y*4*d).toFixed(1)+"px");w.style.setProperty("--word-z",(14*d).toFixed(1)+"px");w.style.setProperty("--word-rx",(-y*2*d).toFixed(2)+"deg");w.style.setProperty("--word-ry",(x*3*d).toFixed(2)+"deg");});
+ });
+ heroCopy.addEventListener("pointerleave",()=>{heroTitle.style.setProperty("--title-rx","0deg");heroTitle.style.setProperty("--title-ry","0deg");words.forEach(w=>["x","y","z","rx","ry"].forEach(k=>w.style.setProperty("--word-"+k,k==="z"?"0px":"0"+(k==="rx"||k==="ry"?"deg":"px"))));});
 }
 function setTheme(mode){
  const light=mode==="light";
