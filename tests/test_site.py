@@ -31,11 +31,8 @@ class SiteContractTests(unittest.TestCase):
         cls.parser = SiteParser()
         cls.parser.feed(cls.html)
 
-    def test_required_sections_exist(self):
-        required = {
-            "top", "experience", "field-notes", "archive",
-            "architecture", "lab", "research", "references",
-        }
+    def test_required_workspace_sections_exist(self):
+        required = {"top", "work", "library", "assurance", "api", "references", "projectGrid"}
         self.assertTrue(required.issubset(set(self.parser.ids)))
 
     def test_ids_are_unique(self):
@@ -53,21 +50,34 @@ class SiteContractTests(unittest.TestCase):
         ]
         self.assertEqual([], unsafe, f"External links missing noopener/noreferrer: {unsafe}")
 
-    def test_research_sources_are_present(self):
-        for marker in (
-            "FIPS 203", "FIPS 204", "FIPS 205", "SP 800-227",
-            "IR 8547", "SP 800-38D", "RFC 5869",
-            "Understanding Cryptography", "Introduction to Modern Cryptography",
-        ):
-            with self.subTest(reference=marker):
+    def test_layered_glass_workspace_is_present(self):
+        for marker in ("glass-stage", "dossier", "float-card", "backdrop-filter", "projectSearch"):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, self.html)
+
+    def test_featured_projects_and_repositories_are_present(self):
+        for marker in ("Adaptive Hashing Encryption", "Zero Trust Policy as Code",
+                       "Quantum Launchpad", "DLLScope", "BetterYouTube",
+                       "github.com/hak3du/AHE_SDK",
+                       "github.com/hak3du/zero-trust-policy-as-code",
+                       "github.com/hak3du/workspace"):
+            with self.subTest(marker=marker):
                 self.assertIn(marker, self.html)
 
     def test_api_lab_is_explicitly_prototype_only(self):
         self.assertIn("trycloudflare.com", self.html)
-        self.assertIn("temporary", self.html.lower())
-        self.assertIn("synthetic test data only", self.html.lower())
+        self.assertIn("temporary development tunnel", self.html.lower())
+        self.assertIn("synthetic data", self.html.lower())
         self.assertIn('id="checkApiBtn"', self.html)
         self.assertIn('id="apiBaseUrl"', self.html)
+        self.assertIn('fetch(base+"/health"', self.html)
+        self.assertIn('post("/encrypt"', self.html)
+        self.assertIn('post("/decrypt"', self.html)
+
+    def test_research_sources_are_present(self):
+        for marker in ("FIPS 203", "FIPS 204", "FIPS 205", "SP 800-227", "SP 800-38D", "RFC 5869"):
+            with self.subTest(reference=marker):
+                self.assertIn(marker, self.html)
 
     def test_unsupported_security_marketing_claims_are_absent(self):
         for claim in ("military-grade", "100,000 ops/sec", "virtually unbreakable"):
