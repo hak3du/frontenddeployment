@@ -98,13 +98,16 @@ main{padding-top:70px}
 @media(max-width:720px){.hero-actions .uiverse-strange-button,.hero-actions .uiverse-glass-wrap,.hero-actions .uiverse-glass-button{width:180px;height:48px;min-width:180px;min-height:48px;max-width:180px;flex-basis:180px}}
 @media(prefers-reduced-motion:reduce){.hero-actions .uiverse-strange-button:before,.hero-actions .uiverse-strange-button:after,.hero-actions .uiverse-glass-button:after{animation:none}}
 
-/* From Uiverse.io by cssbuttons-io - https://uiverse.io/cssbuttons-io/funny-dog-69
-   MIT License, Copyright (c) cssbuttons-io (cssbuttons.io) */
-/* Navigation-only adaptation: preserve menu geometry; activate the glow on hover/focus. */
-.header .nav a{--nav-glow-color:rgb(217,176,255);--nav-glow-spread:rgba(191,123,255,.781);--nav-btn-color:rgb(100,61,136);position:relative;isolation:isolate;border:1px solid transparent;border-radius:8px;padding:9px 11px;transition:color .3s,background-color .3s,border-color .3s,box-shadow .3s,text-shadow .3s}
-.header .nav a:after{pointer-events:none;content:"";position:absolute;z-index:-1;top:120%;left:0;height:100%;width:100%;background-color:var(--nav-glow-spread);filter:blur(2em);opacity:0;transform:perspective(1.5em) rotateX(35deg) scale(1,.6);transition:opacity .3s}
-.header .nav a:hover,.header .nav a:focus-visible{color:var(--nav-btn-color);background-color:var(--nav-glow-color);border-color:var(--nav-glow-color);box-shadow:0 0 1em .25em var(--nav-glow-color),0 0 4em 1em var(--nav-glow-spread),inset 0 0 .75em .25em var(--nav-glow-color);text-shadow:0 0 .5em var(--nav-glow-color);outline:none}
-.header .nav a:hover:after,.header .nav a:focus-visible:after{opacity:.7}
+/* Corporate navigation palette: restrained slate, steel, sage and champagne; no neon glow. */
+.header .nav a{--nav-accent:#aebbc4;--nav-wash:rgba(116,139,154,.15);position:relative;border:1px solid transparent;border-radius:8px;padding:9px 11px;color:#c3c8c6;transition:color .3s,background-color .3s,border-color .3s,box-shadow .3s}
+.header .nav a:nth-child(1){--nav-accent:#aebbc4;--nav-wash:rgba(116,139,154,.16)}
+.header .nav a:nth-child(2){--nav-accent:#b7c5b4;--nav-wash:rgba(126,151,124,.16)}
+.header .nav a:nth-child(3){--nav-accent:#c5ad83;--nav-wash:rgba(197,173,131,.16)}
+.header .nav a:nth-child(4){--nav-accent:#a9bac8;--nav-wash:rgba(115,143,166,.16)}
+.header .nav a:nth-child(5){--nav-accent:#9fc4bd;--nav-wash:rgba(105,157,148,.16)}
+.header .nav a:nth-child(6){--nav-accent:#c4c0b5;--nav-wash:rgba(167,161,145,.15)}
+.header .nav a:nth-child(7){--nav-accent:#d3c09b;--nav-wash:rgba(197,173,131,.18)}
+.header .nav a:hover,.header .nav a:focus-visible{color:var(--nav-accent);background:var(--nav-wash);border-color:color-mix(in srgb,var(--nav-accent) 48%,transparent);box-shadow:inset 0 0 0 1px rgba(255,255,255,.025),0 5px 18px rgba(0,0,0,.16);outline:none}
 @media(max-width:720px){.header .nav a{padding:13px 10px}}
 
 
