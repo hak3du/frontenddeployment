@@ -119,6 +119,86 @@ h1{color:#fff}h1 span{-webkit-text-stroke:1px rgba(245,249,255,.95);color:transp
 @media(max-width:900px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:220px}.gallery-heading{align-items:start;flex-direction:column;gap:12px}}
 @media(max-width:600px){.media-gallery{padding:52px 0 58px}.gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:185px;gap:8px}.gallery-tile{border-radius:3px}.gallery-caption{left:11px;right:9px;bottom:12px}.gallery-caption strong{font-size:15px}.gallery-caption em{font-size:9px}.gallery-caption small{font-size:7px}.gallery-open{display:none}.gallery-note{font-size:7px}.gallery-lightbox{padding:10px}}
 
+
+/* FULL-BLEED PRODUCTION PRESENTATION / accessible contrast */
+:root{--text:#fff;--muted:#e0e7ef;--soft:#bdc9d6;--cyan:#c9e9f5;--amber:#e8d1a6}
+html{font-size:17px}
+body{color:#fff;background:#070d16;font-size:16px;line-height:1.75}
+.wrap{width:min(1480px,calc(100% - 80px))}
+.topbar{padding:16px 0;background:rgba(5,10,18,.96);border-bottom:1px solid rgba(220,234,246,.2)}
+.brand{font-size:13px;color:#fff}.brand small{font-size:10px;color:#d1dbe5}
+.nav{gap:clamp(14px,2vw,30px)}.nav a{font-size:12px;color:#f0f4f8;letter-spacing:.08em}
+.nav .nav-cta{padding:11px 15px;border-color:#d7c49f;color:#f2dfba}
+main{padding-top:70px}
+.hero{width:100vw;max-width:none;margin-left:calc(50% - 50vw);min-height:calc(100svh - 70px);padding:clamp(60px,8vh,110px) 0;overflow:hidden;background:#07101b}
+.hero:before{inset:0;background:linear-gradient(90deg,rgba(4,10,18,.96) 0%,rgba(4,10,18,.86) 35%,rgba(4,10,18,.48) 66%,rgba(4,10,18,.38) 100%),linear-gradient(0deg,rgba(4,10,18,.55),transparent 50%),url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2400&q=90') center/cover no-repeat;opacity:1}
+.hero-grid{width:100%;max-width:1600px;margin:auto;padding:0 clamp(28px,6vw,110px);grid-template-columns:minmax(360px,.82fr) minmax(0,1.18fr);gap:3vw;align-items:center}
+.intro{max-width:700px}
+.eyebrow{font-size:12px;color:#f1d9ae;letter-spacing:.18em}
+.eyebrow:before{background:#e6c994;box-shadow:0 0 14px rgba(230,201,148,.45)}
+h1{font-size:clamp(54px,6.4vw,100px);line-height:.98;letter-spacing:-.065em;font-weight:600;color:#fff;margin:24px 0}
+h1 span{color:#fff;-webkit-text-stroke:0;opacity:.94}
+h1 em{display:block;color:#d9c49f;margin:10px 0 0}
+.hero-copy{max-width:610px;color:#f0f3f7;font-size:clamp(17px,1.25vw,20px);line-height:1.8;text-shadow:0 2px 18px rgba(0,0,0,.65)}
+.hero-actions{margin-top:32px;gap:14px}.btn{font-size:12px;padding:15px 19px;letter-spacing:.1em}.btn.primary{background:#e2cca3;color:#101722}.btn.secondary{background:rgba(5,12,22,.78);border-color:rgba(255,255,255,.55);color:#fff}
+.hero-facts{margin-top:30px;color:#f0f3f6;font-size:11px;gap:17px}.hero-facts span:before{color:#e5c995}
+.glass-stage{min-height:min(690px,76svh);width:100%;perspective:1800px}
+.ambient-orb{width:80%;background:radial-gradient(circle,rgba(129,181,211,.26),rgba(58,101,146,.13) 48%,transparent 72%);filter:blur(35px)}
+.orbit{width:88%;height:70%;border-color:rgba(225,236,246,.3);box-shadow:0 0 90px rgba(90,151,190,.12)}
+.dossier{width:min(650px,78%);min-height:490px;background:linear-gradient(145deg,rgba(12,25,42,.94),rgba(5,12,23,.96));border:1px solid rgba(224,237,248,.62);box-shadow:0 45px 110px rgba(0,0,0,.7),inset 0 1px rgba(255,255,255,.2),0 0 70px rgba(111,177,211,.16);transform:rotateY(-5deg) rotateX(1deg);animation:drift 10s ease-in-out infinite}
+.doc-head,.doc-foot{color:#e2eaf2;border-color:rgba(225,236,246,.25);font-size:11px}
+.doc-body{padding:clamp(26px,3vw,46px)}
+.doc-tag{font-size:11px;color:#f0d7a8}
+.doc-body h2{font-size:clamp(40px,4.5vw,64px);line-height:1.02;color:#fff}
+.doc-body p{font-size:16px;line-height:1.75;color:#e3eaf1;max-width:470px}
+.doc-code{font-size:12px;gap:12px;color:#eef4f8}.doc-code b{color:#aab9c9}.doc-code span{color:#f0d6a6}
+.doc-rule{margin:27px 0;background:linear-gradient(90deg,#e8d1a6,rgba(210,228,242,.4),transparent)}
+.float-card{width:220px;padding:17px;background:rgba(6,16,29,.94);border-color:rgba(227,239,248,.5);box-shadow:0 24px 60px rgba(0,0,0,.58)}
+.float-card:before{background:#e5c995;box-shadow:0 0 12px rgba(229,201,149,.5)}
+.float-card .micro{font-size:10px;color:#f0d6a6}.float-card strong{font-size:16px;color:#fff}.float-card p{font-size:12px;line-height:1.6;color:#e2e9f0}
+.float-a{left:-1%;top:9%}.float-b{right:-2%;top:12%}.float-c{right:0;bottom:4%}
+.edge-code{font-size:10px;color:#e0e8f0;text-shadow:0 1px 5px #000}
+.section{padding:clamp(76px,8vw,120px) 0}
+.section-index{font-size:11px;color:#e9d3aa}
+h2.section-title{font-size:clamp(38px,4.5vw,66px);color:#fff;line-height:1.04}
+.section-intro{font-size:16px;line-height:1.8;color:#e0e7ef;max-width:520px}
+.glass-panel{background:linear-gradient(145deg,rgba(18,31,48,.98),rgba(8,16,28,.99));border-color:rgba(220,234,246,.3);box-shadow:inset 0 1px rgba(255,255,255,.08),0 28px 70px rgba(0,0,0,.32)}
+.panel-head{font-size:11px;color:#e5edf4;border-color:rgba(220,234,246,.22)}
+.toolbar{gap:14px;margin-bottom:24px}.search-wrap input{font-size:15px;padding:17px 18px 17px 44px;color:#fff;background:#07101c;border-color:rgba(220,234,246,.4)}.search-wrap input::placeholder{color:#bac7d4;opacity:1}
+.filter{font-size:11px;padding:13px 15px;color:#e7edf3;border-color:rgba(220,234,246,.35);background:#101d2c}.filter[aria-pressed=true]{color:#fff;border-color:#e7d2a8;background:#34404c}
+.project-grid{gap:20px}.project-card{padding:0 0 22px;min-height:440px;background:#0d1928}.project-card:before{display:none}
+.project-cover{height:205px;position:relative;overflow:hidden;margin-bottom:20px;background:#132236}
+.project-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,12,21,.72),transparent 55%)}
+.project-cover img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82) contrast(1.08);transition:transform .8s ease}
+.project-card:hover .project-cover img{transform:scale(1.055)}
+.cover-index{position:absolute;z-index:1;left:18px;bottom:14px;color:#fff;font:10px var(--mono);letter-spacing:.14em}
+.project-card .project-meta,.project-card h3,.project-card p,.project-card .chips,.project-card .project-link{margin-left:23px;margin-right:23px}
+.project-meta{font-size:10px;color:#e0e9f0}.project-card h3{font-size:27px;color:#fff;margin-top:18px;margin-bottom:12px}
+.project-card p{font-size:15px;line-height:1.8;color:#e0e7ef}.chip{font-size:10px;color:#f0f4f8;border-color:rgba(220,234,246,.3);padding:7px 9px}
+.project-link{font-size:11px;color:#f0d7a8}
+.collection-grid,.trust-grid,.references{gap:18px}.collection,.trust-card,.reference{padding:26px}
+.collection h3,.trust-card h3{font-size:24px;color:#fff}.collection p,.trust-card p,.reference p{font-size:15px;line-height:1.8;color:#e0e7ef}
+.collection summary{font-size:11px;color:#f0d7a8}.reference strong{font-size:17px;color:#fff}.reference a{font-size:11px;color:#f0d7a8}
+.api-aside h3{font-size:32px;color:#fff}.api-aside p{font-size:15px;line-height:1.8;color:#e0e7ef}
+.field label{font-size:12px;color:#fff}.field input,.field textarea{font-size:15px;color:#fff;background:#050b13;border-color:rgba(220,234,246,.4);padding:15px}.field small{font-size:12px;color:#cbd6e0}
+.api-actions button{font-size:11px;padding:13px 16px;color:#fff}.output{font-size:13px;color:#c9f3e9}
+.contact-panel{padding:clamp(28px,4vw,54px);border-color:rgba(230,209,166,.4)}.contact-panel h2{font-size:clamp(38px,4.5vw,64px);color:#fff}.contact-panel p{font-size:16px;color:#e0e7ef;line-height:1.8}
+.footer{font-size:10px;color:#c2ced9;border-color:rgba(220,234,246,.22)}
+/* Gallery becomes a cinematic horizontal rail with real navigation. */
+.media-gallery{width:100vw;margin-left:calc(50% - 50vw);padding:clamp(65px,7vw,100px) 0;background:linear-gradient(180deg,#0a1422,#101d2c 50%,#080e18);border-block:1px solid rgba(220,234,246,.2)}
+.media-gallery .wrap{width:calc(100% - clamp(40px,7vw,120px));max-width:1600px}
+.gallery-heading h2{font-size:clamp(38px,4.5vw,66px);color:#fff}.gallery-heading p{font-size:16px;color:#e0e7ef;line-height:1.8}
+.gallery-controls{display:flex;justify-content:space-between;align-items:center;margin:25px 0 15px;color:#d8e2ec;font:11px var(--mono);letter-spacing:.12em}
+.gallery-controls div{display:flex;gap:8px}.gallery-controls button{width:48px;height:44px;border:1px solid rgba(230,239,247,.45);background:#172639;color:#fff;font-size:22px}.gallery-controls button:hover{background:#e3cda5;color:#111b27}
+.gallery-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#8296a8 #182536;padding:0 0 16px}
+.gallery-tile{flex:0 0 min(38vw,570px);height:clamp(300px,34vw,470px);border:1px solid rgba(220,234,246,.3);border-radius:3px;scroll-snap-align:start}
+.gallery-tile img{filter:saturate(.9) brightness(.88)}
+.gallery-caption{left:26px;bottom:25px}.gallery-caption small{font-size:11px;color:#f1d8a9}.gallery-caption strong{font-size:clamp(23px,2.4vw,34px);color:#fff}.gallery-caption em{font-size:14px;color:#f0f3f7}
+.gallery-open{font-size:10px}.gallery-note{font-size:10px;color:#d3dde7}
+@media(max-width:1050px){.hero-grid{grid-template-columns:1fr;gap:18px}.intro{max-width:900px}.glass-stage{min-height:570px}.dossier{width:min(650px,72%)}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.wrap{width:calc(100% - 36px)}.hero{padding:55px 0 35px;min-height:auto}.hero-grid{padding:0 20px}.hero:before{background:linear-gradient(90deg,rgba(4,10,18,.96),rgba(4,10,18,.76)),url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85') center/cover}.hero-copy{font-size:16px}.glass-stage{min-height:450px}.dossier{width:78%;min-height:360px}.doc-body{padding:22px}.doc-body h2{font-size:34px}.doc-body p{font-size:14px}.doc-code{font-size:10px}.float-card{width:150px;padding:11px}.float-card strong{font-size:13px}.float-card p{font-size:10px}.float-a{left:-1%}.float-b{right:-1%}.float-c{right:0}.hero-facts{font-size:9px}.project-grid{grid-template-columns:1fr}.project-card{min-height:0}.project-cover{height:220px}.gallery-tile{flex-basis:84vw;height:320px}.gallery-heading{display:block}.gallery-heading p{margin-top:16px}.gallery-controls{font-size:9px}.gallery-controls button{width:42px;height:40px}.section-top{display:block}.section-intro{font-size:15px;margin-top:14px}.collection-grid,.trust-grid,.references{grid-template-columns:1fr}.nav{gap:0}.nav a{font-size:13px}.api-shell{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.dossier,.float-card,.ambient-orb{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -135,7 +215,7 @@ h1{color:#fff}h1 span{-webkit-text-stroke:1px rgba(245,249,255,.95);color:transp
 <section class="media-gallery" id="gallery" aria-labelledby="gallery-title">
  <div class="wrap">
   <div class="gallery-heading"><div><div class="section-index">VISUAL INDEX / 00</div><h2 id="gallery-title">Systems, seen from the inside.</h2></div><p>Selected visual studies across infrastructure, security engineering, cryptographic research and digital platforms.</p></div>
-  <div class="gallery-grid">
+  <div class="gallery-controls"><span>SCROLL TO EXPLORE THE VISUAL INDEX</span><div><button type="button" id="galleryPrev" aria-label="Previous gallery images">←</button><button type="button" id="galleryNext" aria-label="Next gallery images">→</button></div></div><div class="gallery-grid" id="galleryRail">
    <button class="gallery-tile gallery-wide" type="button" data-full="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2200&q=90" data-title="Connected infrastructure"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=85" alt="Abstract global network connections across a digital Earth" loading="lazy"><span class="gallery-shade"></span><span class="gallery-caption"><small>01 / INFRASTRUCTURE</small><strong>Connected systems</strong><em>Networks · cloud · distributed platforms</em></span><span class="gallery-open">VIEW IMAGE ↗</span></button>
    <button class="gallery-tile" type="button" data-full="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1800&q=90" data-title="Security operations"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=85" alt="Cybersecurity visualisation with illuminated digital interface" loading="lazy"><span class="gallery-shade"></span><span class="gallery-caption"><small>02 / SECURITY</small><strong>Defence in depth</strong><em>Threats · controls · assurance</em></span><span class="gallery-open">VIEW ↗</span></button>
    <button class="gallery-tile" type="button" data-full="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=90" data-title="Hardware and embedded systems"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="Close-up of a detailed printed circuit board" loading="lazy"><span class="gallery-shade"></span><span class="gallery-caption"><small>03 / COMPUTING</small><strong>Under the surface</strong><em>Hardware · systems · interfaces</em></span><span class="gallery-open">VIEW ↗</span></button>
@@ -151,11 +231,11 @@ h1{color:#fff}h1 span{-webkit-text-stroke:1px rgba(245,249,255,.95);color:transp
 <section class="section" id="work"><div class="wrap"><div class="section-top"><div><div class="section-index">01 / SELECTED SYSTEMS</div><h2 class="section-title">Work you can inspect.</h2></div><p class="section-intro">A curated entry point into implementation work. Search by project, capability or technology; deeper material can be added without redesigning the navigation.</p></div>
 <div class="toolbar"><label class="search-wrap"><input id="projectSearch" type="search" placeholder="Search projects, technologies, evidence…" autocomplete="off" aria-label="Search projects"></label><div class="filter-row" role="group" aria-label="Filter projects"><button class="filter" data-filter="all" aria-pressed="true">All work</button><button class="filter" data-filter="security" aria-pressed="false">Security</button><button class="filter" data-filter="platform" aria-pressed="false">Platform</button><button class="filter" data-filter="research" aria-pressed="false">Research</button></div></div>
 <div class="project-grid" id="projectGrid">
-<article class="project-card glass-panel" data-category="research security" data-search="ahe adaptive hashing encryption cryptography python fastapi aes gcm pbkdf2 liboqs ml kem post quantum api research"><div class="project-meta"><span>01 / CRYPTOGRAPHIC RESEARCH</span><span class="status">EXPERIMENTAL</span></div><h3>Adaptive Hashing Encryption</h3><p>Modular cryptographic research with a Python API prototype, authenticated-encryption workflow and post-quantum integration exploration. Security claims remain bounded by demonstrated tests and review.</p><div class="chips"><span class="chip">Python / FastAPI</span><span class="chip">AES-GCM</span><span class="chip">ML-KEM</span><span class="chip">API</span></div><a class="project-link" href="https://github.com/hak3du/AHE_SDK" target="_blank" rel="noopener noreferrer">Inspect SDK <span>↗</span></a></article>
-<article class="project-card glass-panel" data-category="security platform" data-search="zero trust policy as code terraform opa rego nist sp 800 207 wasm ci validation"><div class="project-meta"><span>02 / CLOUD SECURITY</span><span class="status">IMPLEMENTATION</span></div><h3>Zero Trust Policy as Code</h3><p>Policy-driven security controls using Terraform and OPA/Rego, mapped to Zero Trust principles with repeatable local validation and architecture documentation.</p><div class="chips"><span class="chip">Terraform</span><span class="chip">OPA / Rego</span><span class="chip">NIST 800-207</span><span class="chip">Wasm</span></div><a class="project-link" href="https://github.com/hak3du/zero-trust-policy-as-code" target="_blank" rel="noopener noreferrer">Inspect repository <span>↗</span></a></article>
-<article class="project-card glass-panel" data-category="platform security" data-search="quantum launchpad solana next react typescript prisma wallet sdk token launch platform"><div class="project-meta"><span>03 / APPLICATION PLATFORM</span><span class="status">BUILD</span></div><h3>Quantum Launchpad</h3><p>A Solana-oriented launch platform exploring wallet-connected workflows, token tooling, structured application domains and cryptographic identity provenance.</p><div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Solana</span><span class="chip">Prisma</span></div><a class="project-link" href="https://github.com/hak3du/workspace" target="_blank" rel="noopener noreferrer">Inspect repository <span>↗</span></a></article>
-<article class="project-card glass-panel" data-category="security research" data-search="dllscope windows dll search order resolution controlled search path marker library security demonstration"><div class="project-meta"><span>04 / WINDOWS SECURITY</span><span class="status">LAB EVIDENCE</span></div><h3>DLLScope</h3><p>A controlled Windows demonstration of DLL resolution behaviour: explicit path selection, configured search directories and verification of the loaded module path.</p><div class="chips"><span class="chip">Windows</span><span class="chip">C / MinGW</span><span class="chip">DLL loading</span><span class="chip">Evidence log</span></div><div class="project-link">Local lab artifact · source publication pending</div></article>
-<article class="project-card glass-panel" data-category="platform research" data-search="betteryoutube immersive video discovery interface spatial navigation interaction design heuristic usability youtube api"><div class="project-meta"><span>05 / INTERACTION DESIGN</span><span class="status">PROTOTYPE</span></div><h3>BetterYouTube</h3><p>An immersive video-discovery interface exploring spatial navigation, dynamic topic discovery and creator-oriented viewing environments.</p><div class="chips"><span class="chip">React</span><span class="chip">YouTube API</span><span class="chip">UX heuristics</span><span class="chip">Spatial UI</span></div><div class="project-link">Prototype · repository details to be linked</div></article>
+<article class="project-card glass-panel" data-category="research security" data-search="ahe adaptive hashing encryption cryptography python fastapi aes gcm pbkdf2 liboqs ml kem post quantum api research"><div class="project-cover"><img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=88" alt="Abstract mathematical research visualisation" loading="lazy"><span class="cover-index">PROJECT VISUAL / 01</span></div><div class="project-meta"><span>01 / CRYPTOGRAPHIC RESEARCH</span><span class="status">EXPERIMENTAL</span></div><h3>Adaptive Hashing Encryption</h3><p>Modular cryptographic research with a Python API prototype, authenticated-encryption workflow and post-quantum integration exploration. Security claims remain bounded by demonstrated tests and review.</p><div class="chips"><span class="chip">Python / FastAPI</span><span class="chip">AES-GCM</span><span class="chip">ML-KEM</span><span class="chip">API</span></div><a class="project-link" href="https://github.com/hak3du/AHE_SDK" target="_blank" rel="noopener noreferrer">Inspect SDK <span>↗</span></a></article>
+<article class="project-card glass-panel" data-category="security platform" data-search="zero trust policy as code terraform opa rego nist sp 800 207 wasm ci validation"><div class="project-cover"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=88" alt="Cybersecurity operations visual" loading="lazy"><span class="cover-index">PROJECT VISUAL / 02</span></div><div class="project-meta"><span>02 / CLOUD SECURITY</span><span class="status">IMPLEMENTATION</span></div><h3>Zero Trust Policy as Code</h3><p>Policy-driven security controls using Terraform and OPA/Rego, mapped to Zero Trust principles with repeatable local validation and architecture documentation.</p><div class="chips"><span class="chip">Terraform</span><span class="chip">OPA / Rego</span><span class="chip">NIST 800-207</span><span class="chip">Wasm</span></div><a class="project-link" href="https://github.com/hak3du/zero-trust-policy-as-code" target="_blank" rel="noopener noreferrer">Inspect repository <span>↗</span></a></article>
+<article class="project-card glass-panel" data-category="platform security" data-search="quantum launchpad solana next react typescript prisma wallet sdk token launch platform"><div class="project-cover"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=88" alt="Global digital network visualisation" loading="lazy"><span class="cover-index">PROJECT VISUAL / 03</span></div><div class="project-meta"><span>03 / APPLICATION PLATFORM</span><span class="status">BUILD</span></div><h3>Quantum Launchpad</h3><p>A Solana-oriented launch platform exploring wallet-connected workflows, token tooling, structured application domains and cryptographic identity provenance.</p><div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Solana</span><span class="chip">Prisma</span></div><a class="project-link" href="https://github.com/hak3du/workspace" target="_blank" rel="noopener noreferrer">Inspect repository <span>↗</span></a></article>
+<article class="project-card glass-panel" data-category="security research" data-search="dllscope windows dll search order resolution controlled search path marker library security demonstration"><div class="project-cover"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=88" alt="Circuit board close-up" loading="lazy"><span class="cover-index">PROJECT VISUAL / 04</span></div><div class="project-meta"><span>04 / WINDOWS SECURITY</span><span class="status">LAB EVIDENCE</span></div><h3>DLLScope</h3><p>A controlled Windows demonstration of DLL resolution behaviour: explicit path selection, configured search directories and verification of the loaded module path.</p><div class="chips"><span class="chip">Windows</span><span class="chip">C / MinGW</span><span class="chip">DLL loading</span><span class="chip">Evidence log</span></div><div class="project-link">Local lab artifact · source publication pending</div></article>
+<article class="project-card glass-panel" data-category="platform research" data-search="betteryoutube immersive video discovery interface spatial navigation interaction design heuristic usability youtube api"><div class="project-cover"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=88" alt="Software engineering workspace" loading="lazy"><span class="cover-index">PROJECT VISUAL / 05</span></div><div class="project-meta"><span>05 / INTERACTION DESIGN</span><span class="status">PROTOTYPE</span></div><h3>BetterYouTube</h3><p>An immersive video-discovery interface exploring spatial navigation, dynamic topic discovery and creator-oriented viewing environments.</p><div class="chips"><span class="chip">React</span><span class="chip">YouTube API</span><span class="chip">UX heuristics</span><span class="chip">Spatial UI</span></div><div class="project-link">Prototype · repository details to be linked</div></article>
 </div><div class="empty" id="emptyState">NO MATCHES — TRY A DIFFERENT TERM OR FILTER.</div></div></section>
 <section class="section" id="library"><div class="wrap"><div class="section-top"><div><div class="section-index">02 / EXPANDABLE KNOWLEDGE BASE</div><h2 class="section-title">Go deeper. Keep exploring.</h2></div><p class="section-intro">The workspace is organised around collections rather than a fixed page count. New technical notes, diagrams, experiments and evidence can be added as records inside these collections.</p></div><div class="collection-grid">
 <article class="collection glass-panel"><div class="mono">COLLECTION / 01</div><h3>Architecture & design</h3><p>System boundaries, component maps, data flows, API contracts and engineering decisions.</p><details><summary>Open collection scope</summary><p>Architecture decision records · C4 diagrams · sequence diagrams · service boundaries · dependency maps · deployment topology.</p></details></article>
@@ -180,7 +260,15 @@ h1{color:#fff}h1 span{-webkit-text-stroke:1px rgba(245,249,255,.95);color:transp
  const $=id=>document.getElementById(id);
  document.body.classList.add("loaded");
 
- const galleryDialog=$("galleryLightbox"),galleryImage=$("lightboxImage"),galleryCaption=$("lightboxCaption");
+
+ const rail=$("galleryRail");
+ const prev=$("galleryPrev"),next=$("galleryNext");
+ if(rail&&prev&&next){
+   const step=()=>Math.max(rail.clientWidth*.72,300);
+   prev.addEventListener("click",()=>rail.scrollBy({left:-step(),behavior:"smooth"}));
+   next.addEventListener("click",()=>rail.scrollBy({left:step(),behavior:"smooth"}));
+ }
+\n const galleryDialog=$("galleryLightbox"),galleryImage=$("lightboxImage"),galleryCaption=$("lightboxCaption");
  document.querySelectorAll(".gallery-tile").forEach(tile=>tile.addEventListener("click",()=>{galleryImage.src=tile.dataset.full;galleryImage.alt=tile.querySelector("img").alt;galleryCaption.textContent=tile.dataset.title.toUpperCase();galleryDialog.showModal();}));
  galleryDialog.querySelector(".lightbox-close").addEventListener("click",()=>galleryDialog.close());
  galleryDialog.addEventListener("click",event=>{if(event.target===galleryDialog)galleryDialog.close();});
