@@ -51,9 +51,10 @@ class SiteContractTests(unittest.TestCase):
         self.assertEqual([], unsafe, f"External links missing noopener/noreferrer: {unsafe}")
 
     def test_layered_glass_workspace_is_present(self):
-        for marker in ("glass-stage", "dossier", "float-card", "backdrop-filter", "projectSearch"):
+        for marker in ("glass-stage", "dossier", "depth-sheet", "backdrop-filter", "projectSearch"):
             with self.subTest(marker=marker):
                 self.assertIn(marker, self.html)
+        self.assertEqual(6, self.html.count("class=\"depth-sheet sheet-"))
 
     def test_featured_projects_and_repositories_are_present(self):
         for marker in ("Adaptive Hashing Encryption", "Zero Trust Policy as Code",
