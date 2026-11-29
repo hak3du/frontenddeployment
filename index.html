@@ -107,6 +107,21 @@ main{padding-top:70px}
 .header .nav a:hover:after,.header .nav a:focus-visible:after{opacity:.7}
 @media(max-width:720px){.header .nav a{padding:13px 10px}}
 
+
+/* Desktop composition: widen the visual gap between the left and right content groups. */
+@media (min-width:1001px){
+  .head-inner>.brand,.hero-copy{transform:translateX(-16.18%)}
+  .head-inner>.nav,.hero-side{transform:translateX(16.18%)}
+  .hero-side{max-width:290px}
+}
+@media (min-width:721px) and (max-width:1000px){
+  .head-inner>.brand,.hero-copy{transform:translateX(-8%)}
+  .head-inner>.nav,.hero-side{transform:translateX(8%)}
+  .hero-side{max-width:230px}
+}
+@media (max-width:720px){
+  .head-inner>.brand,.head-inner>.nav,.hero-copy,.hero-side{transform:none}
+}
 </style>
 </head>
 <body>
