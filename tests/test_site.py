@@ -54,7 +54,9 @@ class SiteContractTests(unittest.TestCase):
         for marker in ("glass-stage", "dossier", "depth-sheet", "backdrop-filter", "projectSearch"):
             with self.subTest(marker=marker):
                 self.assertIn(marker, self.html)
-        self.assertEqual(6, self.html.count("class=\"depth-sheet sheet-"))
+        self.assertIn("Built with", self.html)
+        self.assertNotIn("glass-stage", self.html)
+        self.assertNotIn("float-card", self.html)
 
     def test_featured_projects_and_repositories_are_present(self):
         for marker in ("Adaptive Hashing Encryption", "Zero Trust Policy as Code",
