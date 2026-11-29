@@ -212,25 +212,9 @@ main{padding-top:70px}
 .hero-actions .uiverse-orbit:hover .uiverse-orbit-circle,
 .hero-actions .uiverse-orbit:focus-visible .uiverse-orbit-circle{opacity:.8}
 
-/* Navigation only: a continuous, softly illuminated spectrum that glides across each item. */
-.header .nav a{overflow:hidden;transition:color .45s ease,border-color .45s ease,box-shadow .45s ease,text-shadow .45s ease}
-.header .nav a:before{
-  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(110deg,
-    rgba(77,190,255,.9) 0%,
-    rgba(117,112,255,.9) 22%,
-    rgba(204,105,235,.9) 44%,
-    rgba(255,139,160,.9) 64%,
-    rgba(255,190,112,.9) 82%,
-    rgba(125,220,190,.9) 100%);
-  background-size:240% 100%;background-position:0% 50%;opacity:0;
-  transition:opacity .55s ease,background-position 1.15s cubic-bezier(.2,.72,.22,1);
-}
-.header .nav a:hover:before,.header .nav a:focus-visible:before{opacity:.24;background-position:100% 50%}
-.header .nav a:hover,.header .nav a:focus-visible{color:#fff;border-color:rgba(222,226,255,.35)}
+/* Preserve the original Uiverse navigation hover treatment; spectrum overlay removed. */
 @media(prefers-reduced-motion:reduce){
-  .hero-actions .uiverse-orbit,.hero-actions .uiverse-orbit:before,.hero-actions .uiverse-orbit-circle,
-  .header .nav a,.header .nav a:before{transition:none}
+  .hero-actions .uiverse-orbit,.hero-actions .uiverse-orbit:before,.hero-actions .uiverse-orbit-circle{transition:none}
 }
 
 </style>
