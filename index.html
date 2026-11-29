@@ -97,6 +97,16 @@ main{padding-top:70px}
 @keyframes heroGradientFlow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
 @media(max-width:720px){.hero-actions .uiverse-strange-button,.hero-actions .uiverse-glass-wrap,.hero-actions .uiverse-glass-button{width:180px;height:48px;min-width:180px;min-height:48px;max-width:180px;flex-basis:180px}}
 @media(prefers-reduced-motion:reduce){.hero-actions .uiverse-strange-button:before,.hero-actions .uiverse-strange-button:after,.hero-actions .uiverse-glass-button:after{animation:none}}
+
+/* From Uiverse.io by cssbuttons-io - https://uiverse.io/cssbuttons-io/funny-dog-69
+   MIT License, Copyright (c) cssbuttons-io (cssbuttons.io) */
+/* Navigation-only adaptation: preserve menu geometry; activate the glow on hover/focus. */
+.header .nav a{--nav-glow-color:rgb(217,176,255);--nav-glow-spread:rgba(191,123,255,.781);--nav-btn-color:rgb(100,61,136);position:relative;isolation:isolate;border:1px solid transparent;border-radius:8px;padding:9px 11px;transition:color .3s,background-color .3s,border-color .3s,box-shadow .3s,text-shadow .3s}
+.header .nav a:after{pointer-events:none;content:"";position:absolute;z-index:-1;top:120%;left:0;height:100%;width:100%;background-color:var(--nav-glow-spread);filter:blur(2em);opacity:0;transform:perspective(1.5em) rotateX(35deg) scale(1,.6);transition:opacity .3s}
+.header .nav a:hover,.header .nav a:focus-visible{color:var(--nav-btn-color);background-color:var(--nav-glow-color);border-color:var(--nav-glow-color);box-shadow:0 0 1em .25em var(--nav-glow-color),0 0 4em 1em var(--nav-glow-spread),inset 0 0 .75em .25em var(--nav-glow-color);text-shadow:0 0 .5em var(--nav-glow-color);outline:none}
+.header .nav a:hover:after,.header .nav a:focus-visible:after{opacity:.7}
+@media(max-width:720px){.header .nav a{padding:13px 10px}}
+
 </style>
 </head>
 <body>
