@@ -268,7 +268,8 @@ h2.section-title{font-size:clamp(38px,4.5vw,66px);color:#fff;line-height:1.04}
    prev.addEventListener("click",()=>rail.scrollBy({left:-step(),behavior:"smooth"}));
    next.addEventListener("click",()=>rail.scrollBy({left:step(),behavior:"smooth"}));
  }
-\n const galleryDialog=$("galleryLightbox"),galleryImage=$("lightboxImage"),galleryCaption=$("lightboxCaption");
+
+ const galleryDialog=$("galleryLightbox"),galleryImage=$("lightboxImage"),galleryCaption=$("lightboxCaption");
  document.querySelectorAll(".gallery-tile").forEach(tile=>tile.addEventListener("click",()=>{galleryImage.src=tile.dataset.full;galleryImage.alt=tile.querySelector("img").alt;galleryCaption.textContent=tile.dataset.title.toUpperCase();galleryDialog.showModal();}));
  galleryDialog.querySelector(".lightbox-close").addEventListener("click",()=>galleryDialog.close());
  galleryDialog.addEventListener("click",event=>{if(event.target===galleryDialog)galleryDialog.close();});
