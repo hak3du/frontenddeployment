@@ -189,10 +189,10 @@ main{padding-top:70px}
 .hero h1{font-size:clamp(46.98px,6.723vw,100.44px)}
 @media(max-width:720px){.hero h1{font-size:clamp(42.12px,11.34vw,66.42px)}}
 
-/* Hero CTAs only: real opacity-based colour fade (80% hover strength, 0.528619s exit). */
+/* Hero CTAs only: 30% slower opacity fade and a lighter hover gradient. */
 .hero-actions .uiverse-orbit{
   overflow:hidden;
-  transition:transform .3s ease,border-color .528619s ease,box-shadow .528619s ease;
+  transition:transform .3s ease,border-color .687205s ease,box-shadow .687205s ease;
 }
 .hero-actions .uiverse-orbit:after{
   content:"";
@@ -203,26 +203,26 @@ main{padding-top:70px}
   pointer-events:none;
   background:radial-gradient(circle,var(--c-radial-inner),var(--c-radial-outer) 80%);
   opacity:0;
-  transition:opacity .528619s ease;
+  transition:opacity .687205s ease;
 }
 .hero-actions .uiverse-orbit-wrapper{z-index:1}
-.hero-actions .uiverse-orbit:before{transition:box-shadow .528619s ease}
-.hero-actions .uiverse-orbit-circle{transition:opacity .528619s ease}
+.hero-actions .uiverse-orbit:before{transition:box-shadow .687205s ease}
+.hero-actions .uiverse-orbit-circle{transition:opacity .687205s ease}
 .hero-actions .uiverse-orbit:hover,
 .hero-actions .uiverse-orbit:focus-visible{
-  border-color:rgba(255,239,178,.72);
-  box-shadow:0 0 14px color-mix(in srgb,var(--c-shadow) 80%,transparent);
+  border-color:rgba(255,239,178,.64);
+  box-shadow:0 0 14px color-mix(in srgb,var(--c-shadow) 70%,transparent);
 }
 .hero-actions .uiverse-orbit:hover:after,
-.hero-actions .uiverse-orbit:focus-visible:after{opacity:.8}
+.hero-actions .uiverse-orbit:focus-visible:after{opacity:.7}
 .hero-actions .uiverse-orbit:hover:before,
 .hero-actions .uiverse-orbit:focus-visible:before{
   box-shadow:
-    inset 0 3px 12px color-mix(in srgb,var(--c-shadow-inset-top) 80%,transparent),
-    inset 0 -3px 4px color-mix(in srgb,var(--c-shadow-inset-bottom) 80%,transparent);
+    inset 0 3px 12px color-mix(in srgb,var(--c-shadow-inset-top) 70%,transparent),
+    inset 0 -3px 4px color-mix(in srgb,var(--c-shadow-inset-bottom) 70%,transparent);
 }
 .hero-actions .uiverse-orbit:hover .uiverse-orbit-circle,
-.hero-actions .uiverse-orbit:focus-visible .uiverse-orbit-circle{opacity:.8}
+.hero-actions .uiverse-orbit:focus-visible .uiverse-orbit-circle{opacity:.7}
 
 /* Preserve the original Uiverse navigation hover treatment; spectrum overlay removed. */
 @media(prefers-reduced-motion:reduce){
