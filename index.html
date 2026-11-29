@@ -199,6 +199,34 @@ h2.section-title{font-size:clamp(38px,4.5vw,66px);color:#fff;line-height:1.04}
 @media(max-width:700px){.wrap{width:calc(100% - 36px)}.hero{padding:55px 0 35px;min-height:auto}.hero-grid{padding:0 20px}.hero:before{background:linear-gradient(90deg,rgba(4,10,18,.96),rgba(4,10,18,.76)),url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85') center/cover}.hero-copy{font-size:16px}.glass-stage{min-height:450px}.dossier{width:78%;min-height:360px}.doc-body{padding:22px}.doc-body h2{font-size:34px}.doc-body p{font-size:14px}.doc-code{font-size:10px}.float-card{width:150px;padding:11px}.float-card strong{font-size:13px}.float-card p{font-size:10px}.float-a{left:-1%}.float-b{right:-1%}.float-c{right:0}.hero-facts{font-size:9px}.project-grid{grid-template-columns:1fr}.project-card{min-height:0}.project-cover{height:220px}.gallery-tile{flex-basis:84vw;height:320px}.gallery-heading{display:block}.gallery-heading p{margin-top:16px}.gallery-controls{font-size:9px}.gallery-controls button{width:42px;height:40px}.section-top{display:block}.section-intro{font-size:15px;margin-top:14px}.collection-grid,.trust-grid,.references{grid-template-columns:1fr}.nav{gap:0}.nav a{font-size:13px}.api-shell{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.dossier,.float-card,.ambient-orb{animation:none!important}}
 
+
+/* Quiet infinite document stack: depth through repetition, not floating clutter */
+.hero-grid{grid-template-columns:minmax(340px,.88fr) minmax(0,1.12fr);gap:clamp(28px,5vw,82px)}
+.hero{padding-top:clamp(48px,7vh,82px);padding-bottom:clamp(48px,7vh,82px)}
+.glass-stage{min-height:680px;overflow:visible;perspective:1800px;isolation:isolate}
+.ambient-orb,.orbit,.edge-code{display:none!important}
+.document-depth{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;transform-style:preserve-3d}
+.depth-sheet{position:absolute;width:min(580px,82%);height:490px;padding:24px 28px;border:1px solid rgba(190,211,229,.3);border-radius:3px;background:linear-gradient(145deg,rgba(32,49,68,.78),rgba(9,18,31,.91));box-shadow:0 26px 70px rgba(0,0,0,.26),inset 0 1px rgba(255,255,255,.09);backdrop-filter:blur(14px);transform-origin:center center;display:flex;flex-direction:column;justify-content:space-between;transition:transform .7s cubic-bezier(.2,.75,.2,1),border-color .4s}
+.depth-sheet small{font:10px var(--mono);letter-spacing:.17em;color:#d9c69f}
+.depth-sheet span{font-size:clamp(18px,2vw,27px);font-weight:500;letter-spacing:-.04em;color:rgba(231,239,246,.8)}
+.sheet-6{transform:translate3d(104px,-54px,-250px) rotate(8deg);opacity:.26}
+.sheet-5{transform:translate3d(82px,-42px,-200px) rotate(6.5deg);opacity:.34}
+.sheet-4{transform:translate3d(60px,-30px,-150px) rotate(5deg);opacity:.43}
+.sheet-3{transform:translate3d(38px,-18px,-100px) rotate(3.5deg);opacity:.55}
+.sheet-2{transform:translate3d(18px,-8px,-50px) rotate(2deg);opacity:.7}
+.sheet-1{transform:translate3d(0,0,0) rotate(.5deg);opacity:.9}
+.dossier{z-index:8;width:min(530px,82%);min-height:470px;transform:translate3d(-18px,12px,80px) rotateY(-3deg) rotateX(1deg);animation:stackFloat 12s ease-in-out infinite}
+.float-card{display:none!important}
+.glass-stage:hover .sheet-6{transform:translate3d(150px,-76px,-250px) rotate(10deg)}
+.glass-stage:hover .sheet-5{transform:translate3d(118px,-61px,-200px) rotate(8deg)}
+.glass-stage:hover .sheet-4{transform:translate3d(86px,-45px,-150px) rotate(6deg)}
+.glass-stage:hover .sheet-3{transform:translate3d(54px,-28px,-100px) rotate(4deg)}
+.glass-stage:hover .sheet-2{transform:translate3d(25px,-13px,-50px) rotate(2deg)}
+@keyframes stackFloat{0%,100%{transform:translate3d(-18px,12px,80px) rotateY(-3deg) rotateX(1deg)}50%{transform:translate3d(-18px,2px,80px) rotateY(-3deg) rotateX(1deg)}}
+@media(max-width:1050px){.hero-grid{grid-template-columns:1fr}.glass-stage{min-height:600px}.dossier{width:min(530px,76%)}}
+@media(max-width:700px){.glass-stage{min-height:480px}.depth-sheet{width:82%;height:360px;padding:17px}.dossier{width:80%;min-height:350px}.sheet-6{transform:translate3d(50px,-30px,-250px) rotate(7deg)}.sheet-5{transform:translate3d(40px,-24px,-200px) rotate(6deg)}.sheet-4{transform:translate3d(30px,-18px,-150px) rotate(5deg)}.sheet-3{transform:translate3d(20px,-12px,-100px) rotate(4deg)}.sheet-2{transform:translate3d(10px,-6px,-50px) rotate(2deg)}.dossier{transform:translate3d(-5px,8px,80px)}}
+@media(prefers-reduced-motion:reduce){.dossier{animation:none!important}.depth-sheet{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -207,9 +235,16 @@ h2.section-title{font-size:clamp(38px,4.5vw,66px);color:#fff;line-height:1.04}
 <main id="top">
 <section class="hero"><div class="wrap hero-grid">
 <div class="intro"><div class="eyebrow">INDEPENDENT ENGINEERING PRACTICE  /  SYSTEMS & SECURITY</div><h1>Engineering judgement.<span>Technical depth</span><em>with evidence.</em></h1><p class="hero-copy">A focused view of backend platforms, security architecture and cryptographic research — with the architecture, implementation decisions and verification evidence available for serious technical review.</p><div class="hero-actions"><a class="btn primary" href="#work">Review selected work <b>↗</b></a><a class="btn secondary" href="https://github.com/hak3du" target="_blank" rel="noopener noreferrer">Source repositories ↗</a></div><div class="hero-facts"><span>Python / API engineering</span><span>Security architecture</span><span>Experimental cryptography</span></div></div>
-<div class="glass-stage" aria-label="Layered research dossier with connected engineering documents"><div class="ambient-orb"></div><div class="orbit"></div><div class="edge-code left">FIG 01 / SYSTEMS IN CONTEXT</div><div class="edge-code right">RESEARCH WORKSPACE · 2026</div>
+<div class="glass-stage" aria-label="Layered research dossier with connected engineering documents"><div class="document-depth" aria-hidden="true">
+<div class="depth-sheet sheet-6"><small>06 / FIELD NOTES</small><span>Engineering observations</span></div>
+<div class="depth-sheet sheet-5"><small>05 / REFERENCES</small><span>Standards & source material</span></div>
+<div class="depth-sheet sheet-4"><small>04 / VERIFICATION</small><span>Tests · results · limitations</span></div>
+<div class="depth-sheet sheet-3"><small>03 / IMPLEMENTATION</small><span>Interfaces & components</span></div>
+<div class="depth-sheet sheet-2"><small>02 / ARCHITECTURE</small><span>Systems & relationships</span></div>
+<div class="depth-sheet sheet-1"><small>01 / OVERVIEW</small><span>Technical practice</span></div>
+</div>
 <article class="dossier"><div class="doc-head"><span>TECHNICAL PRACTICE / OVERVIEW</span><span class="doc-lights"><i></i><i></i><i></i></span></div><div class="doc-body"><div class="doc-tag">PRIMARY DOCUMENT / 001</div><h2>Systems<br>in context.</h2><p>A disciplined engineering practice spanning platform delivery, security controls and applied cryptographic research.</p><div class="doc-rule"></div><div class="doc-code"><div><b>01</b> <span>ARCHITECTURE</span> / define the system</div><div><b>02</b> <span>IMPLEMENTATION</span> / build the path</div><div><b>03</b> <span>VERIFICATION</span> / test the claims</div><div><b>04</b> <span>PROVENANCE</span> / expose the evidence</div></div></div><div class="doc-foot"><span>TECHNICAL REVIEW / 2026</span><span>REV. 2026.11</span></div></article>
-<article class="float-card float-a"><div class="micro">01 / SECURITY</div><strong>Zero Trust</strong><p>Policy as code · Terraform · OPA/Rego</p></article><article class="float-card float-b"><div class="micro">02 / CRYPTOGRAPHY</div><strong>AHE research</strong><p>Modular protection workflow · API prototype</p></article><article class="float-card float-c"><div class="micro">03 / PLATFORM</div><strong>Quantum Launchpad</strong><p>Solana · TypeScript · application architecture</p></article></div>
+</div>
 </div></section>
 
 <section class="media-gallery" id="gallery" aria-labelledby="gallery-title">
