@@ -224,6 +224,39 @@ main{padding-top:70px}
 .hero-actions .uiverse-orbit:hover .uiverse-orbit-circle,
 .hero-actions .uiverse-orbit:focus-visible .uiverse-orbit-circle{opacity:.7}
 
+/* Distinct hero CTA palettes; invert label contrast on hover and keyboard focus. */
+.hero-actions .uiverse-orbit:first-child{
+  --c-color-1:rgba(31,190,190,.72);
+  --c-color-2:#168f9b;
+  --c-color-3:#54d8c2;
+  --c-color-4:rgba(116,246,222,.78);
+  --c-shadow:rgba(48,211,196,.42);
+  --c-shadow-inset-top:rgba(139,255,235,.72);
+  --c-shadow-inset-bottom:rgba(218,255,248,.7);
+  --c-radial-inner:#72e5d4;
+  --c-radial-outer:#c5fff2;
+}
+.hero-actions .uiverse-orbit:nth-child(2){
+  --c-color-1:rgba(213,153,91,.72);
+  --c-color-2:#b87948;
+  --c-color-3:#e7b66f;
+  --c-color-4:rgba(255,211,143,.78);
+  --c-shadow:rgba(220,157,91,.42);
+  --c-shadow-inset-top:rgba(255,218,164,.72);
+  --c-shadow-inset-bottom:rgba(255,240,218,.7);
+  --c-radial-inner:#e8b879;
+  --c-radial-outer:#ffebc9;
+}
+.hero-actions .uiverse-orbit-wrapper>span{
+  color:#f4f0e7;
+  transition:color .687205s ease;
+}
+.hero-actions .uiverse-orbit:hover .uiverse-orbit-wrapper>span,
+.hero-actions .uiverse-orbit:focus-visible .uiverse-orbit-wrapper>span{
+  color:#101719;
+  text-shadow:none;
+}
+
 /* Preserve the original Uiverse navigation hover treatment; spectrum overlay removed. */
 @media(prefers-reduced-motion:reduce){
   .hero-actions .uiverse-orbit,.hero-actions .uiverse-orbit:before,.hero-actions .uiverse-orbit-circle{transition:none}
