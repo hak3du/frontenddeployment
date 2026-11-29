@@ -74,11 +74,56 @@ h1 em{display:inline;color:#c9b58d;margin-left:.18em}
 @media(max-width:700px){.hero{padding:72px 0 24px}.glass-stage{min-height:455px}.dossier{width:76%;min-height:360px}.doc-body{padding:22px}.float-card{width:155px}.float-a{left:-1%}.float-b{right:-1%}.float-c{right:0}.hero-facts{gap:10px}.section{padding:65px 0}}
 @media(prefers-reduced-motion:reduce){.dossier,.float-card,.ambient-orb{animation:none!important}}
 
+
+/* Readability and media-led visual system */
+:root{--text:#f7f9fc;--muted:#d0d9e3;--soft:#aab8c7;--cyan:#b9d9e8;--amber:#d8c39b}
+body{color:#f7f9fc;background:#080e18}
+p,.hero-copy,.section-intro,.project-card p,.collection p,.trust-card p,.reference p,.contact-panel p{color:#d0d9e3}
+.eyebrow,.mono,.micro,.section-index,.project-meta,.chip,.status,.doc-tag,.edge-code{color:#d5e2ec}
+.nav a{color:#e0e8ef}
+h1{color:#fff}h1 span{-webkit-text-stroke:1px rgba(245,249,255,.95);color:transparent}h1 em{color:#d9c49e}
+.doc-body p,.float-card p{color:#d5dee8}
+.doc-code{color:#d8e2ec}.doc-code b{color:#9fb0c0}.doc-code span{color:#e0cda7}
+.section-title{color:#fff}
+.glass-panel{background:linear-gradient(145deg,rgba(25,38,56,.94),rgba(12,21,34,.97));border-color:rgba(193,211,227,.25)}
+.project-card p,.collection p,.trust-card p,.reference p{font-size:13px;line-height:1.8}
+.project-card h3,.collection h3,.trust-card h3,.reference strong{color:#fff}
+.project-meta,.project-link,.collection summary,.reference a{color:#e4d0a8}
+.chip{color:#e1eaf1;border-color:rgba(203,220,235,.25)}
+.field label,.field small{color:#d0dce7}.field input,.field textarea{color:#fff;background:#07101b;border-color:rgba(193,211,227,.32)}
+.output{color:#d5f0ed}.api-aside p{color:#d0d9e3}.api-status{color:#d9e3ec}
+.btn.primary{background:#d8c39b;color:#111923;border-color:#d8c39b}.btn.secondary{color:#fff}
+.media-gallery{padding:72px 0 82px;background:linear-gradient(180deg,rgba(13,23,37,.2),rgba(20,32,48,.72),rgba(8,14,24,.2));border-top:1px solid rgba(193,211,227,.12);border-bottom:1px solid rgba(193,211,227,.12)}
+.gallery-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:26px}
+.gallery-heading h2{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.055em;font-weight:500;margin:12px 0 0;color:#fff}
+.gallery-heading p{max-width:390px;margin:0;color:#d0d9e3;font-size:13px;line-height:1.8}
+.gallery-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-auto-rows:230px;gap:13px}
+.gallery-tile{position:relative;display:block;width:100%;height:100%;min-height:0;overflow:hidden;padding:0;border:1px solid rgba(202,219,234,.24);border-radius:5px;background:#111c2a;text-align:left;isolation:isolate;cursor:zoom-in}
+.gallery-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .75s cubic-bezier(.2,.8,.2,1),filter .5s;filter:saturate(.78) brightness(.82)}
+.gallery-tile:hover img,.gallery-tile:focus-visible img{transform:scale(1.055);filter:saturate(1) brightness(.95)}
+.gallery-tile:focus-visible{outline:2px solid #e2cda5;outline-offset:3px}
+.gallery-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,9,16,.02) 20%,rgba(3,9,16,.2) 42%,rgba(3,9,16,.92) 100%);z-index:1}
+.gallery-caption{position:absolute;left:21px;right:18px;bottom:19px;z-index:2;display:grid;gap:5px;color:white}
+.gallery-caption small{font:9px var(--mono);letter-spacing:.16em;color:#e4d0a8}
+.gallery-caption strong{font-size:20px;font-weight:600;letter-spacing:-.035em;line-height:1.15;text-shadow:0 1px 12px #000}
+.gallery-caption em{font-style:normal;color:#e1e8ef;font-size:11px;line-height:1.4}
+.gallery-open{position:absolute;right:15px;top:15px;z-index:2;padding:7px 9px;background:rgba(4,10,17,.72);border:1px solid rgba(229,238,246,.3);color:#fff;font:8px var(--mono);letter-spacing:.1em;opacity:0;transform:translateY(-4px);transition:.25s}
+.gallery-tile:hover .gallery-open,.gallery-tile:focus-visible .gallery-open{opacity:1;transform:none}
+.gallery-wide{grid-column:span 1}
+.gallery-note{display:flex;justify-content:space-between;margin-top:15px;color:#aab8c7;font:8px var(--mono);letter-spacing:.14em}
+.gallery-lightbox{position:fixed;inset:0;max-width:min(94vw,1500px);max-height:92vh;padding:18px;background:rgba(7,12,20,.97);border:1px solid rgba(208,224,238,.25);color:#fff;box-shadow:0 30px 100px #000}
+.gallery-lightbox::backdrop{background:rgba(2,6,12,.88);backdrop-filter:blur(12px)}
+.gallery-lightbox img{display:block;max-width:100%;max-height:calc(92vh - 75px);width:auto;height:auto;object-fit:contain;margin:auto}
+#lightboxCaption{padding:12px 2px 0;color:#e5d2aa;font:10px var(--mono);letter-spacing:.12em}
+.lightbox-close{position:absolute;top:9px;right:12px;z-index:3;border:1px solid rgba(255,255,255,.35);background:rgba(3,9,16,.8);color:#fff;width:34px;height:34px;font-size:23px;line-height:1}
+@media(max-width:900px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:220px}.gallery-heading{align-items:start;flex-direction:column;gap:12px}}
+@media(max-width:600px){.media-gallery{padding:52px 0 58px}.gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:185px;gap:8px}.gallery-tile{border-radius:3px}.gallery-caption{left:11px;right:9px;bottom:12px}.gallery-caption strong{font-size:15px}.gallery-caption em{font-size:9px}.gallery-caption small{font-size:7px}.gallery-open{display:none}.gallery-note{font-size:7px}.gallery-lightbox{padding:10px}}
+
 </style>
 </head>
 <body>
 <div id="loader" aria-hidden="true"><div class="loader-inner">INITIALISING RESEARCH WORKSPACE<div class="loader-track"><i></i></div></div></div>
-<header class="topbar"><div class="wrap topbar-inner"><a class="brand" href="#top"><span class="brand-mark">H/</span><span>HAK3DU<small>ENGINEERING / RESEARCH SYSTEMS</small></span></a><nav class="nav" id="nav" aria-label="Primary navigation"><a href="#work">Selected work</a><a href="#library">Knowledge base</a><a href="#assurance">Assurance</a><a href="#api">AHE API</a><a href="#references">References</a><a class="nav-cta" href="https://github.com/hak3du" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav><button id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button></div></header>
+<header class="topbar"><div class="wrap topbar-inner"><a class="brand" href="#top"><span class="brand-mark">H/</span><span>HAK3DU<small>ENGINEERING / RESEARCH SYSTEMS</small></span></a><nav class="nav" id="nav" aria-label="Primary navigation"><a href="#gallery">Visual gallery</a><a href="#work">Selected work</a><a href="#library">Knowledge base</a><a href="#assurance">Assurance</a><a href="#api">AHE API</a><a href="#references">References</a><a class="nav-cta" href="https://github.com/hak3du" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav><button id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button></div></header>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid">
 <div class="intro"><div class="eyebrow">INDEPENDENT ENGINEERING PRACTICE  /  SYSTEMS & SECURITY</div><h1>Engineering judgement.<span>Technical depth</span><em>with evidence.</em></h1><p class="hero-copy">A focused view of backend platforms, security architecture and cryptographic research — with the architecture, implementation decisions and verification evidence available for serious technical review.</p><div class="hero-actions"><a class="btn primary" href="#work">Review selected work <b>↗</b></a><a class="btn secondary" href="https://github.com/hak3du" target="_blank" rel="noopener noreferrer">Source repositories ↗</a></div><div class="hero-facts"><span>Python / API engineering</span><span>Security architecture</span><span>Experimental cryptography</span></div></div>
@@ -86,6 +131,23 @@ h1 em{display:inline;color:#c9b58d;margin-left:.18em}
 <article class="dossier"><div class="doc-head"><span>TECHNICAL PRACTICE / OVERVIEW</span><span class="doc-lights"><i></i><i></i><i></i></span></div><div class="doc-body"><div class="doc-tag">PRIMARY DOCUMENT / 001</div><h2>Systems<br>in context.</h2><p>A disciplined engineering practice spanning platform delivery, security controls and applied cryptographic research.</p><div class="doc-rule"></div><div class="doc-code"><div><b>01</b> <span>ARCHITECTURE</span> / define the system</div><div><b>02</b> <span>IMPLEMENTATION</span> / build the path</div><div><b>03</b> <span>VERIFICATION</span> / test the claims</div><div><b>04</b> <span>PROVENANCE</span> / expose the evidence</div></div></div><div class="doc-foot"><span>TECHNICAL REVIEW / 2026</span><span>REV. 2026.11</span></div></article>
 <article class="float-card float-a"><div class="micro">01 / SECURITY</div><strong>Zero Trust</strong><p>Policy as code · Terraform · OPA/Rego</p></article><article class="float-card float-b"><div class="micro">02 / CRYPTOGRAPHY</div><strong>AHE research</strong><p>Modular protection workflow · API prototype</p></article><article class="float-card float-c"><div class="micro">03 / PLATFORM</div><strong>Quantum Launchpad</strong><p>Solana · TypeScript · application architecture</p></article></div>
 </div></section>
+
+<section class="media-gallery" id="gallery" aria-labelledby="gallery-title">
+ <div class="wrap">
+  <div class="gallery-heading"><div><div class="section-index">VISUAL INDEX / 00</div><h2 id="gallery-title">Systems, seen from the inside.</h2></div><p>Selected visual studies across infrastructure, security engineering, cryptographic research and digital platforms.</p></div>
+  <div class="gallery-grid">
+   <button class="gallery-tile gallery-wide" type="button" data-full="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2200&q=90" data-title="Connected infrastructure"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=85" alt="Abstract global network connections across a digital Earth" loading="lazy"><span class="gallery-shade"></span><span class="gallery-caption"><small>01 / INFRASTRUCTURE</small><strong>Connected systems</strong><em>Networks · cloud · distributed platforms</em></span><span class="gallery-open">VIEW IMAGE ↗</span></button>
+   <button class="gallery-tile" type="button" data-full="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1800&q=90" data-title="Security operations"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=85" alt="Cybersecurity visualisation with illuminated digital interface" loading="lazy"><span class="gallery-shade"></span><span class="gallery-caption"><small>02 / SECURITY</small><strong>Defence in depth</strong><em>Threats · controls · assurance</em></span><span class="gallery-open">VIEW ↗</span></button>
+   <button class="gallery-tile" type="button" data-full="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=90" data-title="Hardware and embedded systems"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="Close-up of a detailed printed circuit board" loading="lazy"><span class="gallery-shade"></span><span class="gallery-caption"><small>03 / COMPUTING</small><strong>Under the surface</strong><em>Hardware · systems · interfaces</em></span><span class="gallery-open">VIEW ↗</span></button>
+   <button class="gallery-tile" type="button" data-full="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1800&q=90" data-title="Software engineering"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1000&q=85" alt="Code displayed on a computer screen in a dark workspace" loading="lazy"><span class="gallery-shade"></span><span class="gallery-caption"><small>04 / ENGINEERING</small><strong>Code into systems</strong><em>Implementation · testing · delivery</em></span><span class="gallery-open">VIEW ↗</span></button>
+   <button class="gallery-tile gallery-wide" type="button" data-full="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=2200&q=90" data-title="Scientific and mathematical research"><img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1400&q=85" alt="Abstract mathematical scientific visualisation" loading="lazy"><span class="gallery-shade"></span><span class="gallery-caption"><small>05 / RESEARCH</small><strong>Beyond the known boundary</strong><em>Mathematics · cryptography · experimentation</em></span><span class="gallery-open">VIEW IMAGE ↗</span></button>
+   <button class="gallery-tile" type="button" data-full="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1800&q=90" data-title="Data centre infrastructure"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=85" alt="Rows of illuminated data centre server racks" loading="lazy"><span class="gallery-shade"></span><span class="gallery-caption"><small>06 / PLATFORM</small><strong>Compute at scale</strong><em>Infrastructure · reliability · operations</em></span><span class="gallery-open">VIEW ↗</span></button>
+  </div>
+  <div class="gallery-note"><span>VISUAL REFERENCE COLLECTION</span><span>SELECT AN IMAGE TO EXPAND</span></div>
+ </div>
+</section>
+<dialog class="gallery-lightbox" id="galleryLightbox" aria-label="Expanded gallery image"><button class="lightbox-close" type="button" aria-label="Close image">×</button><img id="lightboxImage" alt=""><div id="lightboxCaption"></div></dialog>
+
 <section class="section" id="work"><div class="wrap"><div class="section-top"><div><div class="section-index">01 / SELECTED SYSTEMS</div><h2 class="section-title">Work you can inspect.</h2></div><p class="section-intro">A curated entry point into implementation work. Search by project, capability or technology; deeper material can be added without redesigning the navigation.</p></div>
 <div class="toolbar"><label class="search-wrap"><input id="projectSearch" type="search" placeholder="Search projects, technologies, evidence…" autocomplete="off" aria-label="Search projects"></label><div class="filter-row" role="group" aria-label="Filter projects"><button class="filter" data-filter="all" aria-pressed="true">All work</button><button class="filter" data-filter="security" aria-pressed="false">Security</button><button class="filter" data-filter="platform" aria-pressed="false">Platform</button><button class="filter" data-filter="research" aria-pressed="false">Research</button></div></div>
 <div class="project-grid" id="projectGrid">
@@ -117,6 +179,12 @@ h1 em{display:inline;color:#c9b58d;margin-left:.18em}
 (()=> {
  const $=id=>document.getElementById(id);
  document.body.classList.add("loaded");
+
+ const galleryDialog=$("galleryLightbox"),galleryImage=$("lightboxImage"),galleryCaption=$("lightboxCaption");
+ document.querySelectorAll(".gallery-tile").forEach(tile=>tile.addEventListener("click",()=>{galleryImage.src=tile.dataset.full;galleryImage.alt=tile.querySelector("img").alt;galleryCaption.textContent=tile.dataset.title.toUpperCase();galleryDialog.showModal();}));
+ galleryDialog.querySelector(".lightbox-close").addEventListener("click",()=>galleryDialog.close());
+ galleryDialog.addEventListener("click",event=>{if(event.target===galleryDialog)galleryDialog.close();});
+
  $("year").textContent=new Date().getFullYear();
  const nav=$("nav"),menu=$("menu");
  menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});
