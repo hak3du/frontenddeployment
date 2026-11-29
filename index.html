@@ -189,20 +189,32 @@ main{padding-top:70px}
 .hero h1{font-size:clamp(46.98px,6.723vw,100.44px)}
 @media(max-width:720px){.hero h1{font-size:clamp(42.12px,11.34vw,66.42px)}}
 
-/* Hero CTAs only: 16.18% longer colour fade and 20% more transparency while hovered. */
+/* Hero CTAs only: real opacity-based colour fade (80% hover strength, 0.528619s exit). */
 .hero-actions .uiverse-orbit{
-  transition:transform .3s ease,background .528619s ease,border-color .528619s ease,box-shadow .528619s ease;
+  overflow:hidden;
+  transition:transform .3s ease,border-color .528619s ease,box-shadow .528619s ease;
 }
+.hero-actions .uiverse-orbit:after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:radial-gradient(circle,var(--c-radial-inner),var(--c-radial-outer) 80%);
+  opacity:0;
+  transition:opacity .528619s ease;
+}
+.hero-actions .uiverse-orbit-wrapper{z-index:1}
 .hero-actions .uiverse-orbit:before{transition:box-shadow .528619s ease}
 .hero-actions .uiverse-orbit-circle{transition:opacity .528619s ease}
 .hero-actions .uiverse-orbit:hover,
 .hero-actions .uiverse-orbit:focus-visible{
-  background:radial-gradient(circle,
-    color-mix(in srgb,var(--c-radial-inner) 80%,transparent),
-    color-mix(in srgb,var(--c-radial-outer) 80%,transparent) 80%);
-  border-color:color-mix(in srgb,#ffefb2 80%,transparent);
+  border-color:rgba(255,239,178,.72);
   box-shadow:0 0 14px color-mix(in srgb,var(--c-shadow) 80%,transparent);
 }
+.hero-actions .uiverse-orbit:hover:after,
+.hero-actions .uiverse-orbit:focus-visible:after{opacity:.8}
 .hero-actions .uiverse-orbit:hover:before,
 .hero-actions .uiverse-orbit:focus-visible:before{
   box-shadow:
