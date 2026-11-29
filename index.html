@@ -660,7 +660,7 @@ decryptBtn.addEventListener("click",async function(){const password=$("password"
   menu.setAttribute("aria-label","Explore the research environment");
   menu.innerHTML='<div class="workspace-menu-head"><div><small>RESEARCH_OS / NAVIGATION INDEX</small><br><strong>Explore the workspace</strong></div><button class="workspace-action" id="explore-close">Close ×</button></div><div class="workspace-menu-grid" id="workspace-menu-grid"></div><div class="workspace-menu-foot"><span>MODULAR COLLECTIONS / EXPANDABLE INFORMATION ARCHITECTURE</span><span>SELECT A DOMAIN TO EXPLORE ↗</span></div>';
   document.body.append(menu);
-  const entries=[
+  window.AHE_COLLECTIONS=window.AHE_COLLECTIONS||[
     ["01","Overview","Research purpose and current status","top"],
     ["02","System architecture","Workflow, components and design boundaries","experience"],
     ["03","Field notes","Research observations and technical context","field-notes"],
@@ -670,6 +670,7 @@ decryptBtn.addEventListener("click",async function(){const password=$("password"
     ["07","Evaluation","Research methodology and limitations","research"],
     ["08","Reference library","Standards, textbooks and primary sources","references"]
   ];
+  const entries=window.AHE_COLLECTIONS;
   const grid=menu.querySelector("#workspace-menu-grid");
   grid.innerHTML=entries.map(([n,title,desc,id])=>'<a class="workspace-menu-card" href="#'+id+'"><span class="index">'+n+' / COLLECTION</span><strong>'+title+'</strong><span>'+desc+'</span></a>').join("");
   const toggle=document.getElementById("explore-toggle"),close=document.getElementById("explore-close");
@@ -685,8 +686,10 @@ decryptBtn.addEventListener("click",async function(){const password=$("password"
   search.innerHTML='<div class="search-shell" role="dialog" aria-modal="true" aria-label="Search the research environment"><div class="search-input-wrap"><span>⌕</span><input id="workspace-search-input" type="search" autocomplete="off" placeholder="Search projects, architecture, research, standards…"></div><div id="workspace-search-results"></div><div class="search-hint"><span>↑ ↓ TO NAVIGATE · ENTER TO OPEN</span><span>ESC TO CLOSE</span></div></div>';
   document.body.append(search);
   const searchInput=search.querySelector("input"),results=search.querySelector("#workspace-search-results");
+  window.AHE_CONTENT_INDEX=window.AHE_CONTENT_INDEX||[];
   const index=[
     ...entries.map(([n,title,desc,id])=>({title,desc,id,kind:"COLLECTION"})),
+    ...window.AHE_CONTENT_INDEX,
     {title:"ML-KEM / FIPS 203",desc:"Post-quantum key encapsulation standard","id":"references","kind":"NIST STANDARD"},
     {title:"ML-DSA / FIPS 204",desc:"Post-quantum digital signatures","id":"references","kind":"NIST STANDARD"},
     {title:"SLH-DSA / FIPS 205",desc:"Stateless hash-based signatures","id":"references","kind":"NIST STANDARD"},
