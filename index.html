@@ -1,552 +1,96 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#05060a">
-<meta name="description" content="AHE — Adaptive Hashing Encryption. An experimental cryptographic research system exploring inspectable, modular protection workflows.">
-<title>AHE / RESEARCH_OS — Adaptive Hashing Encryption</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b12">
+<meta name="description" content="Tony Ngoepe — engineering, security and cryptographic research. An inspectable portfolio of systems, experiments and technical evidence.">
+<title>HAK3DU / ENGINEERING RESEARCH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#05060a;--bg2:#090d14;--panel:rgba(10,14,22,.78);--fg:#e7edf1;--dim:#87929e;--faint:#3a4651;--cyan:#4ec9d4;--blue:#3a8fd4;--gold:#c8a45c;--green:#3ecf8e;--line:rgba(78,201,212,.13);--line2:rgba(78,201,212,.32);--mono:ui-monospace,'SFMono-Regular',Consolas,monospace;--disp:'Space Grotesk',sans-serif;--body:'Inter',sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:82px}body{background:var(--bg);color:var(--fg);font:300 15px/1.7 var(--body);overflow-x:hidden}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{color:inherit;cursor:pointer}.mono{font:10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}.wrap{width:min(1240px,calc(100% - 64px));margin:auto}.grain{position:fixed;inset:0;z-index:99;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:130px}
-.gridbg{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(120,165,185,.075) 1px,transparent 1.4px);background-size:27px 27px;mask-image:linear-gradient(#000,transparent 80%)}
-#progress{position:fixed;top:0;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--gold));z-index:500}
-.topbar{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,4vw,58px);background:linear-gradient(180deg,rgba(5,6,10,.94),rgba(5,6,10,.48),transparent);transition:background .3s}
-.brand{font:11px var(--mono);letter-spacing:.2em;color:#d9e5eb;display:flex;align-items:center;gap:11px}.brand i{width:8px;height:8px;background:var(--cyan);box-shadow:0 0 14px var(--cyan);border-radius:1px}.brand span{color:var(--dim)}
-.nav{display:flex;gap:clamp(15px,2.4vw,34px);align-items:center}.nav a{font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#9ba8b2;transition:color .25s}.nav a:hover,.nav a.active{color:var(--cyan)}.nav .repo{border:1px solid var(--line2);padding:9px 13px;border-radius:2px;color:var(--cyan)}
-#menu{display:none;background:transparent;border:1px solid var(--line);padding:7px 10px}
-#rail{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:250;display:flex;flex-direction:column;gap:12px}
-.rl{width:22px;height:22px;display:grid;place-items:center;cursor:pointer;color:#63717d;font:9px var(--mono);position:relative;transition:color .25s}.rl:after{content:'';position:absolute;right:27px;width:0;height:1px;background:var(--cyan);transition:width .3s}.rl:hover,.rl.active{color:var(--cyan)}.rl.active:after{width:18px}.rl span{position:absolute;right:34px;white-space:nowrap;background:#0b1119;border:1px solid var(--line);padding:4px 8px;font:9px var(--mono);letter-spacing:.12em;opacity:0;transform:translateX(5px);transition:.2s;pointer-events:none}.rl:hover span{opacity:1;transform:none}
-.hero{min-height:100svh;position:relative;display:flex;align-items:center;overflow:hidden;isolation:isolate;padding:130px 0 78px}
-.hero-photo{position:absolute;inset:0;z-index:-3;background:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2200&q=82') center 48%/cover;opacity:.38;transform:scale(1.035);animation:slowzoom 22s ease-in-out infinite alternate}
-.hero:before{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(5,6,10,.97) 0%,rgba(5,6,10,.78) 48%,rgba(5,6,10,.42) 100%),linear-gradient(0deg,var(--bg),transparent 30%,rgba(5,6,10,.3))}
-.hero:after{content:'';position:absolute;inset:0;z-index:-1;opacity:.35;background-image:linear-gradient(rgba(78,201,212,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(78,201,212,.08) 1px,transparent 1px);background-size:84px 84px;mask-image:linear-gradient(90deg,#000,transparent 85%)}
-.hero-inner{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:5vw}
-.hero-copy{max-width:700px}.eyebrow{display:flex;align-items:center;gap:13px;color:var(--cyan);font:10px var(--mono);letter-spacing:.23em;text-transform:uppercase}.eyebrow:before{content:'';width:34px;height:1px;background:var(--cyan)}
-h1{font:500 clamp(56px,8.1vw,112px)/.91 var(--disp);letter-spacing:-.085em;margin:27px 0 26px;text-transform:uppercase}h1 .outline{color:transparent;-webkit-text-stroke:1px rgba(226,239,244,.8)}h1 .cyan{color:var(--cyan)}
-.hero-copy>p{max-width:540px;color:#b1bdc5;font-size:16px;line-height:1.85}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;gap:12px;padding:13px 17px;border:1px solid var(--line2);font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase;transition:transform .25s var(--ease),background .25s,border-color .25s}.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#041014}.btn:hover{transform:translateY(-3px);border-color:var(--cyan)}.btn.ghost{background:rgba(7,13,19,.4);color:#d8e4e9}.hero-meta{display:flex;gap:25px;flex-wrap:wrap;margin-top:52px;color:#8a9aa5;font:9px var(--mono);letter-spacing:.16em;text-transform:uppercase}.hero-meta span:before{content:'+';color:var(--gold);margin-right:8px}
-.system-window{position:relative;border:1px solid rgba(78,201,212,.28);background:linear-gradient(145deg,rgba(12,22,31,.9),rgba(5,9,15,.88));box-shadow:0 35px 100px rgba(0,0,0,.45),inset 0 0 60px rgba(78,201,212,.035);backdrop-filter:blur(16px);transform:perspective(1000px) rotateY(-5deg) rotateX(2deg);transition:transform .6s var(--ease)}
-.system-window:hover{transform:perspective(1000px) rotateY(0) rotateX(0) translateY(-5px)}
-.window-top{height:42px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#81909a;font:9px var(--mono);letter-spacing:.14em}.lights{display:flex;gap:5px}.lights i{width:6px;height:6px;border-radius:50%;background:#3b4b56}.lights i:first-child{background:var(--cyan)}.window-body{padding:22px}.window-label{display:flex;justify-content:space-between;color:#91a3ae;font:9px var(--mono);letter-spacing:.16em}.signal{height:130px;position:relative;margin:18px 0 14px;overflow:hidden;border:1px solid rgba(78,201,212,.1);background:linear-gradient(180deg,rgba(78,201,212,.035),transparent)}
-.signal svg{width:100%;height:100%}.signal .scan{position:absolute;top:0;bottom:0;width:1px;background:var(--cyan);box-shadow:0 0 14px var(--cyan);animation:scan 4.5s linear infinite}
-.packet{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.packet-step{border:1px solid var(--line);padding:12px 9px;min-height:77px;background:rgba(78,201,212,.025);transition:.25s}.packet-step b{display:block;font:9px var(--mono);color:var(--cyan);margin-bottom:7px}.packet-step small{font:9px var(--mono);color:#8e9ca7;line-height:1.4;display:block}.packet-step.current{border-color:var(--cyan);background:rgba(78,201,212,.1);box-shadow:inset 0 0 22px rgba(78,201,212,.05)}
-.window-foot{display:flex;justify-content:space-between;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font:9px var(--mono);color:#7c8b96;letter-spacing:.12em}.live-dot{color:var(--green)}.live-dot:before{content:'';display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;margin-right:7px;box-shadow:0 0 9px var(--green)}
-.section{position:relative;padding:120px 0;overflow:hidden}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}.section-head h2{font:500 clamp(38px,5.3vw,68px)/.98 var(--disp);letter-spacing:-.07em;text-transform:uppercase;margin-top:13px}.section-head p{max-width:390px;color:var(--dim);font-size:13px;line-height:1.9}.index{font:10px var(--mono);color:var(--gold);letter-spacing:.15em}
-#experience{background:linear-gradient(180deg,#070b10,#080d13 80%,#05060a)}
-.experience-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:7vw;align-items:center}
-.stage-list{border-top:1px solid var(--line)}.stage{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:20px 12px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;width:100%;transition:background .3s,padding .3s}.stage .num{font:10px var(--mono);color:var(--gold)}.stage strong{font:500 17px var(--disp);letter-spacing:-.03em;display:block}.stage small{display:block;color:var(--dim);font-size:11px;margin-top:3px}.stage em{font:9px var(--mono);color:#60717c;font-style:normal}.stage.active,.stage:hover{background:linear-gradient(90deg,rgba(78,201,212,.1),transparent);padding-left:20px}.stage.active strong,.stage.active em{color:var(--cyan)}
-.blueprint{position:relative;min-height:470px;border:1px solid var(--line2);background:radial-gradient(ellipse at 50% 48%,rgba(40,142,160,.15),transparent 52%),linear-gradient(140deg,rgba(13,23,31,.96),rgba(5,8,13,.95));overflow:hidden;display:grid;place-items:center}
-.blueprint:before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(78,201,212,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(78,201,212,.07) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse,#000,transparent 82%)}
-.blueprint svg{position:relative;width:90%;max-width:560px;overflow:visible}.node{fill:#0b1a23;stroke:var(--cyan);stroke-width:1.4}.node-label{fill:#d5e6eb;font:10px var(--mono);letter-spacing:1px}.node-sub{fill:#8296a1;font:8px var(--mono)}.wire{fill:none;stroke:rgba(78,201,212,.48);stroke-width:1.2;stroke-dasharray:5 7;animation:dash 12s linear infinite}.pulse{fill:var(--cyan);filter:drop-shadow(0 0 5px var(--cyan));animation:pulse 2.5s ease-in-out infinite}.blueprint-caption{position:absolute;left:18px;bottom:15px;right:18px;display:flex;justify-content:space-between;color:#71838e;font:9px var(--mono);letter-spacing:.14em}
-.stage-detail{margin-top:20px;display:flex;justify-content:space-between;gap:24px;align-items:start}.stage-detail h3{font:500 26px var(--disp);letter-spacing:-.04em}.stage-detail p{max-width:450px;color:var(--dim);font-size:12px;line-height:1.8}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.tags span{border:1px solid var(--line);padding:5px 8px;color:var(--cyan);font:8px var(--mono);letter-spacing:.12em}
-#field-notes{background:#070a0f}.feature-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}.feature{min-height:360px;position:relative;overflow:hidden;border:1px solid var(--line);background:#0b1118}.feature img{width:100%;height:100%;min-height:360px;object-fit:cover;position:absolute;inset:0;opacity:.56;transition:transform .8s var(--ease),opacity .5s}.feature:hover img{transform:scale(1.055);opacity:.72}.feature:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,7,11,.96),rgba(4,7,11,.04) 75%)}.feature-copy{position:absolute;z-index:1;left:26px;right:26px;bottom:25px}.feature-copy .mono{color:var(--gold)}.feature-copy h3{font:500 clamp(25px,3vw,38px)/1.05 var(--disp);letter-spacing:-.05em;margin:12px 0}.feature-copy p{max-width:520px;color:#b0bdc4;font-size:12px}.feature.small .feature-copy h3{font-size:28px}
-#archive{background:#080c12}.archive-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px}.archive-tile{position:relative;min-height:310px;overflow:hidden;border:1px solid var(--line);background:#101820;cursor:pointer;isolation:isolate}.archive-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.57;transition:transform .8s var(--ease),opacity .5s}.archive-tile:hover img{transform:scale(1.07);opacity:.78}.archive-tile:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,7,11,.9),transparent 70%);z-index:0}.tile-caption{position:absolute;z-index:1;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;align-items:end}.tile-caption strong{font:500 19px var(--disp)}.tile-caption span{font:9px var(--mono);color:var(--cyan);letter-spacing:.14em}
-#architecture{background:linear-gradient(180deg,#06090e,#0b1118)}.architecture-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.architecture-photo{position:relative;min-height:520px;border:1px solid var(--line);overflow:hidden}.architecture-photo img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;opacity:.58}.architecture-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,7,11,.8),transparent 70%),linear-gradient(90deg,rgba(5,7,11,.15),rgba(5,7,11,.45))}.photo-stamp{position:absolute;z-index:2;left:20px;bottom:20px;border-left:2px solid var(--cyan);padding-left:13px;font:9px/1.8 var(--mono);color:#d2e1e7;letter-spacing:.15em}
-.layers{border-top:1px solid var(--line)}.layer{display:grid;grid-template-columns:40px 1fr;gap:13px;padding:19px 0;border-bottom:1px solid var(--line)}.layer .n{font:10px var(--mono);color:var(--gold);padding-top:3px}.layer h3{font:500 18px var(--disp)}.layer p{font-size:11px;color:var(--dim);line-height:1.75;margin-top:4px}
-#lab{background:#06090e}.lab-shell{border:1px solid var(--line2);display:grid;grid-template-columns:.75fr 1.25fr;background:linear-gradient(140deg,rgba(13,23,31,.94),rgba(6,9,14,.98));box-shadow:0 30px 90px rgba(0,0,0,.28)}.lab-info{padding:34px;border-right:1px solid var(--line)}.lab-info h3{font:500 31px/.98 var(--disp);letter-spacing:-.05em;margin:18px 0}.lab-info p{font-size:12px;color:var(--dim);line-height:1.9}.api-status{display:flex;align-items:center;gap:9px;border-top:1px solid var(--line);padding-top:18px;margin-top:28px;font:9px var(--mono);letter-spacing:.14em;color:#82919c}.api-status i{width:6px;height:6px;border-radius:50%;background:var(--gold)}.api-status.ok i{background:var(--green);box-shadow:0 0 9px var(--green)}
-.lab-form{padding:34px}.field{display:grid;gap:8px;margin-bottom:17px}.field label{font:9px var(--mono);letter-spacing:.16em;color:#9aa9b3;text-transform:uppercase}.field textarea,.field input{width:100%;background:#05090e;border:1px solid var(--line);padding:13px;color:var(--fg);outline:none;font:12px var(--mono);resize:vertical}.field textarea:focus,.field input:focus{border-color:var(--cyan)}.lab-actions{display:flex;gap:10px;flex-wrap:wrap}.lab-actions button{background:var(--cyan);color:#041014;border:1px solid var(--cyan);padding:11px 15px;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}.lab-actions button.secondary{background:transparent;color:var(--cyan)}.lab-actions button:disabled{opacity:.5;cursor:wait}.output{margin-top:18px;min-height:88px;padding:14px;background:#030609;border:1px solid var(--line);color:#a7e7d8;white-space:pre-wrap;overflow-wrap:anywhere;font:10px/1.7 var(--mono)}
-#research{background:#090e14}.research-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.research-card{padding:26px 25px 28px 0}.research-card+.research-card{border-left:1px solid var(--line);padding-left:25px}.research-card .mono{color:var(--gold)}.research-card h3{font:500 20px var(--disp);margin:24px 0 9px}.research-card p{font-size:11px;color:var(--dim);line-height:1.9}.caveat{margin-top:26px;padding:18px 20px;border:1px solid rgba(200,164,92,.3);background:rgba(200,164,92,.045);color:#b8c1c6;font-size:11px;line-height:1.8}.caveat strong{color:var(--gold);font:9px var(--mono);letter-spacing:.14em;display:block;margin-bottom:7px}
-.closing{padding:100px 0;background:linear-gradient(110deg,rgba(10,27,34,.8),rgba(5,6,10,.9)),url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1800&q=78') center/cover;border-top:1px solid var(--line)}.closing-inner{display:flex;align-items:end;justify-content:space-between;gap:30px}.closing h2{font:500 clamp(42px,6vw,76px)/.95 var(--disp);letter-spacing:-.07em;text-transform:uppercase;margin-top:16px}.closing p{color:#9baab3;font-size:12px;max-width:430px;margin-top:18px}
-footer{padding:24px 0;border-top:1px solid var(--line);background:#040609}.footer-inner{display:flex;justify-content:space-between;gap:20px;color:#63727e;font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:none}
-@keyframes slowzoom{to{transform:scale(1.12)}}@keyframes scan{0%{left:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}@keyframes dash{to{stroke-dashoffset:-120}}@keyframes pulse{50%{opacity:.25;transform:scale(.7)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
-@media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:50px}.hero{padding-top:145px}.system-window{max-width:680px;transform:none}.experience-grid,.architecture-grid{grid-template-columns:1fr;gap:38px}.feature-grid{grid-template-columns:1fr 1fr}.feature:first-child{grid-column:span 2}.archive-grid{grid-template-columns:1fr 1fr}.lab-shell{grid-template-columns:1fr}.lab-info{border-right:0;border-bottom:1px solid var(--line)}#rail{right:10px}}
-@media(max-width:640px){.wrap{width:calc(100% - 36px)}.topbar{padding:15px 18px}.nav{display:none;position:absolute;top:58px;left:12px;right:12px;padding:20px;background:rgba(5,8,13,.97);border:1px solid var(--line);flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav a{padding:8px}.nav .repo{text-align:center}#menu{display:block}.hero{padding:120px 0 65px}.hero-inner{gap:40px}h1{font-size:clamp(53px,15vw,78px)}.hero-copy>p{font-size:14px}.hero-meta{gap:13px;margin-top:35px}.window-body{padding:15px}.packet{grid-template-columns:repeat(2,1fr)}.section{padding:82px 0}.section-head{display:block;margin-bottom:34px}.section-head p{margin-top:16px}.blueprint{min-height:340px}.stage-detail{display:block}.stage-detail p{margin-top:10px}.feature-grid,.archive-grid{grid-template-columns:1fr}.feature:first-child{grid-column:auto}.feature,.feature img{min-height:280px}.archive-tile{min-height:260px}.architecture-photo{min-height:330px}.lab-info,.lab-form{padding:22px}.research-grid{grid-template-columns:1fr}.research-card,.research-card+.research-card{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}.research-card:last-child{border-bottom:0}.closing-inner{display:block}.closing .btn{margin-top:25px}#rail{display:none}.footer-inner{flex-direction:column}.stage{grid-template-columns:34px 1fr auto}.stage em{display:none}}
-
-/* Research references and API configuration clarity. */
-.reference-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.reference-card{display:flex;flex-direction:column;min-height:235px;padding:22px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(13,23,31,.92),rgba(6,9,14,.96))}.ref-type{font:9px var(--mono);letter-spacing:.14em;color:var(--gold)}.reference-card h3{font:500 20px var(--disp);line-height:1.2;margin:16px 0 9px}.reference-card p{font-size:11px;color:var(--dim);line-height:1.8;flex:1}.reference-card a{display:inline-block;margin-top:17px;color:var(--cyan);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}.reference-card a:hover{color:#fff}.reference-note{margin-top:18px;color:#b6a57f;font-size:11px;line-height:1.8}.api-warning{color:#c9ae7d;font-size:10px;line-height:1.7;margin-top:4px}.lab-actions button:disabled{opacity:.45;cursor:not-allowed}@media(max-width:900px){.reference-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.reference-grid{grid-template-columns:1fr}}
-</style>
-
-<style id="below-hero-redesign">
-/* AHE editorial instrument — below-the-fold redesign. Hero intentionally untouched. */
-:root{--paper:#e8edf0;--muted:#94a3ad;--hair:rgba(153,184,199,.18);--acid:#83dce4;--amber:#d7b77b}
-body{background:#070a0e}
-.section{padding:clamp(82px,10vw,150px) 0}
-.section .wrap{width:min(1320px,calc(100% - 9vw))}
-.kicker{font:10px var(--mono);letter-spacing:.2em;color:var(--acid);text-transform:uppercase}
-.display{font:500 clamp(42px,6.5vw,88px)/.94 var(--disp);letter-spacing:-.075em;text-transform:uppercase}
-.lede{max-width:430px;color:var(--muted);font-size:13px;line-height:1.9}
-.section-intro{display:grid;grid-template-columns:1.1fr .7fr;align-items:end;gap:5vw;margin-bottom:clamp(38px,6vw,82px)}
-.section-intro .display{margin-top:18px}
-.section-intro .lede{justify-self:end}
-#experience{background:linear-gradient(180deg,#080d13,#0a1118 70%,#080c12);border-top:1px solid var(--hair)}
-.workflow-topline{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);font:9px var(--mono);letter-spacing:.16em;color:#81939e}
-.workflow-topline span:last-child{color:var(--amber)}
-.workflow-console{display:grid;grid-template-columns:.72fr 1.28fr;min-height:510px;border-bottom:1px solid var(--hair)}
-.workflow-tabs{display:flex;flex-direction:column;border-right:1px solid var(--hair)}
-.workflow-tabs .stage{flex:1;display:grid;grid-template-columns:48px 1fr 18px;align-items:center;gap:10px;padding:22px 18px;border:0;border-bottom:1px solid var(--hair);background:transparent;text-align:left}
-.workflow-tabs .stage:last-child{border-bottom:0}
-.workflow-tabs .stage .num{font:11px var(--mono);color:var(--amber)}
-.workflow-tabs .stage strong{font:500 clamp(17px,1.8vw,23px) var(--disp);letter-spacing:-.04em}
-.workflow-tabs .stage small{font:10px var(--mono);color:#84949e;display:block;margin-top:7px;letter-spacing:.04em}
-.workflow-tabs .stage em{font:12px var(--mono);font-style:normal;color:#647783}
-.workflow-tabs .stage.active{background:linear-gradient(90deg,rgba(95,204,216,.13),rgba(95,204,216,.015));box-shadow:inset 3px 0 var(--acid)}
-.workflow-tabs .stage.active strong,.workflow-tabs .stage.active em{color:var(--acid)}
-.workflow-visual{position:relative;min-height:510px;overflow:hidden;background:radial-gradient(ellipse at 55% 45%,rgba(51,143,160,.18),transparent 48%),linear-gradient(145deg,#101b24,#080e15)}
-.workflow-visual:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(136,190,204,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(136,190,204,.055) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(135deg,#000,transparent 90%)}
-.workflow-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,rgba(131,220,228,.12) 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,rgba(131,220,228,.1) 50%,transparent 50.2%);pointer-events:none}
-#workflowCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
-.workflow-readout{position:absolute;left:clamp(20px,4vw,54px);right:clamp(20px,4vw,54px);bottom:30px;z-index:2;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end}
-.workflow-readout h3{font:500 clamp(26px,3vw,42px)/1 var(--disp);letter-spacing:-.055em;margin:9px 0}
-.workflow-readout p{max-width:470px;color:#a4b4bd;font-size:12px;line-height:1.8}
-.readout-state{font:9px var(--mono);color:var(--acid);letter-spacing:.15em;border:1px solid var(--hair);padding:11px 13px;white-space:nowrap}
-.workflow-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
-.workflow-tags span{font:8px var(--mono);letter-spacing:.12em;color:#b9d9de;border:1px solid rgba(131,220,228,.24);padding:6px 8px}
-#field-notes{background:#080b10}
-.manifesto{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:stretch}
-.manifesto-image{position:relative;min-height:560px;overflow:hidden;background:#0d1821}
-.manifesto-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.72);transition:transform 1s cubic-bezier(.16,1,.3,1),filter .5s}
-.manifesto-image:hover img{transform:scale(1.045);filter:saturate(.9) brightness(.84)}
-.manifesto-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,8,13,.75),transparent 58%),linear-gradient(90deg,rgba(4,8,13,.1),rgba(4,8,13,.28))}
-.image-index{position:absolute;z-index:2;left:24px;bottom:22px;font:9px var(--mono);letter-spacing:.17em;color:#d2e4e9}
-.manifesto-copy{display:flex;flex-direction:column;justify-content:space-between;padding:10px 0}
-.manifesto-copy .display{font-size:clamp(38px,5.2vw,70px);margin:24px 0}
-.manifesto-copy .lede{max-width:510px}
-.manifesto-quote{margin-top:55px;border-top:1px solid var(--hair);padding-top:22px;display:grid;grid-template-columns:40px 1fr;gap:15px}
-.manifesto-quote b{font:12px var(--mono);color:var(--amber)}
-.manifesto-quote p{font:400 clamp(18px,2vw,25px)/1.35 var(--disp);letter-spacing:-.03em;color:#dce6eb;max-width:480px}
-.note-meta{display:flex;justify-content:space-between;gap:15px;margin-top:40px;padding-top:15px;border-top:1px solid var(--hair);font:9px var(--mono);letter-spacing:.12em;color:#82939e}
-#archive{background:#0c131a;border-block:1px solid var(--hair)}
-.archive-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:48px}
-.archive-head .display{max-width:650px;margin-top:16px}
-.archive-head .lede{max-width:300px}
-.archive-strip{display:grid;grid-template-columns:1.25fr .8fr .8fr;gap:12px}
-.archive-frame{position:relative;min-height:400px;overflow:hidden;background:#111b24}
-.archive-frame:nth-child(2){margin-top:45px;min-height:355px}
-.archive-frame:nth-child(3){margin-top:90px;min-height:310px}
-.archive-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.65) brightness(.7);transition:transform .9s cubic-bezier(.16,1,.3,1),filter .5s}
-.archive-frame:hover img{transform:scale(1.06);filter:saturate(.9) brightness(.85)}
-.archive-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,8,13,.86),transparent 62%)}
-.archive-label{position:absolute;z-index:2;left:20px;right:20px;bottom:19px;display:flex;justify-content:space-between;align-items:end;gap:10px}
-.archive-label strong{font:500 clamp(17px,2vw,24px) var(--disp);letter-spacing:-.04em}
-.archive-label span{font:8px var(--mono);color:var(--acid);letter-spacing:.12em}
-#architecture{background:#070b10}
-.architecture-lead{display:grid;grid-template-columns:.7fr 1.3fr;gap:6vw;align-items:start;margin-bottom:65px}
-.architecture-lead .display{font-size:clamp(40px,5.6vw,76px)}
-.architecture-lead .lede{padding-top:8px}
-.stack-map{border-top:1px solid var(--hair)}
-.stack-row{display:grid;grid-template-columns:90px 1fr 1fr;gap:24px;align-items:center;padding:28px 12px;border-bottom:1px solid var(--hair);transition:background .25s,padding .25s}
-.stack-row:hover{background:rgba(131,220,228,.045);padding-inline:22px}
-.stack-no{font:11px var(--mono);color:var(--amber)}
-.stack-title{font:500 clamp(20px,2.4vw,30px) var(--disp);letter-spacing:-.05em}
-.stack-desc{font-size:11px;line-height:1.85;color:var(--muted);max-width:440px}
-.stack-type{display:block;font:8px var(--mono);letter-spacing:.14em;color:var(--acid);margin-top:8px}
-#lab{background:linear-gradient(140deg,#0c1821,#070b10 70%);border-block:1px solid var(--hair)}
-.lab-header{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}
-.lab-header .display{margin-top:15px}
-.lab-interface{display:grid;grid-template-columns:.8fr 1.2fr;border:1px solid rgba(131,220,228,.24);background:rgba(4,9,14,.76);box-shadow:0 35px 90px rgba(0,0,0,.28)}
-.lab-aside{padding:34px;border-right:1px solid var(--hair);display:flex;flex-direction:column;justify-content:space-between;min-height:410px}
-.lab-aside h3{font:500 clamp(27px,3vw,40px)/1 var(--disp);letter-spacing:-.06em;margin:20px 0}
-.lab-aside p{font-size:12px;line-height:1.9;color:var(--muted);max-width:340px}
-.lab-endpoint{margin-top:30px;padding-top:15px;border-top:1px solid var(--hair);font:9px var(--mono);letter-spacing:.1em;color:#9aabb4}
-.lab-endpoint strong{display:block;color:var(--acid);font-weight:400;margin-top:8px}
-.lab-controls{padding:34px}
-.lab-controls .field label{color:#a8b9c1}
-.lab-controls .field textarea,.lab-controls .field input{background:#05090e;border-color:var(--hair);border-radius:0}
-.lab-controls .lab-actions button{border-radius:0;letter-spacing:.14em}
-.lab-controls .output{border-color:var(--hair);background:#03070b;min-height:110px}
-#research{background:#0a1016}
-.evidence-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-.evidence-item{padding:28px 25px 32px 0;min-height:250px;position:relative}
-.evidence-item+.evidence-item{border-left:1px solid var(--hair);padding-left:25px}
-.evidence-item .n{font:10px var(--mono);color:var(--amber)}
-.evidence-item h3{font:500 clamp(20px,2.3vw,29px) var(--disp);letter-spacing:-.045em;margin:40px 0 12px}
-.evidence-item p{font-size:11px;line-height:1.9;color:var(--muted);max-width:310px}
-.research-status{margin-top:45px;display:grid;grid-template-columns:180px 1fr;gap:25px;padding:22px 0;border-top:1px solid rgba(215,183,123,.35);border-bottom:1px solid rgba(215,183,123,.35)}
-.research-status strong{font:9px var(--mono);letter-spacing:.14em;color:var(--amber)}
-.research-status p{font-size:11px;line-height:1.9;color:#aebbc3;max-width:850px}
-.closing{padding:clamp(90px,12vw,160px) 0;background:linear-gradient(90deg,rgba(4,9,14,.96),rgba(4,9,14,.7)),url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1800&q=78') center/cover}
-.closing-inner{align-items:end}.closing h2{font-size:clamp(48px,7vw,94px);letter-spacing:-.085em}
-@media(max-width:850px){
- .section-intro,.manifesto,.architecture-lead{grid-template-columns:1fr}
- .section-intro .lede{justify-self:start}.workflow-console{grid-template-columns:1fr}
- .workflow-tabs{display:grid;grid-template-columns:1fr 1fr;border-right:0;border-bottom:1px solid var(--hair)}
- .workflow-tabs .stage{min-height:112px}.workflow-visual{min-height:420px}
- .manifesto-image{min-height:390px}.archive-strip{grid-template-columns:1fr 1fr}
- .archive-frame:nth-child(2),.archive-frame:nth-child(3){margin-top:0;min-height:330px}
- .archive-frame:first-child{grid-column:span 2;min-height:390px}
- .stack-row{grid-template-columns:60px 1fr}.stack-desc{grid-column:2}
- .lab-interface{grid-template-columns:1fr}.lab-aside{min-height:260px;border-right:0;border-bottom:1px solid var(--hair)}
-}
-@media(max-width:600px){
- .section .wrap{width:calc(100% - 36px)}.workflow-tabs .stage{grid-template-columns:30px 1fr;padding:15px 9px}
- .workflow-tabs .stage em{display:none}.workflow-tabs .stage strong{font-size:16px}
- .workflow-visual{min-height:390px}.workflow-readout{grid-template-columns:1fr}.readout-state{justify-self:start}
- .manifesto-image{min-height:300px}.manifesto-quote{margin-top:35px}
- .archive-head,.lab-header{display:block}.archive-head .lede,.lab-header .lede{margin-top:18px}
- .archive-strip{grid-template-columns:1fr}.archive-frame:first-child{grid-column:auto}
- .archive-frame,.archive-frame:nth-child(2),.archive-frame:nth-child(3){min-height:280px}
- .stack-row{grid-template-columns:38px 1fr;gap:12px;padding:22px 4px}
- .stack-title{font-size:20px}.stack-desc{grid-column:2}
- .lab-aside,.lab-controls{padding:22px}.evidence-grid{grid-template-columns:1fr}
- .evidence-item,.evidence-item+.evidence-item{padding:24px 0;border-left:0;border-bottom:1px solid var(--hair);min-height:0}
- .evidence-item h3{margin:18px 0 8px}.research-status{grid-template-columns:1fr;gap:12px}
-}
-@media(prefers-reduced-motion:reduce){.manifesto-image img,.archive-frame img{transition:none}}
-</style>
-<script>
-/* Restore AHE appearance before first paint. */
-try{
-  const saved=localStorage.getItem("ahe-theme");
-  const light=saved?saved==="light":window.matchMedia("(prefers-color-scheme: light)").matches;
-  if(light)document.documentElement.classList.add("light");
-}catch(e){}
-</script>
-
-<style id="ahe-theme-and-message">
-:root{
- --page:#070b10;--surface:#0d151e;--surface2:#111e29;--ink:#e8f0f3;--sub:#a2b1ba;
- --edge:rgba(131,220,228,.2);--edge-strong:rgba(131,220,228,.42);
- --accent:#63d5df;--accent2:#6daee2;--signal:#e0bb79;--copy:#c0ccd2;
- --navbg:rgba(7,11,16,.9);
-}
-:root.light{
- --page:#f1f4f6;--surface:#ffffff;--surface2:#e7eef2;--ink:#14232c;--sub:#4f626d;
- --edge:rgba(22,91,111,.2);--edge-strong:rgba(16,116,137,.42);
- --accent:#087f91;--accent2:#286eaa;--signal:#956a24;--copy:#334b57;
- --navbg:rgba(245,248,249,.94);
- color-scheme:light;
-}
-:root:not(.light){color-scheme:dark}
-html{background:var(--page)}
-body{background:var(--page);color:var(--ink);transition:background .35s,color .35s}
-#themeBtn{position:fixed;left:22px;bottom:22px;z-index:600;width:46px;height:46px;border:1px solid var(--edge-strong);border-radius:50%;background:var(--surface);color:var(--accent);display:grid;place-items:center;font:20px var(--body);box-shadow:0 8px 28px rgba(0,0,0,.18);transition:transform .25s,background .3s,color .3s}
-#themeBtn:hover{transform:translateY(-3px);border-color:var(--accent)}
-#themeBtn:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.theme-tip{position:fixed;left:78px;bottom:34px;z-index:600;color:var(--sub);font:9px var(--mono);letter-spacing:.12em;pointer-events:none}
-.topbar{background:linear-gradient(180deg,rgba(5,6,10,.96),rgba(5,6,10,.6),transparent)}
-.nav a{transition:color .25s}
-.section{background:var(--page)!important;color:var(--ink)}
-#experience,#field-notes,#archive,#architecture,#lab,#research{background:var(--page)!important}
-.workflow-topline,.stack-map,.stack-row,.manifesto-quote,.note-meta,.evidence-grid,.research-status{border-color:var(--edge)!important}
-.workflow-topline{color:var(--sub)}
-.workflow-topline span:last-child,.kicker,.workflow-readout .kicker,.workflow-tabs .stage.active strong,.workflow-tabs .stage.active em{color:var(--accent)}
-.workflow-tabs{border-color:var(--edge)}
-.workflow-tabs .stage{border-color:var(--edge);color:var(--ink)}
-.workflow-tabs .stage strong,.workflow-readout h3,.stack-title,.evidence-item h3,.manifesto-quote p{color:var(--ink)}
-.workflow-tabs .stage small,.lede,.stack-desc,.evidence-item p,.manifesto-copy .lede{color:var(--sub)}
-.workflow-tabs .stage.active{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 13%,transparent),transparent);box-shadow:inset 3px 0 var(--accent)}
-.workflow-visual{background:radial-gradient(ellipse at 55% 45%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 48%),linear-gradient(145deg,var(--surface2),var(--surface))}
-.workflow-visual:before{background-image:linear-gradient(color-mix(in srgb,var(--accent) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--accent) 9%,transparent) 1px,transparent 1px)}
-.workflow-readout p,.manifesto-quote p{color:var(--copy)}
-.readout-state,.workflow-tags span{border-color:var(--edge);color:var(--accent)}
-.manifesto-image:after{background:linear-gradient(0deg,rgba(4,8,13,.72),transparent 58%),linear-gradient(90deg,rgba(4,8,13,.08),rgba(4,8,13,.2))}
-.image-index{color:#f1f5f6}
-.archive-frame{background:var(--surface2)}
-.archive-frame:after{background:linear-gradient(0deg,rgba(3,8,13,.78),transparent 62%)}
-.stack-row:hover{background:color-mix(in srgb,var(--accent) 7%,transparent)}
-.stack-no,.evidence-item .n{color:var(--signal)}
-.stack-type,.archive-label span{color:var(--accent)}
-.lab-interface{background:var(--surface);border-color:var(--edge-strong);box-shadow:0 25px 70px rgba(0,0,0,.09)}
-.lab-aside{border-color:var(--edge)}
-.lab-aside h3{color:var(--ink)}
-.lab-aside p,.lab-endpoint{color:var(--sub)}
-.lab-endpoint strong{color:var(--accent)}
-.lab-controls .field label{color:var(--sub)}
-.lab-controls .field textarea,.lab-controls .field input{background:var(--surface2);color:var(--ink);border-color:var(--edge)}
-.lab-controls .field textarea::placeholder,.lab-controls .field input::placeholder{color:var(--sub)}
-.lab-controls .lab-actions button{background:var(--accent);border-color:var(--accent);color:#fff}
-.lab-controls .lab-actions button.secondary{background:transparent;color:var(--accent)}
-.lab-controls .output{background:var(--surface2);border-color:var(--edge);color:var(--ink)}
-.research-status{border-color:color-mix(in srgb,var(--signal) 45%,transparent)!important}
-.research-status strong{color:var(--signal)}
-.research-status p{color:var(--copy)}
-.closing{background:linear-gradient(100deg,rgba(5,10,15,.92),rgba(5,10,15,.75)),url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1800&q=78') center/cover}
-footer{background:var(--surface);border-color:var(--edge)}
-.footer-inner{color:var(--sub)}
-/* Keep the approved cinematic hero dark in both modes; the research canvas changes theme. */
-:root.light .hero{color:#e8f0f3}
-:root.light .hero-copy>p{color:#d1dce1}
-:root.light .hero-meta{color:#b6c5cc}
-:root.light .hero:before{background:linear-gradient(90deg,rgba(5,6,10,.97) 0%,rgba(5,6,10,.78) 48%,rgba(5,6,10,.42) 100%),linear-gradient(0deg,#070b10,transparent 30%,rgba(5,6,10,.3))}
-:root.light .topbar{background:linear-gradient(180deg,rgba(5,6,10,.96),rgba(5,6,10,.6),transparent)}
-:root.light .nav a{color:#c0ccd2}
-:root.light .nav a:hover,:root.light .nav a.active{color:#63d5df}
-:root.light .brand{color:#e8f0f3}
-@media(max-width:640px){#themeBtn{left:14px;bottom:14px;width:42px;height:42px}.theme-tip{left:64px;bottom:27px}}
-</style>
-
-<style id="ahe-color-language">
-:root{--c-data:#63d5df;--c-pqc:#6daee2;--c-seal:#b89adf;--c-proof:#e0bb79}
-:root.light{--c-data:#087f91;--c-pqc:#286eaa;--c-seal:#7950a6;--c-proof:#956a24}
-.flow-legend{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:8px!important;letter-spacing:.12em!important;color:var(--sub)!important}
-.flow-legend i{width:7px;height:7px;border-radius:50%;display:inline-block;margin-left:4px}
-.flow-legend .c-data{background:var(--c-data)}.flow-legend .c-pqc{background:var(--c-pqc)}.flow-legend .c-seal{background:var(--c-seal)}.flow-legend .c-proof{background:var(--c-proof)}
-:root.light .workflow-visual{background:radial-gradient(ellipse at 55% 45%,rgba(8,127,145,.1),transparent 48%),linear-gradient(145deg,#e4edf1,#f8fafb)}
-:root.light #workflowCanvas g[fill="#d9e9ed"]{fill:#172b36}
-:root.light #workflowCanvas g[fill="#8ea6b0"]{fill:#526c78}
-:root.light #workflowCanvas g[stroke="#d7b77b"]{stroke:#956a24}
-:root.light .workflow-visual:before{opacity:.65}
-<style id="ahe-cinematic-hero">
-/* Cinematic AHE hero: imagery is the focal point, typography is the counterweight. */
-.hero-cinematic{min-height:100svh;padding:116px 0 86px;background:#05080d;isolation:isolate}
-.hero-cinematic .hero-photo{background-image:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2200&q=85');background-position:center;background-size:cover;opacity:.2;filter:saturate(.82)}
-.hero-cinematic:before{background:linear-gradient(90deg,rgba(4,7,12,.98) 0%,rgba(4,7,12,.9) 38%,rgba(4,7,12,.48) 72%,rgba(4,7,12,.35) 100%),linear-gradient(0deg,#05080d 0%,transparent 28%,rgba(4,7,12,.35) 100%)}
-.hero-cinematic:after{opacity:.18;background-size:72px 72px;mask-image:linear-gradient(90deg,transparent 10%,#000 72%,transparent)}
-.hero-cinematic .hero-inner{width:min(1500px,calc(100% - 9vw));grid-template-columns:minmax(360px,.82fr) minmax(520px,1.18fr);gap:2vw;position:relative;z-index:2}
-.hero-cinematic .hero-copy{position:relative;z-index:5;max-width:690px;padding:30px 0}
-.hero-cinematic .eyebrow{font-size:9px;letter-spacing:.2em}.hero-cinematic .eyebrow-slash{color:var(--gold);padding:0 4px}
-.hero-cinematic h1{font-size:clamp(58px,7.4vw,108px);line-height:.88;letter-spacing:-.09em;margin:28px 0}
-.hero-cinematic .hero-copy>p{max-width:490px;font-size:15px;color:#bdc9d1}
-.hero-cinematic .hero-meta{gap:17px;margin-top:38px;font-size:8px}
-.hero-stage{position:relative;min-height:min(690px,76vh);height:690px;max-height:78vh;isolation:isolate;perspective:1200px;transform-style:preserve-3d}
-.hero-stage:before{content:"";position:absolute;inset:8% 2% 7% 0;border-radius:50%;background:radial-gradient(ellipse,rgba(30,128,155,.2),rgba(13,45,67,.08) 40%,transparent 70%);filter:blur(20px);z-index:-2}
-.stage-image{position:absolute;overflow:hidden;border:1px solid rgba(147,211,226,.3);background:#0b1824;box-shadow:0 35px 90px rgba(0,0,0,.48),0 0 45px rgba(43,167,190,.08);transform-style:preserve-3d}
-.stage-image img{width:100%;height:100%;display:block;object-fit:cover;filter:saturate(.78) contrast(1.08);transition:transform 1.2s cubic-bezier(.16,1,.3,1),filter .6s}
-.stage-image:hover img{transform:scale(1.07);filter:saturate(1.05) contrast(1.08)}
-.stage-image-earth{width:67%;height:74%;right:3%;top:9%;border-radius:48% 48% 3px 3px;clip-path:polygon(9% 0,100% 0,100% 100%,0 100%,0 14%);opacity:.76;transform:rotateY(-9deg) rotateZ(1deg)}
-.stage-image-earth:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,18,.03),rgba(4,10,18,.42)),linear-gradient(90deg,rgba(4,10,18,.18),transparent 60%)}
-.stage-image-circuit{width:43%;height:38%;left:1%;top:17%;z-index:3;transform:rotateY(12deg) rotateZ(-5deg);border-radius:3px}
-.stage-image-circuit:after,.stage-image-server:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(8,18,28,.08),rgba(6,14,23,.5))}
-.stage-image-server{width:48%;height:36%;right:0;bottom:8%;z-index:4;transform:rotateY(-11deg) rotateZ(4deg);border-radius:3px}
-.stage-orbit{position:absolute;z-index:5;left:24%;top:13%;width:68%;height:70%;border:1px solid rgba(104,218,232,.24);border-radius:50%;pointer-events:none;transform:rotate(-27deg) rotateY(22deg)}
-.stage-orbit-one:after{content:"";position:absolute;width:8px;height:8px;left:12%;top:21%;border-radius:50%;background:#9af5f5;box-shadow:0 0 22px 7px rgba(80,220,232,.55)}
-.stage-orbit-two{left:18%;top:21%;width:78%;height:59%;border-color:rgba(202,174,119,.32);transform:rotate(34deg) rotateY(-25deg)}
-.stage-constellation{position:absolute;z-index:6;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 10px rgba(91,215,229,.15));animation:constellationDrift 18s ease-in-out infinite alternate}
-.stage-core{position:absolute;z-index:7;left:48%;top:48%;width:210px;height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transform:translate(-50%,-50%) rotateY(-8deg);border:1px solid rgba(133,229,237,.38);border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(20,54,70,.86),rgba(4,11,19,.78) 70%);box-shadow:0 0 0 12px rgba(79,190,205,.035),0 0 65px rgba(52,190,207,.2),inset 0 0 38px rgba(76,194,213,.12);backdrop-filter:blur(12px)}
-.stage-core:before,.stage-core:after{content:"";position:absolute;inset:-13px;border:1px solid rgba(130,219,230,.23);border-radius:50%;animation:corePulse 5s ease-in-out infinite}
-.stage-core:after{inset:-25px;border-color:rgba(210,179,120,.18);animation-delay:1.5s}
-.core-overline,.core-index{font:8px var(--mono);letter-spacing:.17em;color:#9bcbd2}
-.stage-core strong{font:500 18px/1.03 var(--disp);letter-spacing:.03em;color:#e7f5f6;margin:13px 0}
-.stage-core strong em{font-style:normal;color:#82dce5}
-.core-index{font-size:7px;color:#9babb4}
-.stage-label{position:absolute;z-index:8;display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid rgba(146,204,218,.24);background:rgba(4,12,21,.7);backdrop-filter:blur(12px);font:8px/1.55 var(--mono);letter-spacing:.13em;color:#d0e2e9;box-shadow:0 12px 30px rgba(0,0,0,.25)}
-.stage-label i{width:6px;height:6px;border-radius:50%;background:#8ce8ef;box-shadow:0 0 12px #8ce8ef}
-.stage-label-top{left:10%;top:5%}.stage-label-bottom{right:1%;bottom:2%}.stage-label-bottom i{background:var(--gold);box-shadow:0 0 12px var(--gold)}
-.stage-caption{position:absolute;z-index:9;left:3%;right:3%;bottom:0;display:flex;justify-content:space-between;padding-top:14px;border-top:1px solid rgba(145,190,204,.22);font:8px var(--mono);letter-spacing:.16em;color:#91a7b2}
-.hero-bottomline{position:absolute;left:4.5%;right:4.5%;bottom:24px;display:flex;justify-content:space-between;z-index:5;font:8px var(--mono);letter-spacing:.18em;color:#728995}
-.hero-bottomline b{color:var(--cyan);font-size:13px;padding-left:8px}
-@keyframes constellationDrift{from{transform:translate3d(0,0,0) rotate(-1deg)}to{transform:translate3d(0,-9px,0) rotate(1deg)}}
-@keyframes corePulse{0%,100%{transform:scale(.98);opacity:.35}50%{transform:scale(1.04);opacity:.9}}
-@media(max-width:1050px){.hero-cinematic .hero-inner{grid-template-columns:1fr;gap:10px}.hero-cinematic .hero-copy{max-width:760px;padding-bottom:0}.hero-stage{height:570px;max-height:none;min-height:530px;width:min(850px,100%);margin:-5px auto 0}.hero-cinematic{padding-bottom:100px}}
-@media(max-width:640px){.hero-cinematic{padding:120px 0 80px}.hero-cinematic .hero-inner{width:calc(100% - 36px)}.hero-cinematic h1{font-size:clamp(49px,13.5vw,76px)}.hero-cinematic .hero-copy>p{font-size:13px}.hero-cinematic .hero-meta{font-size:7px;gap:10px}.hero-stage{height:390px;min-height:390px;margin-top:8px}.stage-image-earth{width:78%;height:69%;right:0;top:9%}.stage-image-circuit{width:47%;height:35%;left:-1%;top:20%}.stage-image-server{width:53%;height:32%;right:-1%;bottom:9%}.stage-core{width:145px;height:145px;left:49%}.stage-core strong{font-size:13px}.core-overline{font-size:6px}.core-index{font-size:5px}.stage-label{font-size:6px;padding:7px 8px}.stage-label-top{left:0;top:2%}.stage-label-bottom{right:0;bottom:1%}.stage-caption{font-size:6px}.hero-bottomline{left:18px;right:18px;bottom:18px;font-size:6px;letter-spacing:.1em}.hero-bottomline span:nth-child(3){display:none}}
-@media(prefers-reduced-motion:reduce){.stage-constellation,.stage-core:before,.stage-core:after{animation:none!important}.stage-image img{transition:none}}
-
-/* The hero's visual sequence: each diagram image becomes the full-bleed scene. */
-.hero-cinematic .hero-bg-rotator{position:absolute;inset:0;z-index:-4;overflow:hidden;background:#05080d}
-.hero-cinematic .hero-bg-slide{position:absolute;inset:-2%;background-position:center;background-size:cover;opacity:0;transform:scale(1.08);filter:saturate(.72) contrast(1.08);transition:opacity 1.5s ease,transform 8s ease}
-.hero-cinematic .hero-bg-slide.is-active{opacity:.58;transform:scale(1)}
-.hero-cinematic .hero-photo{opacity:0!important}
-.hero-cinematic:before{background:linear-gradient(90deg,rgba(4,7,12,.94) 0%,rgba(4,7,12,.79) 40%,rgba(4,7,12,.47) 76%,rgba(4,7,12,.35) 100%),linear-gradient(0deg,#05080d 0%,transparent 30%,rgba(5,8,13,.32) 100%)}
-.hero-stage .stage-image{transition:opacity 1s ease,transform 1.15s cubic-bezier(.16,1,.3,1),width 1.15s cubic-bezier(.16,1,.3,1),height 1.15s cubic-bezier(.16,1,.3,1),left 1.15s cubic-bezier(.16,1,.3,1),right 1.15s cubic-bezier(.16,1,.3,1),top 1.15s cubic-bezier(.16,1,.3,1)}
-.hero-stage .stage-image:not(.is-active){opacity:.34;filter:saturate(.55);transform:scale(.82) rotateY(0) rotateZ(0)}
-.hero-stage .stage-image.is-active{left:14%;right:auto;top:11%;bottom:auto;width:72%;height:76%;z-index:4;opacity:.92;transform:rotateY(0) rotateZ(0) scale(1);box-shadow:0 35px 100px rgba(0,0,0,.58),0 0 70px rgba(43,167,190,.16)}
-.hero-stage .stage-image.is-active img{transform:scale(1.025);filter:saturate(.9) contrast(1.08)}
-.hero-stage .stage-image:not(.is-active):after{opacity:.7}
-@media(max-width:640px){.hero-cinematic .hero-bg-slide.is-active{opacity:.48}.hero-stage .stage-image.is-active{left:10%;width:80%;height:72%;top:13%}}
-@media(prefers-reduced-motion:reduce){.hero-cinematic .hero-bg-slide,.hero-stage .stage-image{transition:none!important;transform:none!important}}
-
-/* Selectable scenes and tactile 3D typography. */
-.hero-image-picker{position:absolute;z-index:15;left:3%;bottom:35px;display:flex;align-items:center;gap:8px;padding:8px;border:1px solid rgba(145,190,204,.25);background:rgba(3,9,15,.72);backdrop-filter:blur(16px);box-shadow:0 18px 50px rgba(0,0,0,.28)}
-.picker-label{padding:0 10px;color:#9bb3bd;font:8px var(--mono);letter-spacing:.16em;white-space:nowrap}
-.hero-scene-btn{width:104px;display:grid;grid-template-rows:43px auto;gap:5px;padding:4px;border:1px solid rgba(145,190,204,.16);background:rgba(255,255,255,.025);color:#b8cbd2;cursor:pointer;text-align:left;transition:border-color .25s,background .25s,transform .25s}
-.hero-scene-btn img{width:100%;height:43px;object-fit:cover;filter:saturate(.65);opacity:.7;transition:filter .25s,opacity .25s}
-.hero-scene-btn span{font:7px var(--mono);letter-spacing:.12em;padding:0 3px 2px}
-.hero-scene-btn:hover,.hero-scene-btn:focus-visible{border-color:rgba(125,233,242,.7);transform:translateY(-3px);outline:none}
-.hero-scene-btn.is-active{border-color:#82dce5;background:rgba(91,208,220,.12);box-shadow:0 0 22px rgba(91,208,220,.12)}
-.hero-scene-btn.is-active img{filter:saturate(1);opacity:1}
-.hero-cinematic .hero-3d-title{perspective:900px;transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--title-rx,0deg)) rotateY(var(--title-ry,0deg));transform-origin:35% 55%;transition:transform .18s ease-out;will-change:transform}
-.hero-cinematic .hero-word{display:inline-block;position:relative;transform:translate3d(var(--word-x,0px),var(--word-y,0px),var(--word-z,0px)) rotateX(var(--word-rx,0deg)) rotateY(var(--word-ry,0deg));transform-style:preserve-3d;transition:transform .2s cubic-bezier(.2,.8,.2,1),text-shadow .3s; text-shadow:0 1px 0 rgba(255,255,255,.13),0 3px 0 rgba(5,18,26,.8),0 10px 24px rgba(0,0,0,.45)}
-.hero-cinematic .hero-word:after{content:attr(data-word);position:absolute;inset:0;z-index:-1;color:rgba(77,201,216,.17);transform:translate3d(0,5px,-18px);filter:blur(1px);pointer-events:none}
-.hero-cinematic .hero-copy:hover .hero-word{text-shadow:0 1px 0 rgba(255,255,255,.2),0 4px 0 rgba(4,17,24,.9),0 14px 34px rgba(0,0,0,.56),0 0 26px rgba(88,210,225,.12)}
-@media(max-width:640px){.hero-image-picker{left:50%;bottom:28px;transform:translateX(-50%);gap:4px;padding:5px;width:max-content;max-width:96%}.picker-label{display:none}.hero-scene-btn{width:88px;grid-template-rows:34px auto}.hero-scene-btn img{height:34px}.hero-cinematic .hero-3d-title{transform:none!important}.hero-cinematic .hero-word{transform:none!important}}
-@media(prefers-reduced-motion:reduce){.hero-cinematic .hero-3d-title,.hero-cinematic .hero-word,.hero-scene-btn{transition:none!important}}
+:root{color-scheme:dark;--bg:#070b12;--bg2:#0b1220;--glass:rgba(14,24,38,.62);--glass2:rgba(18,31,48,.78);--line:rgba(142,193,218,.17);--line2:rgba(110,218,232,.42);--text:#eaf3f8;--muted:#9aabb9;--soft:#687d8d;--cyan:#7de4ed;--blue:#76a9ff;--amber:#e4c38a;--green:#8be0b5;--mono:'DM Mono',ui-monospace,monospace;--sans:'Manrope',system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:radial-gradient(ellipse at 76% 5%,rgba(34,103,145,.19),transparent 36%),radial-gradient(ellipse at 8% 38%,rgba(32,77,111,.13),transparent 35%),var(--bg);color:var(--text);font:400 14px/1.7 var(--sans);overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(130,185,208,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(130,185,208,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(#000,transparent 78%)}a{color:inherit;text-decoration:none}button,input{font:inherit}button{color:inherit;cursor:pointer}.mono,.eyebrow,.micro,.nav a,.chip,.status,.project-meta,.section-index{font-family:var(--mono);text-transform:uppercase;letter-spacing:.13em}.mono,.eyebrow{font-size:10px;color:var(--cyan)}.wrap{width:min(1280px,calc(100% - 56px));margin:auto}
+#loader{position:fixed;inset:0;z-index:1000;background:#070b12;display:grid;place-items:center;transition:opacity .5s ease,visibility .5s}.loader-inner{width:min(280px,70vw);font:10px var(--mono);letter-spacing:.18em;color:var(--cyan)}.loader-track{height:2px;background:#1b2a39;margin-top:15px;overflow:hidden}.loader-track i{display:block;height:100%;width:40%;background:var(--cyan);box-shadow:0 0 14px var(--cyan);animation:load 1s var(--ease) forwards}.loaded #loader{opacity:0;visibility:hidden}.loaded .intro{animation:rise .8s .08s both}
+@keyframes load{to{width:100%}}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-9px,0)}}@keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}@keyframes sweep{from{transform:translateX(-120%)}to{transform:translateX(220%)}}
+.topbar{position:fixed;z-index:100;top:0;left:0;right:0;padding:14px 0;background:linear-gradient(180deg,rgba(7,11,18,.94),rgba(7,11,18,.72));border-bottom:1px solid rgba(142,193,218,.1);backdrop-filter:blur(20px)}.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font:11px var(--mono);letter-spacing:.18em}.brand-mark{width:25px;height:25px;display:grid;place-items:center;border:1px solid var(--line2);color:var(--cyan);box-shadow:inset 0 0 16px rgba(125,228,237,.1);font-size:13px}.brand small{display:block;color:var(--soft);font-size:8px;letter-spacing:.15em;margin-top:2px}.nav{display:flex;align-items:center;gap:clamp(12px,2vw,26px)}.nav a{font-size:9px;color:#aab9c5;transition:color .2s}.nav a:hover{color:var(--cyan)}.nav .nav-cta{padding:9px 12px;border:1px solid var(--line2);color:var(--cyan)}#menu{display:none;background:transparent;border:1px solid var(--line);padding:8px 11px}
+main{padding-top:74px}.hero{min-height:calc(100svh - 74px);display:grid;align-items:center;padding:66px 0 80px;position:relative;isolation:isolate}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 76% 52%,rgba(40,139,170,.15),transparent 40%)}.hero-grid{display:grid;grid-template-columns:.86fr 1.14fr;align-items:center;gap:5vw}.intro{max-width:590px}.eyebrow{display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:30px;height:1px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}h1{font-size:clamp(48px,6.4vw,86px);line-height:.99;letter-spacing:-.075em;margin:22px 0 20px;font-weight:600}h1 span{display:block;color:transparent;-webkit-text-stroke:1px rgba(221,239,247,.78)}h1 em{font-style:normal;color:var(--cyan)}.hero-copy{max-width:490px;color:#b1c0cb;font-size:15px;line-height:1.9}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}.btn{display:inline-flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line2);font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;transition:transform .25s,border-color .25s,background .25s}.btn:hover{transform:translateY(-3px);border-color:var(--cyan)}.btn.primary{background:linear-gradient(120deg,#8be8ee,#83b9e8);color:#07121b;border-color:transparent}.btn.secondary{background:rgba(13,24,38,.52)}.hero-facts{display:flex;gap:20px;flex-wrap:wrap;margin-top:35px;color:#8498a7;font:9px var(--mono);letter-spacing:.1em}.hero-facts span:before{content:"+";color:var(--amber);margin-right:7px}
+.glass-stage{min-height:570px;position:relative;display:grid;place-items:center;perspective:1400px}.ambient-orb{position:absolute;width:66%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(66,181,207,.19),rgba(48,104,167,.07) 45%,transparent 70%);filter:blur(16px);animation:breathe 7s ease-in-out infinite}.orbit{position:absolute;width:78%;height:66%;border:1px solid rgba(115,207,224,.17);border-radius:50%;transform:rotate(-22deg);box-shadow:0 0 60px rgba(58,158,194,.05)}.orbit:before,.orbit:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px 5px rgba(125,228,237,.45)}.orbit:before{left:14%;top:22%}.orbit:after{right:13%;bottom:19%;background:var(--amber);box-shadow:0 0 18px 5px rgba(228,195,138,.25)}
+.dossier{position:relative;z-index:3;width:min(430px,78%);min-height:390px;padding:0;background:linear-gradient(145deg,rgba(24,43,62,.9),rgba(9,17,29,.88));border:1px solid rgba(151,213,228,.35);box-shadow:0 38px 100px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.1),0 0 75px rgba(59,173,201,.1);backdrop-filter:blur(24px);transform:rotateY(-8deg) rotateX(3deg);animation:drift 8s ease-in-out infinite;clip-path:polygon(0 0,calc(100% - 25px) 0,100% 25px,100% 100%,0 100%)}.dossier:before{content:"";position:absolute;top:0;right:0;width:25px;height:25px;background:linear-gradient(135deg,transparent 48%,rgba(125,228,237,.4) 49%,rgba(125,228,237,.08) 53%,rgba(7,11,18,.8) 55%)}.doc-head{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line);font:9px var(--mono);letter-spacing:.13em;color:#a7bdca}.doc-lights{display:flex;gap:5px}.doc-lights i{width:5px;height:5px;border-radius:50%;background:#597184}.doc-lights i:first-child{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}.doc-body{padding:26px 26px 22px}.doc-tag{font:9px var(--mono);color:var(--amber);letter-spacing:.15em}.doc-body h2{font-size:35px;line-height:1.03;letter-spacing:-.06em;margin:12px 0 11px}.doc-body p{color:#9fb1bf;font-size:11px;line-height:1.8;max-width:290px}.doc-rule{height:1px;background:linear-gradient(90deg,var(--cyan),transparent);margin:20px 0}.doc-code{display:grid;gap:8px;font:9px var(--mono);color:#a7bbc7}.doc-code div{display:flex;gap:12px}.doc-code b{font-weight:400;color:#5f7b8e}.doc-code span{color:var(--cyan)}.doc-foot{display:flex;justify-content:space-between;padding:13px 18px;border-top:1px solid var(--line);font:8px var(--mono);letter-spacing:.12em;color:#77909f}
+.float-card{position:absolute;z-index:4;width:195px;padding:13px 14px;background:linear-gradient(145deg,rgba(25,46,66,.78),rgba(8,17,29,.78));border:1px solid rgba(139,198,218,.28);box-shadow:0 18px 45px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.07);backdrop-filter:blur(18px);animation:drift 7s ease-in-out infinite}.float-card:before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}.float-card .micro{font-size:8px;color:var(--cyan)}.float-card strong{display:block;font-size:13px;margin:6px 0 3px}.float-card p{margin:0;color:#90a4b2;font-size:9px;line-height:1.6}.float-a{left:0;top:13%;transform:rotate(-5deg);animation-delay:-1.2s}.float-b{right:-1%;top:17%;animation-delay:-3.5s}.float-c{right:1%;bottom:8%;animation-delay:-2.2s}.edge-code{position:absolute;z-index:5;color:#668395;font:8px var(--mono);letter-spacing:.12em}.edge-code.left{left:0;bottom:8%}.edge-code.right{right:2%;top:5%;writing-mode:vertical-rl}
+.section{padding:94px 0;position:relative}.section-top{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:28px}.section-index{font-size:9px;color:var(--amber)}h2.section-title{font-size:clamp(32px,4.4vw,54px);line-height:1.04;letter-spacing:-.065em;margin:10px 0 0;font-weight:600}.section-intro{max-width:390px;color:var(--muted);font-size:12px;line-height:1.9}.glass-panel{position:relative;background:linear-gradient(145deg,rgba(18,32,49,.72),rgba(9,17,29,.74));border:1px solid var(--line);box-shadow:inset 0 1px rgba(255,255,255,.045),0 24px 70px rgba(0,0,0,.17);backdrop-filter:blur(18px)}.glass-panel:after{content:"";position:absolute;inset:7px;border:1px solid rgba(145,204,224,.035);pointer-events:none}.panel-head{display:flex;justify-content:space-between;align-items:center;padding:14px 17px;border-bottom:1px solid var(--line);font:9px var(--mono);letter-spacing:.12em;color:#a2b6c4}.panel-head .live{color:var(--green)}.panel-head .live:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 8px var(--green)}
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}.search-wrap{flex:1;min-width:220px;position:relative}.search-wrap input{width:100%;padding:13px 15px 13px 39px;background:rgba(8,16,27,.7);border:1px solid var(--line);color:var(--text);outline:none;font:11px var(--mono)}.search-wrap input:focus{border-color:var(--line2);box-shadow:0 0 0 3px rgba(125,228,237,.06)}.search-wrap:before{content:"⌕";position:absolute;left:14px;top:6px;color:var(--cyan);font-size:20px}.filter-row{display:flex;gap:6px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:rgba(12,22,36,.65);padding:10px 12px;color:#91a5b4;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}.filter[aria-pressed=true]{color:var(--cyan);border-color:var(--line2);background:rgba(69,155,177,.12)}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.project-card{position:relative;min-height:285px;padding:19px;display:flex;flex-direction:column;transition:transform .3s var(--ease),border-color .3s,background .3s;overflow:hidden}.project-card:hover{transform:translateY(-5px);border-color:var(--line2);background:linear-gradient(145deg,rgba(25,48,68,.82),rgba(10,19,31,.84))}.project-card:before{content:"";position:absolute;top:0;left:18px;width:42px;height:1px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}.project-meta{display:flex;justify-content:space-between;gap:8px;font-size:8px;color:#7891a1}.project-card h3{font-size:22px;letter-spacing:-.045em;line-height:1.1;margin:25px 0 10px}.project-card p{font-size:11px;line-height:1.8;color:#9dafbc;margin:0 0 16px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}.chip{font-size:7px;color:#9ab7c6;border:1px solid rgba(136,186,210,.16);padding:5px 7px}.project-link{margin-top:16px;color:var(--cyan);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}.project-link span{display:inline-block;transition:transform .2s}.project-card:hover .project-link span{transform:translate(4px,-2px)}.empty{display:none;padding:24px;color:var(--muted);font:11px var(--mono)}
+.collection-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.collection{padding:21px;min-height:210px}.collection h3{font-size:20px;letter-spacing:-.04em;margin:12px 0 6px}.collection p{font-size:11px;color:var(--muted);max-width:470px}.collection details{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}.collection summary{cursor:pointer;color:var(--cyan);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}.collection details p{margin:10px 0 0}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.trust-card{padding:21px;min-height:190px}.trust-card .n{font:9px var(--mono);color:var(--amber)}.trust-card h3{font-size:18px;margin:15px 0 7px;letter-spacing:-.04em}.trust-card p{font-size:11px;color:var(--muted);line-height:1.85}
+.api-shell{display:grid;grid-template-columns:.7fr 1.3fr;overflow:hidden}.api-aside{padding:24px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:30px}.api-aside h3{font-size:25px;line-height:1.1;letter-spacing:-.05em;margin:12px 0}.api-aside p{font-size:11px;color:var(--muted)}.api-status{font:9px var(--mono);color:var(--muted);margin-top:12px}.api-status i{display:inline-block;width:6px;height:6px;background:var(--amber);border-radius:50%;margin-right:7px}.api-status.ok i{background:var(--green);box-shadow:0 0 8px var(--green)}.api-controls{padding:23px}.field{margin-bottom:13px}.field label{display:block;font:9px var(--mono);letter-spacing:.1em;color:#9fb3c0;margin-bottom:7px}.field input,.field textarea{width:100%;background:rgba(5,11,19,.78);border:1px solid var(--line);padding:12px;color:var(--text);outline:none;font:11px var(--mono)}.field textarea{resize:vertical}.field input:focus,.field textarea:focus{border-color:var(--line2)}.field small{display:block;color:#8195a4;font-size:9px;margin-top:6px}.api-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.api-actions button{padding:10px 12px;background:rgba(13,25,40,.8);border:1px solid var(--line2);font:9px var(--mono);text-transform:uppercase;letter-spacing:.08em}.api-actions button:disabled{opacity:.35;cursor:not-allowed}.api-actions button.primary-api{background:var(--cyan);color:#07121b;border-color:var(--cyan)}.output{min-height:110px;max-height:260px;overflow:auto;padding:14px;background:#050a11;border:1px solid rgba(137,187,208,.13);color:#9edce1;white-space:pre-wrap;overflow-wrap:anywhere;font:10px/1.65 var(--mono)}
+.references{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.reference{padding:16px}.reference strong{display:block;font-size:13px;margin:7px 0}.reference p{font-size:10px;color:var(--muted);margin:0}.reference a{display:inline-block;color:var(--cyan);font:8px var(--mono);margin-top:12px}
+.contact{padding:45px 0 70px}.contact-panel{padding:30px;display:flex;justify-content:space-between;align-items:center;gap:25px}.contact-panel h2{font-size:clamp(28px,4vw,45px);letter-spacing:-.06em;line-height:1.05;margin:9px 0}.contact-panel p{font-size:11px;color:var(--muted);max-width:500px}.footer{border-top:1px solid var(--line);padding:19px 0;color:#718797;font:8px var(--mono);letter-spacing:.12em}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.corner{position:absolute;width:10px;height:10px;border-color:rgba(125,228,237,.6);border-style:solid;pointer-events:none}.corner.tl{top:-1px;left:-1px;border-width:1px 0 0 1px}.corner.br{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:25px}.intro{max-width:760px}.glass-stage{min-height:520px;width:min(750px,100%);margin:auto}.project-grid{grid-template-columns:repeat(2,1fr)}.api-shell{grid-template-columns:1fr}.api-aside{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:700px){.wrap{width:calc(100% - 34px)}.topbar{padding:11px 0}.nav{display:none;position:absolute;top:57px;left:17px;right:17px;padding:15px;background:rgba(8,15,25,.97);border:1px solid var(--line);backdrop-filter:blur(20px);flex-direction:column;align-items:stretch;gap:0}.nav.open{display:flex}.nav a{padding:12px 5px;border-bottom:1px solid rgba(142,193,218,.08)}.nav .nav-cta{margin-top:8px;text-align:center}#menu{display:block}.hero{padding:50px 0 40px;min-height:auto}.hero-grid{gap:5px}h1{font-size:clamp(46px,13vw,68px)}.hero-copy{font-size:13px}.hero-facts{gap:10px;font-size:7px}.glass-stage{min-height:455px;transform:scale(.98);margin:-5px auto}.dossier{width:76%;min-height:355px;transform:none}.doc-body{padding:21px}.doc-body h2{font-size:29px}.float-card{width:155px;padding:10px}.float-card strong{font-size:11px}.float-card p{font-size:8px}.float-a{left:-1%;top:9%}.float-b{right:-1%;top:14%}.float-c{right:0;bottom:4%}.edge-code{font-size:6px}.section{padding:65px 0}.section-top{display:block}.section-intro{margin-top:15px}.project-grid,.collection-grid,.trust-grid,.references{grid-template-columns:1fr}.project-card{min-height:245px}.contact-panel{display:block;padding:22px}.contact-panel .btn{margin-top:18px}.footer-inner{font-size:7px}}
+@media(max-width:390px){.glass-stage{min-height:405px}.dossier{width:79%;min-height:325px}.doc-body h2{font-size:25px}.float-card{width:139px}.float-c{bottom:1%}.hero-facts span:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#loader{display:none}}
 </style>
 </head>
 <body>
-<button id="themeBtn" type="button" aria-label="Switch to light mode" title="Switch to light mode">☼</button><span class="theme-tip" aria-hidden="true">APPEARANCE / LIGHT–DARK</span><div class="gridbg"></div><div class="grain"></div><div id="progress"></div>
-<header class="topbar"><a class="brand" href="#top"><i></i>AHE <span>// RESEARCH_OS</span></a><nav class="nav" id="nav"><a href="#experience">System</a><a href="#field-notes">Field notes</a><a href="#archive">Archive</a><a href="#architecture">Architecture</a><a href="#lab">API lab</a><a href="#research">Evaluation</a><a href="#references">References</a><a class="repo" href="https://github.com/hak3du/AHE_SDK" target="_blank" rel="noreferrer">SDK ↗</a></nav><button id="menu" aria-label="Open navigation" aria-expanded="false">☰</button></header>
-<aside id="rail" aria-label="Section navigation"><button class="rl active" data-target="top">01<span>Overview</span></button><button class="rl" data-target="experience">02<span>System</span></button><button class="rl" data-target="field-notes">03<span>Field notes</span></button><button class="rl" data-target="archive">04<span>Archive</span></button><button class="rl" data-target="architecture">05<span>Architecture</span></button><button class="rl" data-target="lab">06<span>API lab</span></button><button class="rl" data-target="research">07<span>Evaluation</span></button></aside>
-<main>
-<section class="hero hero-cinematic" id="top">
-  <div class="hero-bg-rotator" aria-hidden="true">
-    <div class="hero-bg-slide is-active" style="background-image:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2200&q=85')"></div>
-    <div class="hero-bg-slide" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2200&q=85')"></div>
-    <div class="hero-bg-slide" style="background-image:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=2200&q=85')"></div>
-  </div>
-  <div class="hero-photo" aria-hidden="true"></div>
-  <div class="hero-atmosphere" aria-hidden="true"></div>
-  <div class="wrap hero-inner">
-    <div class="hero-copy">
-      <div class="eyebrow">Adaptive Hashing Encryption <span class="eyebrow-slash">/</span> Cryptographic research</div>
-      <h1 class="hero-3d-title" aria-label="Make cryptography visible"><span class="hero-word" data-depth="1">MAKE</span><br><span class="hero-word" data-depth="1.5">CRYPTOGRAPHY</span><br><span class="outline hero-word" data-depth="2">VISIBLE.</span></h1>
-      <p>AHE is an experimental encryption research project exploring an inspectable workflow across key derivation, post-quantum components and authenticated encryption.</p>
-      <div class="hero-actions">
-        <a class="btn primary" href="#experience">Explore the system <b>↗</b></a>
-        <a class="btn ghost" href="https://github.com/hak3du/AHE_SDK" target="_blank" rel="noreferrer">View SDK <b>↗</b></a>
-      </div>
-      <div class="hero-meta"><span>Modular cryptographic research</span><span>PQC-aware workflow</span><span>Experimental implementation</span></div>
-    </div>
-    <div class="hero-stage" aria-label="Layered visual composition showing cryptographic infrastructure and post-quantum research">
-      <div class="stage-image stage-image-earth"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Earth at night seen from orbit"></div>
-      <div class="stage-image stage-image-circuit"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Close-up of a complex electronic circuit board"></div>
-      <div class="stage-image stage-image-server"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Illuminated data centre server racks"></div>
-      <div class="stage-orbit stage-orbit-one" aria-hidden="true"></div><div class="stage-orbit stage-orbit-two" aria-hidden="true"></div>
-      <svg class="stage-constellation" viewBox="0 0 720 620" fill="none" aria-hidden="true">
-        <defs><linearGradient id="aheTrace" x1="90" y1="120" x2="620" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#7DE9F2"/><stop offset=".55" stop-color="#6C9FE8"/><stop offset="1" stop-color="#D7B77B"/></linearGradient><filter id="aheGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-        <path d="M90 180 C190 55 330 80 360 250 S530 490 650 360" stroke="url(#aheTrace)" stroke-width="1.4" stroke-dasharray="3 9" opacity=".8"/>
-        <path d="M110 470 C230 560 300 390 360 250 S520 60 640 145" stroke="url(#aheTrace)" stroke-width="1.2" stroke-dasharray="2 8" opacity=".65"/>
-        <circle cx="360" cy="250" r="112" stroke="#77DCE8" stroke-opacity=".5"/><circle cx="360" cy="250" r="143" stroke="#77DCE8" stroke-opacity=".18" stroke-dasharray="2 9"/>
-        <circle cx="360" cy="250" r="74" stroke="#D5B77A" stroke-opacity=".7" stroke-width="1.2"/>
-        <circle cx="360" cy="250" r="11" fill="#8DEAF0" filter="url(#aheGlow)"/><circle cx="360" cy="250" r="30" stroke="#8DEAF0" stroke-opacity=".7"/>
-        <g fill="#A8F4F5" filter="url(#aheGlow)"><circle cx="90" cy="180" r="4"/><circle cx="650" cy="360" r="4"/><circle cx="110" cy="470" r="3"/><circle cx="640" cy="145" r="3"/></g>
-        <g stroke="#8DEAF0" stroke-opacity=".55"><path d="M360 95V126M360 374V405M205 250H236M484 250H515"/></g>
-      </svg>
-      <div class="stage-core"><span class="core-overline">AHE / CORE MODEL</span><strong>ADAPTIVE<br>HASHING<br><em>ENCRYPTION</em></strong><span class="core-index">FIG. 01 — RESEARCH SYSTEM</span></div>
-      <div class="stage-label stage-label-top"><i></i><span>POST-QUANTUM<br>KEY MATERIAL</span></div>
-      <div class="stage-label stage-label-bottom"><i></i><span>AUTHENTICATED<br>DATA PATH</span></div>
-      <div class="stage-caption"><span>01 / SYSTEM LANDSCAPE</span><span>CONCEPTUAL VISUALISATION</span></div>
-      <div class="hero-image-picker" role="group" aria-label="Choose hero background">
-        <span class="picker-label">SCENE SELECT</span>
-        <button class="hero-scene-btn is-active" type="button" data-scene="0" aria-label="Show Earth from orbit" aria-pressed="true"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=180&amp;q=70" alt=""><span>01 / ORBIT</span></button>
-        <button class="hero-scene-btn" type="button" data-scene="1" aria-label="Show circuit board" aria-pressed="false"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=180&amp;q=70" alt=""><span>02 / CIRCUIT</span></button>
-        <button class="hero-scene-btn" type="button" data-scene="2" aria-label="Show data centre" aria-pressed="false"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=180&amp;q=70" alt=""><span>03 / INFRA</span></button>
-      </div>
-    </div>
-  </div>
-  <div class="hero-bottomline"><span>RESEARCH / 001</span><span>INSPECT THE WORKFLOW <b>↓</b></span><span>PRETORIA · SOUTH AFRICA</span></div>
-</section>
-<section class="section" id="experience">
- <div class="wrap">
-  <div class="section-intro reveal"><div><div class="kicker">01 / HOW THE DATA IS PROTECTED</div><h2 class="display">From input<br>to verification.</h2></div><p class="lede">Follow the path a message takes through the proposed AHE workflow. Each stage has a defined job, and each can be examined independently. The diagram is conceptual; implementation status is stated separately.</p></div>
-  <div class="workflow-topline"><span>HOW A MESSAGE MOVES THROUGH AHE</span><span class="flow-legend"><i class="c-data"></i> DATA <i class="c-pqc"></i> PQC <i class="c-seal"></i> ENCRYPTION <i class="c-proof"></i> EVIDENCE</span></div>
-  <div class="workflow-console">
-   <div class="workflow-tabs" role="tablist" aria-label="AHE workflow stages">
-    <button class="stage active" data-stage="0" role="tab" aria-selected="true"><span class="num">01</span><span><strong>Input & derivation</strong><small>Payload / entropy / KDF</small></span><em>↗</em></button>
-    <button class="stage" data-stage="1" role="tab" aria-selected="false"><span class="num">02</span><span><strong>Post-quantum</strong><small>Key encapsulation / signatures</small></span><em>↗</em></button>
-    <button class="stage" data-stage="2" role="tab" aria-selected="false"><span class="num">03</span><span><strong>Authenticated seal</strong><small>AEAD / nonce / context</small></span><em>↗</em></button>
-    <button class="stage" data-stage="3" role="tab" aria-selected="false"><span class="num">04</span><span><strong>Verification</strong><small>Integrity / failure paths</small></span><em>↗</em></button>
-   </div>
-   <div class="workflow-visual">
-    <svg id="workflowCanvas" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid meet" aria-label="Conceptual cryptographic workflow visualization">
-     <defs><linearGradient id="flowline" x1="0" x2="1"><stop stop-color="#83dce4" stop-opacity=".05"/><stop offset=".5" stop-color="#83dce4"/><stop offset="1" stop-color="#d7b77b" stop-opacity=".2"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-     <g fill="none" stroke="url(#flowline)" stroke-width="2"><path d="M80 255H820"/><path d="M220 255V145H450V255M450 255V365H680V255" stroke-dasharray="5 10" opacity=".6"/></g>
-     <g fill="#0d2029" stroke-width="2"><rect x="70" y="205" width="150" height="100" stroke="#63d5df"/><rect x="375" y="95" width="150" height="100" stroke="#6daee2"/><rect x="375" y="205" width="150" height="100" stroke="#b89adf"/><rect x="680" y="205" width="150" height="100" stroke="#e0bb79"/></g>
-     <g fill="#d9e9ed" font-family="monospace" font-size="15" text-anchor="middle"><text x="145" y="247">INPUT</text><text x="450" y="137">PQC</text><text x="450" y="247">AEAD</text><text x="755" y="247">VERIFY</text></g>
-     <g fill="#8ea6b0" font-family="monospace" font-size="10" text-anchor="middle"><text x="145" y="270">PAYLOAD</text><text x="450" y="160">KEY MATERIAL</text><text x="450" y="270">AES-GCM</text><text x="755" y="270">INTEGRITY</text></g>
-     <g filter="url(#glow)"><circle cx="145" cy="255" r="5" fill="#63d5df"><animate attributeName="r" values="3;7;3" dur="2s" repeatCount="indefinite"/></circle><circle cx="450" cy="145" r="4" fill="#6daee2"><animate attributeName="opacity" values=".25;1;.25" dur="2.6s" repeatCount="indefinite"/></circle><circle cx="450" cy="255" r="5" fill="#b89adf"><animate attributeName="r" values="3;7;3" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="755" cy="255" r="4" fill="#e0bb79"><animate attributeName="opacity" values=".2;1;.2" dur="1.8s" repeatCount="indefinite"/></circle></g>
-     <g stroke="#d7b77b" stroke-width="1" fill="none" opacity=".55"><circle cx="450" cy="255" r="115" stroke-dasharray="2 9"/><circle cx="450" cy="255" r="175" stroke-dasharray="1 14"/></g>
-    </svg>
-    <div class="workflow-readout"><div><div class="kicker" id="diagramState">STAGE 01 / INPUT</div><h3 id="stageTitle">Input & derivation</h3><p id="stageDescription">A defined payload enters with explicit context. Key derivation parameters, entropy sources and key lifecycle must be observable and testable.</p><div class="workflow-tags" id="stageTags"><span>PAYLOAD</span><span>KDF</span><span>KEY LIFECYCLE</span></div></div><div class="readout-state">INSPECT / 01—04</div></div>
-   </div>
-  </div>
- </div>
-</section>
-<section class="section" id="field-notes">
- <div class="wrap">
-  <div class="manifesto">
-   <div class="manifesto-image reveal"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1500&q=82" alt="Close-up of a printed circuit board and electronic components" loading="lazy"><div class="image-index">FIG. 01 / COMPUTE SUBSTRATE · FIELD IMAGE</div></div>
-   <div class="manifesto-copy reveal"><div><div class="kicker">02 / WHY THIS DESIGN</div><h2 class="display">More than<br>an encryption<br>black box.</h2><p class="lede">AHE explores a simple engineering principle: do not hide the cryptographic process behind a single operation. Make the key derivation, post-quantum component, payload protection and verification steps visible enough to test and compare.</p></div><div><div class="manifesto-quote"><b>“</b><p>Understand each stage. Measure its cost. Test its behaviour.</p></div><div class="note-meta"><span>AHE / DESIGN PRINCIPLE 001</span><span>RESEARCH NOTE · 2026</span></div></div></div>
-  </div>
- </div>
-</section>
-<section class="section" id="archive">
- <div class="wrap">
-  <div class="archive-head reveal"><div><div class="kicker">03 / THE ENGINEERING CONTEXT</div><h2 class="display">Built for the<br>real system.</h2></div><p class="lede">Cryptography runs inside real software and infrastructure. Key handling, performance, interoperability and operational constraints matter as much as the algorithm selected.</p></div>
-  <div class="archive-strip">
-   <article class="archive-frame reveal"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=82" alt="Rows of servers in a data centre" loading="lazy"><div class="archive-label"><strong>Infrastructure</strong><span>01 / OPERATIONS</span></div></article>
-   <article class="archive-frame reveal"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=82" alt="Stars across a night sky" loading="lazy"><div class="archive-label"><strong>Quantum horizon</strong><span>02 / THREAT</span></div></article>
-   <article class="archive-frame reveal"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=82" alt="Earth viewed from orbit" loading="lazy"><div class="archive-label"><strong>Connected systems</strong><span>03 / NETWORK</span></div></article>
-  </div>
- </div>
-</section>
-<section class="section" id="architecture">
- <div class="wrap">
-  <div class="architecture-lead reveal"><div><div class="kicker">04 / WHAT EACH LAYER DOES</div><h2 class="display">Four layers.<br>Clear roles.</h2></div><p class="lede">The design separates key derivation, post-quantum operations, authenticated encryption and verification. This makes it possible to identify what is implemented, what remains experimental and what evidence is still needed.</p></div>
-  <div class="stack-map reveal">
-   <div class="stack-row"><span class="stack-no">LAYER / 01</span><div><h3 class="stack-title">Derivation & entropy</h3><span class="stack-type">KDF · INPUT VALIDATION · KEY LIFECYCLE</span></div><p class="stack-desc">Define how material is derived, which entropy sources are trusted, and how parameters and key lifetimes are controlled.</p></div>
-   <div class="stack-row"><span class="stack-no">LAYER / 02</span><div><h3 class="stack-title">Post-quantum components</h3><span class="stack-type">ML-KEM · SIGNATURES · LIBOQS</span></div><p class="stack-desc">Specify the selected primitive and parameter set. Keep encapsulation, signatures and hybrid composition distinct.</p></div>
-   <div class="stack-row"><span class="stack-no">LAYER / 03</span><div><h3 class="stack-title">Authenticated protection</h3><span class="stack-type">AES-GCM · AEAD · NONCE DISCIPLINE</span></div><p class="stack-desc">Protect payload confidentiality and integrity with correct nonce handling, key separation and authenticated context.</p></div>
-   <div class="stack-row"><span class="stack-no">LAYER / 04</span><div><h3 class="stack-title">Verification & evidence</h3><span class="stack-type">TEST VECTORS · TAMPER TESTS · BENCHMARKS</span></div><p class="stack-desc">Measure the implementation, exercise failure paths and publish reproducible results that can be independently reviewed.</p></div>
-  </div>
- </div>
-</section>
-<section class="section" id="lab">
- <div class="wrap">
-  <div class="lab-header reveal"><div><div class="kicker">05 / TRY THE API</div><h2 class="display">Send a test<br>through the API.</h2></div><p class="lede">If the research API is reachable, submit a synthetic message and inspect the response. This is a development test interface, not a production encryption service.</p></div>
-  <div class="lab-interface reveal">
-   <aside class="lab-aside"><div><div class="kicker">AHE / REMOTE ENDPOINT</div><h3>Run a request.<br>Read the response.</h3><p>Submit a non-sensitive test payload and inspect the API response. This interface does not represent a production cryptographic service.</p></div><div class="lab-endpoint">SERVICE STATUS<strong id="apiStatusText">CHECKING SERVICE</strong><div id="apiStatus" class="api-status"><i></i><span>LIVE HEALTH CHECK</span></div></div></aside>
-   <div class="lab-controls"><div class="field"><label for="apiBaseUrl">API endpoint / HTTPS base URL</label><input id="apiBaseUrl" type="url" inputmode="url" autocomplete="url" spellcheck="false" value="https://lectures-aaa-dsl-suggestions.trycloudflare.com" aria-describedby="apiEndpointNote"><p class="api-warning" id="apiEndpointNote">Development tunnel only — temporary URLs can change or expire. Replace this with a stable HTTPS API host before any public production launch. Use synthetic test data only.</p></div><div class="field"><label for="message">01 / Test payload</label><textarea id="message" rows="3" placeholder="Enter non-sensitive test text..."></textarea></div><div class="field"><label for="password">02 / Test passphrase</label><input id="password" type="password" autocomplete="off" placeholder="Temporary test passphrase"></div><div class="lab-actions"><button class="secondary" id="checkApiBtn" type="button">Check API ↻</button><button id="encryptBtn" type="button" disabled>Encrypt test payload ↗</button><button class="secondary" id="decryptBtn" type="button" disabled>Decrypt latest test payload</button></div><pre class="output" id="output" aria-live="polite">Awaiting request. API responses will appear here.</pre></div>
-  </div>
- </div>
-</section>
-<section class="section" id="research">
- <div class="wrap">
-  <div class="section-intro reveal"><div><div class="kicker">06 / HOW THE RESEARCH IS EVALUATED</div><h2 class="display">Measure it.<br>Then make claims.</h2></div><p class="lede">AHE should be judged by reproducible evidence: correctness tests, tamper tests, performance measurements, dependency review and independent cryptographic analysis.</p></div>
-  <div class="evidence-grid reveal">
-   <article class="evidence-item"><span class="n">01 / THREAT MODEL</span><h3>Define the adversary.</h3><p>Document assets, trust boundaries, attacker capabilities, assumptions and the security properties each component is intended to provide.</p></article>
-   <article class="evidence-item"><span class="n">02 / MEASUREMENT</span><h3>Benchmark the build.</h3><p>Measure latency, throughput, memory, key and ciphertext sizes, entropy characteristics and failure behaviour against reproducible baselines.</p></article>
-   <article class="evidence-item"><span class="n">03 / ASSURANCE</span><h3>Make review possible.</h3><p>Publish implementation details, test vectors, dependency versions, known limitations and evidence for external evaluation.</p></article>
-  </div>
-  <div class="research-status"><strong>RESEARCH STATUS<br>IMPORTANT DISTINCTION</strong><p>AHE is experimental research, not an established cryptographic standard or independently validated security product. The architecture shown is a conceptual workflow; only components demonstrated in source code and test results should be treated as implemented. Combining cryptographic layers does not automatically increase security.</p></div>
- </div>
-</section>
-<section class="section" id="references"><div class="wrap"><div class="section-head reveal"><div><div class="kicker">07 / PRIMARY SOURCES & READING</div><h2 class="display">Ground the research<br>in the literature.</h2></div><p class="lede">AHE is evaluated against published standards and established cryptographic texts. These sources define the primitives, threat models and migration practices; they do not certify this implementation.</p></div><div class="reference-grid reveal"><article class="reference-card"><span class="ref-type">NIST STANDARD · 2024</span><h3>FIPS 203 — ML-KEM</h3><p>Key encapsulation and shared-secret establishment. The shared secret must be recovered through decapsulation and used in a reviewed key schedule.</p><a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener noreferrer">Read FIPS 203 ↗</a></article><article class="reference-card"><span class="ref-type">NIST STANDARD · 2024</span><h3>FIPS 204 — ML-DSA</h3><p>Post-quantum digital signatures for authenticity and integrity. Signatures are not encryption or key establishment.</p><a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener noreferrer">Read FIPS 204 ↗</a></article><article class="reference-card"><span class="ref-type">NIST STANDARD · 2024</span><h3>FIPS 205 — SLH-DSA</h3><p>Stateless hash-based digital signatures, providing a distinct signature family from lattice-based ML-DSA.</p><a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener noreferrer">Read FIPS 205 ↗</a></article><article class="reference-card"><span class="ref-type">NIST GUIDANCE · 2025</span><h3>SP 800-227 — KEM Guidance</h3><p>Definitions, security properties and recommendations for correctly implementing and using key-encapsulation mechanisms.</p><a href="https://csrc.nist.gov/pubs/sp/800/227/final" target="_blank" rel="noopener noreferrer">Read SP 800-227 ↗</a></article><article class="reference-card"><span class="ref-type">NIST TRANSITION REPORT · 2026</span><h3>IR 8547 — PQC Transition</h3><p>Migration planning, quantum-vulnerable algorithms, transition timelines and operational considerations for cryptographic modernization.</p><a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener noreferrer">Read IR 8547 ↗</a></article><article class="reference-card"><span class="ref-type">NIST MODE OF OPERATION</span><h3>SP 800-38D — AES-GCM</h3><p>Authenticated encryption and GMAC. Includes critical requirements around IV uniqueness and correct GCM use.</p><a href="https://csrc.nist.gov/pubs/sp/800/38/d/final" target="_blank" rel="noopener noreferrer">Read SP 800-38D ↗</a></article><article class="reference-card"><span class="ref-type">TEXTBOOK · SPRINGER · 2ND ED. · 2024</span><h3>Understanding Cryptography</h3><p>Christof Paar, Jan Pelzl and Tim Güneysu. Covers AES, hash functions, post-quantum cryptography, MACs and key management.</p><a href="https://link.springer.com/book/10.1007/978-3-662-69007-9" target="_blank" rel="noopener noreferrer">View publisher edition ↗</a></article><article class="reference-card"><span class="ref-type">TEXTBOOK · 3RD ED.</span><h3>Introduction to Modern Cryptography</h3><p>Jonathan Katz and Yehuda Lindell. A rigorous foundation in modern definitions, security games and cryptographic constructions.</p><a href="https://www.cs.umd.edu/~jkatz/imc.html" target="_blank" rel="noopener noreferrer">View author book page ↗</a></article><article class="reference-card"><span class="ref-type">IETF RFC · 2010</span><h3>RFC 5869 — HKDF</h3><p>HMAC-based extract-and-expand key derivation. A useful reference for deriving context-bound keys from established secret material.</p><a href="https://www.rfc-editor.org/rfc/rfc5869" target="_blank" rel="noopener noreferrer">Read RFC 5869 ↗</a></article></div><p class="reference-note">Standards note: FIPS 203 has a NIST planning note about potential updates/errata. Check the current publication record and errata before claiming conformance. AHE has not demonstrated FIPS validation, standards conformance, interoperability or independent cryptographic review.</p></div></section><section class="closing"><div class="wrap closing-inner"><div><div class="kicker">AHE / OPEN RESEARCH</div><h2>Inspect the<br>implementation.</h2><p>Explore the source, review the current modules and follow the work as the research and benchmark evidence develops.</p></div><a class="btn primary" href="https://github.com/hak3du/AHE_SDK" target="_blank" rel="noreferrer">Open AHE SDK ↗</a></div></section>
-</main><footer><div class="wrap footer-inner"><span>AHE // RESEARCH_OS</span><span>ADAPTIVE HASHING ENCRYPTION · EXPERIMENTAL RESEARCH</span><span>© <b id="year"></b> HAK3DU</span></div></footer>
+<div id="loader" aria-hidden="true"><div class="loader-inner">INITIALISING RESEARCH WORKSPACE<div class="loader-track"><i></i></div></div></div>
+<header class="topbar"><div class="wrap topbar-inner"><a class="brand" href="#top"><span class="brand-mark">H/</span><span>HAK3DU<small>ENGINEERING / RESEARCH SYSTEMS</small></span></a><nav class="nav" id="nav" aria-label="Primary navigation"><a href="#work">Selected work</a><a href="#library">Knowledge base</a><a href="#assurance">Assurance</a><a href="#api">AHE API</a><a href="#references">References</a><a class="nav-cta" href="https://github.com/hak3du" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav><button id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button></div></header>
+<main id="top">
+<section class="hero"><div class="wrap hero-grid">
+<div class="intro"><div class="eyebrow">Independent engineering / security research</div><h1>Build systems.<span>Understand</span><em>the layers.</em></h1><p class="hero-copy">An evolving engineering workspace for backend platforms, security architecture and cryptographic research. Explore the implementation, inspect the evidence and follow the reasoning behind each system.</p><div class="hero-actions"><a class="btn primary" href="#work">Explore selected work <b>↗</b></a><a class="btn secondary" href="https://github.com/hak3du" target="_blank" rel="noopener noreferrer">Source repositories ↗</a></div><div class="hero-facts"><span>Python / API engineering</span><span>Security architecture</span><span>Experimental cryptography</span></div></div>
+<div class="glass-stage" aria-label="Layered research dossier with connected engineering documents"><div class="ambient-orb"></div><div class="orbit"></div><div class="edge-code left">FIG 01 / SYSTEMS IN CONTEXT</div><div class="edge-code right">RESEARCH WORKSPACE · 2026</div>
+<article class="dossier"><div class="doc-head"><span>HAK3DU / ENGINEERING DOSSIER</span><span class="doc-lights"><i></i><i></i><i></i></span></div><div class="doc-body"><div class="doc-tag">PRIMARY DOCUMENT / 001</div><h2>Engineering<br>with evidence.</h2><p>Systems are presented with their architecture, implementation boundaries, verification status and open questions visible.</p><div class="doc-rule"></div><div class="doc-code"><div><b>01</b> <span>ARCHITECTURE</span> / define the system</div><div><b>02</b> <span>IMPLEMENTATION</span> / build the path</div><div><b>03</b> <span>VERIFICATION</span> / test the claims</div><div><b>04</b> <span>PROVENANCE</span> / expose the evidence</div></div></div><div class="doc-foot"><span>RESEARCH / OPEN SYSTEMS</span><span>REV. 2026.11</span></div></article>
+<article class="float-card float-a"><div class="micro">01 / SECURITY</div><strong>Zero Trust</strong><p>Policy as code · Terraform · OPA/Rego</p></article><article class="float-card float-b"><div class="micro">02 / CRYPTOGRAPHY</div><strong>AHE research</strong><p>Modular protection workflow · API prototype</p></article><article class="float-card float-c"><div class="micro">03 / PLATFORM</div><strong>Quantum Launchpad</strong><p>Solana · TypeScript · application architecture</p></article></div>
+</div></section>
+<section class="section" id="work"><div class="wrap"><div class="section-top"><div><div class="section-index">01 / SELECTED SYSTEMS</div><h2 class="section-title">Work you can inspect.</h2></div><p class="section-intro">A curated entry point into implementation work. Search by project, capability or technology; deeper material can be added without redesigning the navigation.</p></div>
+<div class="toolbar"><label class="search-wrap"><input id="projectSearch" type="search" placeholder="Search projects, technologies, evidence…" autocomplete="off" aria-label="Search projects"></label><div class="filter-row" role="group" aria-label="Filter projects"><button class="filter" data-filter="all" aria-pressed="true">All work</button><button class="filter" data-filter="security" aria-pressed="false">Security</button><button class="filter" data-filter="platform" aria-pressed="false">Platform</button><button class="filter" data-filter="research" aria-pressed="false">Research</button></div></div>
+<div class="project-grid" id="projectGrid">
+<article class="project-card glass-panel" data-category="research security" data-search="ahe adaptive hashing encryption cryptography python fastapi aes gcm pbkdf2 liboqs ml kem post quantum api research"><div class="project-meta"><span>01 / CRYPTOGRAPHIC RESEARCH</span><span class="status">EXPERIMENTAL</span></div><h3>Adaptive Hashing Encryption</h3><p>Modular cryptographic research with a Python API prototype, authenticated-encryption workflow and post-quantum integration exploration. Security claims remain bounded by demonstrated tests and review.</p><div class="chips"><span class="chip">Python / FastAPI</span><span class="chip">AES-GCM</span><span class="chip">ML-KEM</span><span class="chip">API</span></div><a class="project-link" href="https://github.com/hak3du/AHE_SDK" target="_blank" rel="noopener noreferrer">Inspect SDK <span>↗</span></a></article>
+<article class="project-card glass-panel" data-category="security platform" data-search="zero trust policy as code terraform opa rego nist sp 800 207 wasm ci validation"><div class="project-meta"><span>02 / CLOUD SECURITY</span><span class="status">IMPLEMENTATION</span></div><h3>Zero Trust Policy as Code</h3><p>Policy-driven security controls using Terraform and OPA/Rego, mapped to Zero Trust principles with repeatable local validation and architecture documentation.</p><div class="chips"><span class="chip">Terraform</span><span class="chip">OPA / Rego</span><span class="chip">NIST 800-207</span><span class="chip">Wasm</span></div><a class="project-link" href="https://github.com/hak3du/zero-trust-policy-as-code" target="_blank" rel="noopener noreferrer">Inspect repository <span>↗</span></a></article>
+<article class="project-card glass-panel" data-category="platform security" data-search="quantum launchpad solana next react typescript prisma wallet sdk token launch platform"><div class="project-meta"><span>03 / APPLICATION PLATFORM</span><span class="status">BUILD</span></div><h3>Quantum Launchpad</h3><p>A Solana-oriented launch platform exploring wallet-connected workflows, token tooling, structured application domains and cryptographic identity provenance.</p><div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Solana</span><span class="chip">Prisma</span></div><a class="project-link" href="https://github.com/hak3du/workspace" target="_blank" rel="noopener noreferrer">Inspect repository <span>↗</span></a></article>
+<article class="project-card glass-panel" data-category="security research" data-search="dllscope windows dll search order resolution controlled search path marker library security demonstration"><div class="project-meta"><span>04 / WINDOWS SECURITY</span><span class="status">LAB EVIDENCE</span></div><h3>DLLScope</h3><p>A controlled Windows demonstration of DLL resolution behaviour: explicit path selection, configured search directories and verification of the loaded module path.</p><div class="chips"><span class="chip">Windows</span><span class="chip">C / MinGW</span><span class="chip">DLL loading</span><span class="chip">Evidence log</span></div><div class="project-link">Local lab artifact · source publication pending</div></article>
+<article class="project-card glass-panel" data-category="platform research" data-search="betteryoutube immersive video discovery interface spatial navigation interaction design heuristic usability youtube api"><div class="project-meta"><span>05 / INTERACTION DESIGN</span><span class="status">PROTOTYPE</span></div><h3>BetterYouTube</h3><p>An immersive video-discovery interface exploring spatial navigation, dynamic topic discovery and creator-oriented viewing environments.</p><div class="chips"><span class="chip">React</span><span class="chip">YouTube API</span><span class="chip">UX heuristics</span><span class="chip">Spatial UI</span></div><div class="project-link">Prototype · repository details to be linked</div></article>
+</div><div class="empty" id="emptyState">NO MATCHES — TRY A DIFFERENT TERM OR FILTER.</div></div></section>
+<section class="section" id="library"><div class="wrap"><div class="section-top"><div><div class="section-index">02 / EXPANDABLE KNOWLEDGE BASE</div><h2 class="section-title">Go deeper. Keep exploring.</h2></div><p class="section-intro">The workspace is organised around collections rather than a fixed page count. New technical notes, diagrams, experiments and evidence can be added as records inside these collections.</p></div><div class="collection-grid">
+<article class="collection glass-panel"><div class="mono">COLLECTION / 01</div><h3>Architecture & design</h3><p>System boundaries, component maps, data flows, API contracts and engineering decisions.</p><details><summary>Open collection scope</summary><p>Architecture decision records · C4 diagrams · sequence diagrams · service boundaries · dependency maps · deployment topology.</p></details></article>
+<article class="collection glass-panel"><div class="mono">COLLECTION / 02</div><h3>Security & assurance</h3><p>Threat models, control mappings, secure implementation notes and reproducible security demonstrations.</p><details><summary>Open collection scope</summary><p>Threat modelling · Zero Trust · application security · Windows internals · test evidence · limitations and remediation notes.</p></details></article>
+<article class="collection glass-panel"><div class="mono">COLLECTION / 03</div><h3>Research & experiments</h3><p>Cryptographic exploration, hypotheses, technical evaluations and benchmark methodology.</p><details><summary>Open collection scope</summary><p>Post-quantum migration · KEM and signature primitives · entropy analysis · experimental designs · reproducibility records.</p></details></article>
+<article class="collection glass-panel"><div class="mono">COLLECTION / 04</div><h3>Engineering field notes</h3><p>Implementation write-ups, debugging records, platform patterns and lessons from real builds.</p><details><summary>Open collection scope</summary><p>Python backend patterns · REST APIs · CI/CD · containers · frontend systems · developer tooling · incident notes.</p></details></article>
+</div></div></section>
+<section class="section" id="assurance"><div class="wrap"><div class="section-top"><div><div class="section-index">03 / ENGINEERING TRUST</div><h2 class="section-title">Make the evidence visible.</h2></div><p class="section-intro">A technical portfolio should help reviewers distinguish implemented behaviour from design intent. Each project is expected to expose its evidence and boundaries.</p></div><div class="trust-grid"><article class="trust-card glass-panel"><div class="n">01 / PROVENANCE</div><h3>Trace the source.</h3><p>Repository links, commits, dependency versions and reproducible commands connect claims to inspectable artifacts.</p></article><article class="trust-card glass-panel"><div class="n">02 / VERIFICATION</div><h3>Show what passed.</h3><p>Tests, validation output, controlled demonstrations and deployment checks establish what has actually been exercised.</p></article><article class="trust-card glass-panel"><div class="n">03 / LIMITATIONS</div><h3>State what is not proven.</h3><p>Prototype status, known gaps, assumptions and external-review requirements are explicit rather than hidden behind presentation.</p></article></div></div></section>
+<section class="section" id="api"><div class="wrap"><div class="section-top"><div><div class="section-index">04 / AHE API LAB</div><h2 class="section-title">Test the research endpoint.</h2></div><p class="section-intro">The existing AHE API connection is retained. Use synthetic data only. Endpoint reachability is not evidence of cryptographic security or production readiness.</p></div><div class="api-shell glass-panel"><aside class="api-aside"><div><div class="mono">AHE / REMOTE ENDPOINT</div><h3>Run a request.<br>Inspect the response.</h3><p>Development interface for the experimental API. Do not submit confidential or personal information.</p></div><div><div class="mono">SERVICE STATUS</div><div id="apiStatusText" class="api-status">CHECKING SERVICE</div><div id="apiStatus" class="api-status"><i></i><span>HEALTH CHECK</span></div></div></aside><div class="api-controls"><div class="field"><label for="apiBaseUrl">API endpoint / HTTPS base URL</label><input id="apiBaseUrl" type="url" value="https://lectures-aaa-dsl-suggestions.trycloudflare.com" autocomplete="url"><small>Temporary development tunnel. Replace with a stable HTTPS host before public production use.</small></div><div class="field"><label for="message">01 / Synthetic test payload</label><textarea id="message" rows="3" placeholder="Enter non-sensitive test text…"></textarea></div><div class="field"><label for="password">02 / Test passphrase</label><input id="password" type="password" autocomplete="off" placeholder="Temporary test passphrase"></div><div class="api-actions"><button id="checkApiBtn" type="button">Check API ↻</button><button class="primary-api" id="encryptBtn" type="button" disabled>Encrypt test payload ↗</button><button id="decryptBtn" type="button" disabled>Decrypt latest test payload</button></div><pre class="output" id="output" aria-live="polite">Awaiting request. API responses will appear here.</pre></div></div></div></section>
+<section class="section" id="references"><div class="wrap"><div class="section-top"><div><div class="section-index">05 / RESEARCH REFERENCES</div><h2 class="section-title">Standards before slogans.</h2></div><p class="section-intro">Primary sources used to frame the cryptographic research. These publications do not certify the AHE implementation.</p></div><div class="references">
+<article class="reference glass-panel"><div class="mono">NIST / 2024</div><strong>FIPS 203 — ML-KEM</strong><p>Key-encapsulation mechanism standard.</p><a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener noreferrer">Read standard ↗</a></article>
+<article class="reference glass-panel"><div class="mono">NIST / 2024</div><strong>FIPS 204 — ML-DSA</strong><p>Module-lattice digital signature standard.</p><a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener noreferrer">Read standard ↗</a></article>
+<article class="reference glass-panel"><div class="mono">NIST / 2024</div><strong>FIPS 205 — SLH-DSA</strong><p>Stateless hash-based digital signatures.</p><a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener noreferrer">Read standard ↗</a></article>
+<article class="reference glass-panel"><div class="mono">NIST / 2025</div><strong>SP 800-227</strong><p>Recommendations for key-encapsulation mechanisms.</p><a href="https://csrc.nist.gov/pubs/sp/800/227/final" target="_blank" rel="noopener noreferrer">Read guidance ↗</a></article>
+<article class="reference glass-panel"><div class="mono">NIST</div><strong>SP 800-38D</strong><p>Galois/Counter Mode (GCM) and GMAC.</p><a href="https://csrc.nist.gov/pubs/sp/800/38/d/final" target="_blank" rel="noopener noreferrer">Read guidance ↗</a></article>
+<article class="reference glass-panel"><div class="mono">IETF / RFC 5869</div><strong>HKDF</strong><p>HMAC-based extract-and-expand key derivation.</p><a href="https://www.rfc-editor.org/rfc/rfc5869" target="_blank" rel="noopener noreferrer">Read RFC ↗</a></article>
+</div></div></section>
+<section class="contact"><div class="wrap"><div class="contact-panel glass-panel"><div><div class="mono">OPEN TO ENGINEERING CONVERSATIONS</div><h2>Let's examine the problem.</h2><p>For backend engineering, platform development, security architecture or technical research discussions, start with the source and the evidence.</p></div><a class="btn primary" href="https://www.linkedin.com/in/tony-n-143420353/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a></div></div></section>
+</main><footer class="footer"><div class="wrap footer-inner"><span>HAK3DU / ENGINEERING RESEARCH</span><span>IMPLEMENTATION · SECURITY · EVIDENCE</span><span>© <b id="year"></b> HAK3DU</span></div></footer>
 <script>
-(()=>{const API="https://lectures-aaa-dsl-suggestions.trycloudflare.com";const $=id=>document.getElementById(id);$("year").textContent=new Date().getFullYear();
-const themeBtn=$("themeBtn");
-const heroSlides=[...document.querySelectorAll(".hero-bg-slide")];
-const heroPanels=[...document.querySelectorAll(".hero-stage .stage-image")];
-const heroSceneButtons=[...document.querySelectorAll(".hero-scene-btn")];
-if(heroSlides.length===heroPanels.length&&heroSlides.length){
- let heroFrame=0,heroTimer=null;
- const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- const showHeroFrame=i=>{
-  heroFrame=(i+heroSlides.length)%heroSlides.length;
-  heroSlides.forEach((el,n)=>el.classList.toggle("is-active",n===heroFrame));
-  heroPanels.forEach((el,n)=>el.classList.toggle("is-active",n===heroFrame));
-  heroSceneButtons.forEach((el,n)=>{el.classList.toggle("is-active",n===heroFrame);el.setAttribute("aria-pressed",String(n===heroFrame));});
- };
- const startHeroCycle=()=>{clearInterval(heroTimer);if(!reducedMotion&&!document.hidden)heroTimer=setInterval(()=>showHeroFrame(heroFrame+1),6800);};
- showHeroFrame(0);
- heroSceneButtons.forEach(btn=>btn.addEventListener("click",()=>{showHeroFrame(Number(btn.dataset.scene));startHeroCycle();}));
- startHeroCycle();
- document.addEventListener("visibilitychange",startHeroCycle);
-}
-const heroCopy=document.querySelector(".hero-copy"),heroTitle=document.querySelector(".hero-3d-title");
-if(heroCopy&&heroTitle&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
- const words=[...heroTitle.querySelectorAll(".hero-word")];
- words.forEach(w=>w.dataset.word=w.textContent);
- heroCopy.addEventListener("pointermove",e=>{
-  if(e.pointerType==="touch")return;
-  const r=heroCopy.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  heroTitle.style.setProperty("--title-rx",(-y*5).toFixed(2)+"deg");
-  heroTitle.style.setProperty("--title-ry",(x*7).toFixed(2)+"deg");
-  words.forEach((w,i)=>{const d=Number(w.dataset.depth)||1;w.style.setProperty("--word-x",(x*5*d).toFixed(1)+"px");w.style.setProperty("--word-y",(y*4*d).toFixed(1)+"px");w.style.setProperty("--word-z",(14*d).toFixed(1)+"px");w.style.setProperty("--word-rx",(-y*2*d).toFixed(2)+"deg");w.style.setProperty("--word-ry",(x*3*d).toFixed(2)+"deg");});
- });
- heroCopy.addEventListener("pointerleave",()=>{heroTitle.style.setProperty("--title-rx","0deg");heroTitle.style.setProperty("--title-ry","0deg");words.forEach(w=>["x","y","z","rx","ry"].forEach(k=>w.style.setProperty("--word-"+k,k==="z"?"0px":"0"+(k==="rx"||k==="ry"?"deg":"px"))));});
-}
-function setTheme(mode){
- const light=mode==="light";
- document.documentElement.classList.toggle("light",light);
- themeBtn.textContent=light?"☾":"☼";
- themeBtn.setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");
- themeBtn.title=light?"Switch to dark mode":"Switch to light mode";
- try{localStorage.setItem("ahe-theme",mode)}catch(e){}
-}
-setTheme(document.documentElement.classList.contains("light")?"light":"dark");
-themeBtn.addEventListener("click",()=>setTheme(document.documentElement.classList.contains("light")?"dark":"light"));
-
-const menu=$("menu"),nav=$("nav");menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
-const stages=[
-{title:"Input & derivation",eyebrow:"STAGE 01 / INPUT",desc:"The workflow begins with a defined payload and explicit context. Key derivation parameters, entropy sources and key lifecycle need to be observable and testable.",tags:["PAYLOAD","KDF","KEY LIFECYCLE"]},
-{title:"Post-quantum layer",eyebrow:"STAGE 02 / PQC",desc:"A post-quantum key-encapsulation or signature component may contribute to a hybrid workflow. The exact primitive, parameters and integration status must be explicit.",tags:["ML-KEM","LIBOQS","HYBRID DESIGN"]},
-{title:"Authenticated seal",eyebrow:"STAGE 03 / AEAD",desc:"An authenticated cipher protects the message and detects tampering. Nonces, associated data, key separation and error handling determine the actual security properties.",tags:["AES-GCM","AEAD","NONCE"]},
-{title:"Verification",eyebrow:"STAGE 04 / ASSURANCE",desc:"The output must be checked for integrity and handled safely on failure. Tests should cover invalid inputs, tampering, interoperability and reproducibility.",tags:["INTEGRITY","TEST VECTORS","FAILURE MODES"]}
-];
-document.querySelectorAll(".stage").forEach(btn=>btn.addEventListener("click",()=>{const i=+btn.dataset.stage,d=stages[i];document.querySelectorAll(".stage").forEach(b=>{b.classList.toggle("active",b===btn);b.setAttribute("aria-selected",String(b===btn));});$("diagramState").textContent=d.eyebrow;$("stageTitle").textContent=d.title;$("stageDescription").textContent=d.desc;$("stageTags").innerHTML=d.tags.map(t=>"<span>"+t+"</span>").join("");}));
-const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");reveal.unobserve(e.target);}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>reveal.observe(el));
-const sections=["top","experience","field-notes","archive","architecture","lab","research","references"].map(id=>$(id));const rail=[...document.querySelectorAll(".rl")];const spy=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){rail.forEach(b=>b.classList.toggle("active",b.dataset.target===e.target.id));nav.querySelectorAll("a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id));}}),{rootMargin:"-40% 0px -45% 0px"});sections.forEach(s=>s&&spy.observe(s));rail.forEach(b=>b.addEventListener("click",()=>$(b.dataset.target).scrollIntoView({behavior:"smooth"})));
-function scroll(){const max=document.documentElement.scrollHeight-innerHeight;$("progress").style.width=(max?scrollY/max*100:0)+"%"}addEventListener("scroll",scroll,{passive:true});scroll();
-const apiInput=$("apiBaseUrl"),apiStatus=$("apiStatus"),apiStatusText=$("apiStatusText"),encryptBtn=$("encryptBtn"),decryptBtn=$("decryptBtn");let apiReady=false;
-function apiBase(){return apiInput.value.trim().replace(/\/+$/,"");}
-function setApiState(ready,label,detail){apiReady=ready;apiStatus.classList.toggle("ok",ready);apiStatusText.textContent=label;apiStatus.querySelector("span").textContent=detail;encryptBtn.disabled=!ready;decryptBtn.disabled=!ready;}
-async function health(){const base=apiBase();if(!base){setApiState(false,"ENDPOINT REQUIRED","CONFIGURE HTTPS API URL");return false;}setApiState(false,"CHECKING ENDPOINT","HEALTH CHECK IN PROGRESS");try{const r=await fetch(base+"/health",{signal:AbortSignal.timeout(6000),mode:"cors"});if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();if(d.status!=="healthy")throw Error("Unexpected health response");setApiState(true,"REACHABLE · DEV","HEALTH CHECK PASSED — PROTOTYPE ONLY");return true;}catch(e){setApiState(false,"ENDPOINT UNREACHABLE","CHECK URL, CORS AND SERVICE");return false;}}
-async function post(path,data){if(!apiReady)throw Error("Check the API endpoint before sending a request.");const r=await fetch(apiBase()+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),signal:AbortSignal.timeout(20000),mode:"cors"});let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw Error("API request failed (HTTP "+r.status+").");return d;}
-$("checkApiBtn").addEventListener("click",health);apiInput.addEventListener("change",health);
-encryptBtn.addEventListener("click",async function(){const message=$("message").value.trim(),password=$("password").value;if(!message||!password){$("output").textContent="Enter both a synthetic test payload and a temporary passphrase.";return;}this.disabled=true;$("output").textContent="Sending test encryption request…";try{const d=await post("/encrypt",{message,password});$("output").textContent=JSON.stringify(d,null,2)+"\n\nPrototype response only. This does not establish post-quantum security or production readiness.";}catch(e){$("output").textContent="Encryption request failed: "+e.message;}finally{this.disabled=!apiReady;}});
-decryptBtn.addEventListener("click",async function(){const password=$("password").value;if(!password){$("output").textContent="Re-enter the passphrase used for the test encryption.";return;}this.disabled=true;$("output").textContent="Sending test decryption request…";try{const d=await post("/decrypt",{password});$("output").textContent=JSON.stringify(d,null,2)+"\n\nPrototype response only. Verify round-trip, tamper rejection and key-establishment behaviour independently.";}catch(e){$("output").textContent="Decryption request failed: "+e.message;}finally{this.disabled=!apiReady;}});health();
+(()=> {
+ const $=id=>document.getElementById(id);
+ document.body.classList.add("loaded");
+ $("year").textContent=new Date().getFullYear();
+ const nav=$("nav"),menu=$("menu");
+ menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});
+ nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");}));
+ const cards=[...document.querySelectorAll(".project-card")],filters=[...document.querySelectorAll(".filter")],search=$("projectSearch");let category="all";
+ function filterProjects(){const q=search.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const categories=card.dataset.category.split(" "),matchCategory=category==="all"||categories.includes(category),matchText=(card.dataset.search+" "+card.innerText).toLowerCase().includes(q),visible=matchCategory&&matchText;card.hidden=!visible;if(visible)shown++;});$("emptyState").style.display=shown?"none":"block";}
+ filters.forEach(btn=>btn.addEventListener("click",()=>{category=btn.dataset.filter;filters.forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));filterProjects();}));search.addEventListener("input",filterProjects);
+ const API_DEFAULT="https://lectures-aaa-dsl-suggestions.trycloudflare.com",apiInput=$("apiBaseUrl"),apiStatus=$("apiStatus"),apiStatusText=$("apiStatusText"),encryptBtn=$("encryptBtn"),decryptBtn=$("decryptBtn");let apiReady=false;
+ function apiBase(){return apiInput.value.trim().replace(/\/+$/,"");}
+ function setApiState(ready,label,detail){apiReady=ready;apiStatus.classList.toggle("ok",ready);apiStatusText.textContent=label;apiStatus.querySelector("span").textContent=detail;encryptBtn.disabled=!ready;decryptBtn.disabled=!ready;}
+ async function health(){const base=apiBase();if(!base){setApiState(false,"ENDPOINT REQUIRED","CONFIGURE HTTPS API URL");return false;}setApiState(false,"CHECKING ENDPOINT","HEALTH CHECK IN PROGRESS");try{const r=await fetch(base+"/health",{signal:AbortSignal.timeout(6000),mode:"cors"});if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();if(d.status!=="healthy")throw Error("Unexpected health response");setApiState(true,"REACHABLE · DEV","HEALTH CHECK PASSED — PROTOTYPE ONLY");return true;}catch(e){setApiState(false,"ENDPOINT UNREACHABLE","CHECK URL, CORS AND SERVICE");return false;}}
+ async function post(path,data){if(!apiReady)throw Error("Check the API endpoint before sending a request.");const r=await fetch(apiBase()+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),signal:AbortSignal.timeout(20000),mode:"cors"});let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw Error("API request failed (HTTP "+r.status+").");return d;}
+ $("checkApiBtn").addEventListener("click",health);apiInput.addEventListener("change",health);
+ encryptBtn.addEventListener("click",async function(){const message=$("message").value.trim(),password=$("password").value;if(!message||!password){$("output").textContent="Enter both a synthetic test payload and a temporary passphrase.";return;}this.disabled=true;$("output").textContent="Sending test encryption request…";try{const d=await post("/encrypt",{message,password});$("output").textContent=JSON.stringify(d,null,2)+"\n\nPrototype response only. This does not establish post-quantum security or production readiness.";}catch(e){$("output").textContent="Encryption request failed: "+e.message;}finally{this.disabled=!apiReady;}});
+ decryptBtn.addEventListener("click",async function(){const password=$("password").value;if(!password){$("output").textContent="Re-enter the passphrase used for the test encryption.";return;}this.disabled=true;$("output").textContent="Sending test decryption request…";try{const d=await post("/decrypt",{password});$("output").textContent=JSON.stringify(d,null,2)+"\n\nPrototype response only. Verify round-trip, tamper rejection and key-establishment behaviour independently.";}catch(e){$("output").textContent="Decryption request failed: "+e.message;}finally{this.disabled=!apiReady;}});
+ health();
 })();
-</script></body></html>
+</script>
+</body></html>
