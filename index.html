@@ -13,40 +13,60 @@
 :root{color-scheme:dark;--bg:#080b0e;--panel:#11181e;--ink:#f1f0eb;--muted:#b4b8b7;--dim:#899392;--brass:#c5ad83;--line:rgba(231,235,230,.2);--serif:Georgia,"Times New Roman",serif;--sans:Manrope,Arial,sans-serif;--mono:"DM Mono",monospace;--ease:cubic-bezier(.2,.72,.22,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.7 var(--sans);overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 78% 20%,rgba(105,129,135,.12),transparent 36%),linear-gradient(145deg,#080b0e,#10171b 54%,#080b0e)}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{color:inherit;cursor:pointer}img{display:block;max-width:100%}.wrap{width:min(1500px,calc(100% - 88px));margin:auto}.mono,.eyebrow,.nav,.meta,.index,.tag,.caption,.footer,.project-data,.filter,.btn,.status,.api-label{font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em}.mono,.eyebrow,.index{font-size:10px;color:var(--brass)}
 #loader{position:fixed;inset:0;z-index:999;background:#080b0e;display:grid;place-items:center;transition:opacity .55s,visibility .55s}.loaded #loader{opacity:0;visibility:hidden}.loader-mark{font:10px var(--mono);letter-spacing:.3em;color:var(--brass)}.loader-line{width:190px;height:1px;background:#30383a;margin-top:16px;overflow:hidden}.loader-line i{display:block;height:100%;width:0;background:#d6c5a5;animation:load 1s .15s forwards}@keyframes load{to{width:100%}}@keyframes reveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}@keyframes lightmove{0%,100%{transform:translateX(-5%)}50%{transform:translateX(5%)}}
-.header{position:fixed;z-index:100;top:0;left:0;right:0;padding:18px 0;background:rgba(8,11,14,.72);border-bottom:1px solid rgba(231,235,230,.1);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}.head-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}.brand{display:flex;align-items:center;gap:13px;font:11px var(--mono);letter-spacing:.18em;transform:translateX(-24px)}.brand-symbol{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(197,173,131,.65);color:var(--brass);font-size:13px}.brand small{display:block;color:var(--dim);font-size:8px;margin-top:3px;letter-spacing:.12em}.brand-wordmark{display:block}.brand-clock{display:flex;align-items:center;gap:6px;margin-top:7px;color:#d0c2a5;font:8px/1.2 var(--mono);letter-spacing:.08em;white-space:nowrap;font-variant-numeric:tabular-nums}.brand-clock-separator{color:#77817d}.brand-clock-zone{color:#8f9a94;font-size:7px;letter-spacing:.12em}.nav{display:flex;align-items:center;gap:clamp(13px,2.2vw,32px)}.nav a{font-size:9px;color:#c3c8c6;transition:color .2s}.nav a:hover{color:white}.nav .nav-contact{border:1px solid rgba(197,173,131,.6);padding:10px 14px;color:var(--brass)}/* From Uiverse.io by mrhyddenn - https://uiverse.io/mrhyddenn/afraid-skunk-10
+.header{position:fixed;z-index:100;top:0;left:0;right:0;padding:18px 0;background:rgba(8,11,14,.72);border-bottom:1px solid rgba(231,235,230,.1);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}.head-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}.brand{display:flex;align-items:center;gap:13px;font:11px var(--mono);letter-spacing:.18em;transform:translateX(-24px)}.brand-symbol{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(197,173,131,.65);color:var(--brass);font-size:13px}.brand small{display:block;color:var(--dim);font-size:8px;margin-top:3px;letter-spacing:.12em}.brand-wordmark{display:block}.brand-clock{display:flex;align-items:center;gap:6px;margin-top:7px;color:#d0c2a5;font:8px/1.2 var(--mono);letter-spacing:.08em;white-space:nowrap;font-variant-numeric:tabular-nums}.brand-clock-separator{color:#77817d}.brand-clock-zone{color:#8f9a94;font-size:7px;letter-spacing:.12em}.nav{display:flex;align-items:center;gap:clamp(13px,2.2vw,32px)}.nav a{font-size:9px;color:#c3c8c6;transition:color .2s}.nav a:hover{color:white}.nav .nav-contact{border:1px solid rgba(197,173,131,.6);padding:10px 14px;color:var(--brass)}/* From Uiverse.io by mrhyddenn - https://uiverse.io/mrhyddenn/tricky-baboon-12
    MIT License, Copyright (c) mrhyddenn
-   Adapted from button to existing navigation anchors; selectors are component-scoped. */
-.nav .uiverse-skunk-button{
-  position:relative;isolation:isolate;display:inline-block;width:120px;
-  padding:10px 20px;margin:0;border:0;background:#fff;color:#141414;
-  font:600 15px/1.2 var(--sans);text-align:center;text-transform:uppercase;
-  text-decoration:none;cursor:pointer;transform:skew(-21deg);
-  transition:color .5s;overflow:hidden;
+   Adapted for the existing navigation links; all selectors are component-scoped. */
+.nav .uiverse-menu-button{
+  -moz-appearance:none;-webkit-appearance:none;appearance:none;
+  border:0;background:none;color:#c3c8c6;cursor:pointer;position:relative;
+  display:block;padding:6.4px;margin:0;text-transform:uppercase;font-weight:700;
+  font-size:14px;line-height:1.2;letter-spacing:0;transition:all .15s ease;
 }
-.nav .uiverse-skunk-button:before{
-  content:"";position:absolute;top:0;bottom:0;right:100%;left:0;
-  background:rgb(20,20,20);opacity:0;z-index:-1;transition:all .5s;
+.nav .uiverse-menu-button:before,.nav .uiverse-menu-button:after{
+  content:"";display:block;position:absolute;right:0;left:0;height:calc(50% - 5px);
+  border:1px solid #7d8082;transition:all .15s ease;pointer-events:none;
 }
-.nav .uiverse-skunk-button:hover,
-.nav .uiverse-skunk-button:focus-visible{color:#fff}
-.nav .uiverse-skunk-button:hover:before,
-.nav .uiverse-skunk-button:focus-visible:before{left:0;right:0;opacity:1}
-.nav .uiverse-skunk-button:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
-.nav .uiverse-skunk-button:active{transform:skew(-21deg) scale(.97)}
-.nav .uiverse-skunk-button span{display:inline-block;transform:skew(21deg);white-space:nowrap}
-.nav .uiverse-skunk-button.nav-contact{border:0;padding:10px 20px;color:#141414}
-.nav .uiverse-skunk-button.nav-contact:hover,
-.nav .uiverse-skunk-button.nav-contact:focus-visible{color:#fff}
+.nav .uiverse-menu-button:before{top:0;border-bottom-width:0}
+.nav .uiverse-menu-button:after{bottom:0;border-top-width:0}
+.nav .uiverse-menu-button:active,.nav .uiverse-menu-button:focus{outline:none}
+.nav .uiverse-menu-button:focus-visible{outline:1px solid rgba(197,173,131,.75);outline-offset:3px}
+.nav .uiverse-menu-button:active:before,.nav .uiverse-menu-button:active:after{right:3px;left:3px}
+.nav .uiverse-menu-button:active:before{top:3px}
+.nav .uiverse-menu-button:active:after{bottom:3px}
+.nav .uiverse-menu-button-lg{
+  position:relative;display:block;padding:8px 9.6px;color:#fff;
+  background-color:#0f1923;overflow:hidden;box-shadow:inset 0 0 0 1px transparent;
+}
+.nav .uiverse-menu-button-lg:before{
+  content:"";display:block;position:absolute;top:0;left:0;width:2px;height:2px;background-color:#0f1923;
+}
+.nav .uiverse-menu-button-lg:after{
+  content:"";display:block;position:absolute;right:0;bottom:0;width:4px;height:4px;
+  background-color:#0f1923;transition:all .2s ease;
+}
+.nav .uiverse-menu-button-slide{
+  display:block;position:absolute;top:0;bottom:-1px;left:-8px;width:0;
+  background-color:#ff4655;transform:skew(-15deg);transition:all .2s ease;
+}
+.nav .uiverse-menu-button-text{position:relative;white-space:nowrap}
+.nav .uiverse-menu-button:hover{color:#0f1923}
+.nav .uiverse-menu-button:hover .uiverse-menu-button-slide,
+.nav .uiverse-menu-button:focus-visible .uiverse-menu-button-slide{width:calc(100% + 15px)}
+.nav .uiverse-menu-button:hover .uiverse-menu-button-lg:after,
+.nav .uiverse-menu-button:focus-visible .uiverse-menu-button-lg:after{background-color:#fff}
+.nav .uiverse-menu-button.nav-contact{border:0;padding:6.4px;color:#c3c8c6}
 @media(max-width:1000px){
-  .nav .uiverse-skunk-button{width:108px;padding:10px 14px;font-size:13px}
+  .nav .uiverse-menu-button{font-size:12px}
 }
 @media(max-width:720px){
-  .brand{transform:translateX(-8px)}
-  .nav .uiverse-skunk-button{width:120px;margin:0;padding:10px 20px;font-size:13px}
-  .nav .uiverse-skunk-button.nav-contact{margin-top:9px}
+  .nav .uiverse-menu-button{width:100%;margin:0;padding:6.4px 4px;font-size:13px}
+  .nav .uiverse-menu-button-lg{width:100%;text-align:center;padding:8.8px 9.6px}
+  .nav .uiverse-menu-button:before,.nav .uiverse-menu-button:after{right:5px;left:5px}
+  .nav .uiverse-menu-button.nav-contact{margin-top:9px}
 }
 @media(prefers-reduced-motion:reduce){
-  .nav .uiverse-skunk-button,.nav .uiverse-skunk-button:before{transition:none}
+  .nav .uiverse-menu-button,.nav .uiverse-menu-button:before,.nav .uiverse-menu-button:after,
+  .nav .uiverse-menu-button-lg:after,.nav .uiverse-menu-button-slide{transition:none}
 }
 #menu{display:none;background:transparent;border:1px solid var(--line);padding:8px 12px;font:10px var(--mono)}
 main{padding-top:70px}
@@ -316,13 +336,13 @@ main{padding-top:70px}
 <body>
 <div id="loader" aria-hidden="true"><div><div class="loader-mark">HAK3DU / DIGITAL ARCHITECTURE</div><div class="loader-line"><i></i></div></div></div>
 <header class="header"><div class="wrap head-inner"><a class="brand" href="#top"><span class="brand-symbol">H/</span><span class="brand-wordmark">HAK3DU<span class="brand-clock" id="brandClock" aria-label="Current Johannesburg date and time" aria-live="off"><span id="brandDate">-- --- ----</span><span class="brand-clock-separator">·</span><time id="brandTime">--:--:--</time><span class="brand-clock-zone">SAST</span></span></span></a><nav class="nav" id="nav" aria-label="Primary navigation">
-<a class="uiverse-skunk-button" href="#work"><span>Projects</span></a>
-<a class="uiverse-skunk-button" href="#gallery"><span>Visual index</span></a>
-<a class="uiverse-skunk-button" href="#library"><span>Research</span></a>
-<a class="uiverse-skunk-button" href="#assurance"><span>Evidence</span></a>
-<a class="uiverse-skunk-button" href="#api"><span>AHE API</span></a>
-<a class="uiverse-skunk-button" href="#references"><span>Standards</span></a>
-<a class="uiverse-skunk-button nav-contact" href="https://www.linkedin.com/in/tony-n-143420353/" target="_blank" rel="noopener noreferrer"><span>Connect ↗</span></a>
+<a class="uiverse-menu-button" href="#work"><span class="uiverse-menu-button-lg"><span class="uiverse-menu-button-slide"></span><span class="uiverse-menu-button-text">Projects</span></span></a>
+<a class="uiverse-menu-button" href="#gallery"><span class="uiverse-menu-button-lg"><span class="uiverse-menu-button-slide"></span><span class="uiverse-menu-button-text">Visual index</span></span></a>
+<a class="uiverse-menu-button" href="#library"><span class="uiverse-menu-button-lg"><span class="uiverse-menu-button-slide"></span><span class="uiverse-menu-button-text">Research</span></span></a>
+<a class="uiverse-menu-button" href="#assurance"><span class="uiverse-menu-button-lg"><span class="uiverse-menu-button-slide"></span><span class="uiverse-menu-button-text">Evidence</span></span></a>
+<a class="uiverse-menu-button" href="#api"><span class="uiverse-menu-button-lg"><span class="uiverse-menu-button-slide"></span><span class="uiverse-menu-button-text">AHE API</span></span></a>
+<a class="uiverse-menu-button" href="#references"><span class="uiverse-menu-button-lg"><span class="uiverse-menu-button-slide"></span><span class="uiverse-menu-button-text">Standards</span></span></a>
+<a class="uiverse-menu-button nav-contact" href="https://www.linkedin.com/in/tony-n-143420353/" target="_blank" rel="noopener noreferrer"><span class="uiverse-menu-button-lg"><span class="uiverse-menu-button-slide"></span><span class="uiverse-menu-button-text">Connect ↗</span></span></a>
 </nav><button id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false">MENU</button></div></header>
 <main id="top">
 <section class="hero" aria-labelledby="hero-title"><img class="hero-image" src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=2600&q=92" alt="Monumental contemporary architectural structure with dramatic geometry" fetchpriority="high"><div class="wrap hero-grid"><div class="hero-copy"><div class="eyebrow">INDEPENDENT ENGINEERING PRACTICE / 2026</div><h1 id="hero-title">Built with<br>intention.<span>Proven with evidence.</span></h1><p class="hero-description">Engineering, security and cryptographic research presented as an open body of work. Explore the systems, inspect the implementation and follow the evidence behind each decision.</p><div class="hero-actions"><!-- From Uiverse.io by Ashon-G - https://uiverse.io/Ashon-G/mean-mayfly-77
