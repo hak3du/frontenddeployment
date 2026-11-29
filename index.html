@@ -353,6 +353,93 @@ footer{background:var(--surface);border-color:var(--edge)}
 @media(max-width:640px){.hero-image-picker{left:50%;bottom:28px;transform:translateX(-50%);gap:4px;padding:5px;width:max-content;max-width:96%}.picker-label{display:none}.hero-scene-btn{width:88px;grid-template-rows:34px auto}.hero-scene-btn img{height:34px}.hero-cinematic .hero-3d-title{transform:none!important}.hero-cinematic .hero-word{transform:none!important}}
 @media(prefers-reduced-motion:reduce){.hero-cinematic .hero-3d-title,.hero-cinematic .hero-word,.hero-scene-btn{transition:none!important}}
 </style>
+
+<style id="glass-workspace-layer">
+:root{--glass-bg:rgba(11,20,34,.66);--glass-line:rgba(151,198,220,.22);--glass-glow:rgba(89,177,220,.14);--glass-ice:#a8e8f4;--glass-muted:#91a8b8;--glass-mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:#050914;color:#e8f1f7}
+body:before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 18% 12%,rgba(48,105,164,.22),transparent 35%),radial-gradient(ellipse at 82% 38%,rgba(42,132,165,.14),transparent 32%),radial-gradient(ellipse at 50% 100%,rgba(32,64,118,.16),transparent 42%);animation:ambient-drift 24s ease-in-out infinite alternate}
+@keyframes ambient-drift{to{transform:translate3d(1.5%,-1%,0) scale(1.035)}}
+.topbar{padding:13px clamp(18px,4vw,58px);background:linear-gradient(180deg,rgba(5,10,20,.94),rgba(5,10,20,.72));border-bottom:1px solid rgba(151,198,220,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.brand{font-size:10px;letter-spacing:.22em}.brand i{border-radius:50%;width:7px;height:7px;box-shadow:0 0 18px #7bdcff}
+.nav{gap:clamp(10px,1.6vw,23px)}.nav a{font-size:9px;letter-spacing:.11em}.nav .repo{border-radius:4px;background:rgba(90,174,216,.07)}
+#workspace-actions{display:flex;align-items:center;gap:8px;margin-left:12px}
+.workspace-action{height:34px;padding:0 12px;border:1px solid var(--glass-line);border-radius:4px;background:rgba(130,190,220,.07);color:#d8edf7;font:9px var(--glass-mono);letter-spacing:.12em;text-transform:uppercase;transition:background .25s,border-color .25s,transform .25s}
+.workspace-action:hover{background:rgba(103,193,226,.16);border-color:rgba(139,222,246,.55);transform:translateY(-1px)}
+.workspace-action.search{display:flex;align-items:center;gap:12px;color:#a9bdc9}
+.workspace-action kbd{padding:3px 5px;border:1px solid rgba(173,209,225,.2);border-radius:3px;color:#809aaa;font:8px var(--glass-mono)}
+#workspace-menu{position:fixed;z-index:420;top:72px;left:clamp(14px,4vw,58px);right:clamp(14px,4vw,58px);max-height:min(76vh,760px);overflow:auto;padding:20px;border:1px solid rgba(146,204,231,.3);border-radius:9px;background:linear-gradient(145deg,rgba(12,25,43,.96),rgba(5,11,22,.96));box-shadow:0 35px 100px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.07);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);opacity:0;transform:translateY(-9px) scale(.99);pointer-events:none;transition:opacity .24s,transform .32s cubic-bezier(.16,1,.3,1)}
+#workspace-menu.open{opacity:1;transform:none;pointer-events:auto}
+.workspace-menu-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:16px;border-bottom:1px solid var(--glass-line)}
+.workspace-menu-head strong{font:500 22px var(--disp);letter-spacing:-.04em}
+.workspace-menu-head small,.workspace-menu-foot{font:9px var(--glass-mono);letter-spacing:.12em;color:#87a1b1}
+.workspace-menu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:17px 0}
+.workspace-menu-card{position:relative;display:block;min-height:116px;padding:16px;border:1px solid rgba(151,198,220,.15);border-radius:5px;background:linear-gradient(145deg,rgba(142,197,224,.07),rgba(11,24,42,.2));transition:transform .25s,border-color .25s,background .25s}
+.workspace-menu-card:hover{transform:translateY(-3px);border-color:rgba(132,222,246,.48);background:rgba(94,164,207,.12)}
+.workspace-menu-card .index{font:9px var(--glass-mono);color:#d6b982;letter-spacing:.15em}
+.workspace-menu-card strong{display:block;margin:11px 0 4px;font:500 17px var(--disp);color:#e6f2f8}
+.workspace-menu-card span:last-child{font-size:10px;color:#91a8b8}
+.workspace-menu-foot{display:flex;justify-content:space-between;gap:12px;padding-top:13px;border-top:1px solid var(--glass-line)}
+#workspace-search{position:fixed;z-index:500;inset:0;display:grid;place-items:start center;padding:15vh 16px 24px;background:rgba(1,5,12,.72);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .2s}
+#workspace-search.open{opacity:1;pointer-events:auto}
+.search-shell{width:min(680px,100%);border:1px solid rgba(151,214,238,.35);border-radius:8px;background:linear-gradient(145deg,rgba(14,29,49,.98),rgba(5,11,22,.98));box-shadow:0 30px 100px rgba(0,0,0,.6);overflow:hidden;transform:translateY(12px);transition:transform .25s}
+#workspace-search.open .search-shell{transform:none}
+.search-input-wrap{display:flex;align-items:center;gap:12px;padding:18px;border-bottom:1px solid var(--glass-line)}
+.search-input-wrap span{color:#8bdcf0;font:16px var(--glass-mono)}
+#workspace-search-input{width:100%;border:0;outline:0;background:transparent;color:#eef8fc;font:16px var(--body)}
+#workspace-search-input::placeholder{color:#78909f}
+#workspace-search-results{max-height:48vh;overflow:auto;padding:8px}
+.search-result{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:12px;border-radius:4px;color:#d8e8f0;transition:background .2s}
+.search-result:hover,.search-result:focus{outline:0;background:rgba(104,187,224,.13)}
+.search-result small{display:block;color:#88a0af;font-size:10px;margin-top:3px}
+.search-result kbd{font:9px var(--glass-mono);color:#88a0af}
+.search-empty{padding:25px;color:#8ea4b2;font-size:12px}
+#workspace-search .search-hint{display:flex;justify-content:space-between;padding:10px 18px;border-top:1px solid var(--glass-line);font:9px var(--glass-mono);letter-spacing:.1em;color:#78909f}
+#site-loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#142a42,#050914 66%);transition:opacity .5s,visibility .5s}
+#site-loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-core{width:min(330px,75vw);text-align:center}
+.loader-mark{width:52px;height:52px;margin:0 auto 22px;border:1px solid rgba(141,220,243,.55);border-radius:50%;display:grid;place-items:center;position:relative;color:#bceefa;font:16px var(--glass-mono);box-shadow:0 0 35px rgba(91,190,229,.15),inset 0 0 22px rgba(91,190,229,.1)}
+.loader-mark:before,.loader-mark:after{content:"";position:absolute;inset:-7px;border:1px solid rgba(141,220,243,.2);border-radius:50%;animation:loader-orbit 2.2s linear infinite}
+.loader-mark:after{inset:-14px;border-style:dashed;animation-direction:reverse;animation-duration:7s}
+@keyframes loader-orbit{to{transform:rotate(360deg)}}
+.loader-title{font:10px var(--glass-mono);letter-spacing:.25em;color:#e1f5fb}
+.loader-sub{margin-top:9px;color:#809bad;font:8px var(--glass-mono);letter-spacing:.14em}
+.loader-track{height:2px;margin-top:24px;background:rgba(153,203,225,.13);overflow:hidden}
+.loader-track i{display:block;width:35%;height:100%;background:linear-gradient(90deg,transparent,#8de7f7,transparent);animation:loader-progress 1.1s ease-in-out infinite}
+@keyframes loader-progress{to{transform:translateX(300%)}}
+.glass-frame{position:relative;border:1px solid rgba(153,207,231,.24);background:linear-gradient(145deg,rgba(22,40,61,.55),rgba(6,14,27,.7));box-shadow:0 25px 70px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.055);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.glass-frame:before,.glass-frame:after{content:"";position:absolute;width:22px;height:22px;pointer-events:none;z-index:2}
+.glass-frame:before{top:-1px;left:-1px;border-top:1px solid #9be8f5;border-left:1px solid #9be8f5}
+.glass-frame:after{right:-1px;bottom:-1px;border-right:1px solid rgba(155,232,245,.7);border-bottom:1px solid rgba(155,232,245,.7)}
+.code-edge{position:absolute;z-index:3;top:10px;right:14px;color:rgba(174,214,232,.56);font:8px var(--glass-mono);letter-spacing:.12em;pointer-events:none}
+.code-edge:before{content:"< / >";margin-right:9px;color:rgba(145,221,241,.75)}
+.system-window,.blueprint,.lab-shell,.reference-card,.feature,.archive-tile,.architecture-photo{border-color:rgba(151,203,228,.25);box-shadow:0 24px 80px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.045)}
+.system-window{background:linear-gradient(145deg,rgba(16,35,57,.82),rgba(5,12,25,.88));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:7px;transform:none}
+.system-window:hover{transform:translateY(-4px)}
+.window-top{background:rgba(155,208,230,.035)}
+.packet-step{border-radius:3px}
+.hero{min-height:94svh;padding-top:125px}
+.hero-bg-rotator,.hero-stage,.hero-photo{display:none!important}
+.hero:before{background:radial-gradient(ellipse at 78% 40%,rgba(49,122,176,.22),transparent 44%),linear-gradient(90deg,rgba(4,9,19,.97),rgba(5,12,24,.78) 60%,rgba(5,11,22,.54)),linear-gradient(0deg,#050914,transparent 40%)}
+.hero:after{opacity:.22;background-size:72px 72px}
+.hero-copy{position:relative;z-index:2}
+.hero-copy h1,.hero-copy .hero-3d-title{filter:drop-shadow(0 8px 30px rgba(64,157,207,.12))}
+.section{isolation:isolate}
+.section:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 85% 12%,rgba(69,136,183,.07),transparent 34%)}
+.section-head h2,.display{color:#e8f2f8}
+.feature,.archive-tile{border-radius:6px}
+.feature-copy,.tile-caption{backdrop-filter:blur(3px)}
+.btn,.lab-actions button{border-radius:4px}
+.btn.primary{box-shadow:0 8px 30px rgba(83,196,224,.14)}
+.reference-card{border-radius:5px;transition:transform .3s,border-color .3s,background .3s}
+.reference-card:hover{transform:translateY(-4px);border-color:rgba(145,225,245,.48);background:linear-gradient(145deg,rgba(22,46,69,.94),rgba(6,13,26,.98))}
+.reveal{transform:translateY(18px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+#progress{height:2px;background:linear-gradient(90deg,#82e3f3,#a7c8ff,#d6bb87);box-shadow:0 0 12px rgba(112,212,241,.4)}
+@media(max-width:1050px){.workspace-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#workspace-actions{margin-left:0}}
+@media(max-width:760px){#workspace-actions{margin-left:auto}.workspace-action.search{padding:0 9px}.workspace-action.search kbd{display:none}.workspace-menu-grid{grid-template-columns:1fr 1fr}.workspace-menu-head strong{font-size:18px}}
+@media(max-width:640px){.topbar{gap:8px}.workspace-action{height:32px;padding:0 9px;font-size:8px}.workspace-menu-grid{grid-template-columns:1fr}.workspace-menu-card{min-height:90px}.workspace-menu-foot{flex-direction:column}.hero{min-height:auto}.hero-inner{padding-bottom:12px}}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}#site-loader{transition:none}.loader-mark:before,.loader-mark:after,.loader-track i{animation:none}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <button id="themeBtn" type="button" aria-label="Switch to light mode" title="Switch to light mode">☼</button><span class="theme-tip" aria-hidden="true">APPEARANCE / LIGHT–DARK</span><div class="gridbg"></div><div class="grain"></div><div id="progress"></div>
@@ -549,4 +636,87 @@ $("checkApiBtn").addEventListener("click",health);apiInput.addEventListener("cha
 encryptBtn.addEventListener("click",async function(){const message=$("message").value.trim(),password=$("password").value;if(!message||!password){$("output").textContent="Enter both a synthetic test payload and a temporary passphrase.";return;}this.disabled=true;$("output").textContent="Sending test encryption request…";try{const d=await post("/encrypt",{message,password});$("output").textContent=JSON.stringify(d,null,2)+"\n\nPrototype response only. This does not establish post-quantum security or production readiness.";}catch(e){$("output").textContent="Encryption request failed: "+e.message;}finally{this.disabled=!apiReady;}});
 decryptBtn.addEventListener("click",async function(){const password=$("password").value;if(!password){$("output").textContent="Re-enter the passphrase used for the test encryption.";return;}this.disabled=true;$("output").textContent="Sending test decryption request…";try{const d=await post("/decrypt",{password});$("output").textContent=JSON.stringify(d,null,2)+"\n\nPrototype response only. Verify round-trip, tamper rejection and key-establishment behaviour independently.";}catch(e){$("output").textContent="Decryption request failed: "+e.message;}finally{this.disabled=!apiReady;}});health();
 })();
-</script></body></html>
+</script>
+<script id="glass-workspace-runtime">
+(()=> {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const loader=document.createElement("div");
+  loader.id="site-loader";
+  loader.innerHTML='<div class="loader-core"><div class="loader-mark">A</div><div class="loader-title">AHE / RESEARCH ENVIRONMENT</div><div class="loader-sub">INITIALIZING INTERFACE LAYERS</div><div class="loader-track"><i></i></div></div>';
+  document.body.prepend(loader);
+  const dismiss=()=>{setTimeout(()=>loader.classList.add("done"),reduce?0:260);setTimeout(()=>loader.remove(),reduce?80:900);};
+  if(document.readyState==="complete")dismiss();else window.addEventListener("load",dismiss,{once:true});
+  setTimeout(dismiss,1700);
+
+  const header=document.querySelector(".topbar");
+  if(!header)return;
+  const actions=document.createElement("div");
+  actions.id="workspace-actions";
+  actions.innerHTML='<button class="workspace-action" id="explore-toggle" aria-expanded="false" aria-controls="workspace-menu">Explore +</button><button class="workspace-action search" id="search-toggle" aria-label="Search the research environment"><span>⌕</span> Search <kbd>CTRL K</kbd></button>';
+  header.append(actions);
+
+  const menu=document.createElement("section");
+  menu.id="workspace-menu";
+  menu.setAttribute("aria-label","Explore the research environment");
+  menu.innerHTML='<div class="workspace-menu-head"><div><small>RESEARCH_OS / NAVIGATION INDEX</small><br><strong>Explore the workspace</strong></div><button class="workspace-action" id="explore-close">Close ×</button></div><div class="workspace-menu-grid" id="workspace-menu-grid"></div><div class="workspace-menu-foot"><span>MODULAR COLLECTIONS / EXPANDABLE INFORMATION ARCHITECTURE</span><span>SELECT A DOMAIN TO EXPLORE ↗</span></div>';
+  document.body.append(menu);
+  const entries=[
+    ["01","Overview","Research purpose and current status","top"],
+    ["02","System architecture","Workflow, components and design boundaries","experience"],
+    ["03","Field notes","Research observations and technical context","field-notes"],
+    ["04","Project archive","Experiments, visual records and artifacts","archive"],
+    ["05","Engineering","Implementation architecture and integration","architecture"],
+    ["06","API laboratory","Prototype endpoint and synthetic-data demo","lab"],
+    ["07","Evaluation","Research methodology and limitations","research"],
+    ["08","Reference library","Standards, textbooks and primary sources","references"]
+  ];
+  const grid=menu.querySelector("#workspace-menu-grid");
+  grid.innerHTML=entries.map(([n,title,desc,id])=>'<a class="workspace-menu-card" href="#'+id+'"><span class="index">'+n+' / COLLECTION</span><strong>'+title+'</strong><span>'+desc+'</span></a>').join("");
+  const toggle=document.getElementById("explore-toggle"),close=document.getElementById("explore-close");
+  const setMenu=open=>{menu.classList.toggle("open",open);toggle.setAttribute("aria-expanded",String(open));};
+  toggle.addEventListener("click",()=>setMenu(!menu.classList.contains("open")));
+  close.addEventListener("click",()=>setMenu(false));
+  menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+  document.addEventListener("click",e=>{if(menu.classList.contains("open")&&!menu.contains(e.target)&&!toggle.contains(e.target))setMenu(false);});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){setMenu(false);search.classList.remove("open");}});
+
+  const search=document.createElement("div");
+  search.id="workspace-search";
+  search.innerHTML='<div class="search-shell" role="dialog" aria-modal="true" aria-label="Search the research environment"><div class="search-input-wrap"><span>⌕</span><input id="workspace-search-input" type="search" autocomplete="off" placeholder="Search projects, architecture, research, standards…"></div><div id="workspace-search-results"></div><div class="search-hint"><span>↑ ↓ TO NAVIGATE · ENTER TO OPEN</span><span>ESC TO CLOSE</span></div></div>';
+  document.body.append(search);
+  const searchInput=search.querySelector("input"),results=search.querySelector("#workspace-search-results");
+  const index=[
+    ...entries.map(([n,title,desc,id])=>({title,desc,id,kind:"COLLECTION"})),
+    {title:"ML-KEM / FIPS 203",desc:"Post-quantum key encapsulation standard","id":"references","kind":"NIST STANDARD"},
+    {title:"ML-DSA / FIPS 204",desc:"Post-quantum digital signatures","id":"references","kind":"NIST STANDARD"},
+    {title:"SLH-DSA / FIPS 205",desc:"Stateless hash-based signatures","id":"references","kind":"NIST STANDARD"},
+    {title:"KEM implementation guidance",desc:"NIST SP 800-227","id":"references","kind":"NIST GUIDANCE"},
+    {title:"AES-GCM",desc:"Authenticated encryption and nonce requirements","id":"references","kind":"NIST GUIDANCE"},
+    {title:"HKDF",desc:"HMAC-based key derivation / RFC 5869","id":"references","kind":"IETF RFC"}
+  ];
+  let active=-1,filtered=[];
+  const render=()=>{
+    const q=searchInput.value.trim().toLowerCase();
+    filtered=index.filter(x=>(x.title+" "+x.desc+" "+x.kind).toLowerCase().includes(q));
+    active=filtered.length?0:-1;
+    results.innerHTML=filtered.length?filtered.map((x,i)=>'<a class="search-result" href="#'+x.id+'" data-index="'+i+'"><span>'+x.title+'<small>'+x.kind+' · '+x.desc+'</small></span><kbd>↵</kbd></a>').join(""):'<div class="search-empty">No indexed material matches that query yet. Add new entries to the content index as the research library grows.</div>';
+    results.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>search.classList.remove("open")));
+    highlight();
+  };
+  const highlight=()=>results.querySelectorAll(".search-result").forEach((el,i)=>{el.style.background=i===active?"rgba(104,187,224,.13)":"";});
+  const openSearch=()=>{setMenu(false);search.classList.add("open");render();searchInput.value="";render();setTimeout(()=>searchInput.focus(),30);};
+  document.getElementById("search-toggle").addEventListener("click",openSearch);
+  search.addEventListener("click",e=>{if(e.target===search)search.classList.remove("open");});
+  searchInput.addEventListener("input",render);
+  searchInput.addEventListener("keydown",e=>{
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(filtered.length){active=(active+(e.key==="ArrowDown"?1:-1)+filtered.length)%filtered.length;highlight();}}
+    if(e.key==="Enter"&&filtered[active]){location.hash=filtered[active].id;search.classList.remove("open");}
+  });
+  document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openSearch();}});
+  document.querySelectorAll(".system-window,.blueprint,.lab-shell,.reference-card,.feature,.archive-tile,.architecture-photo").forEach((el,i)=>{
+    el.classList.add("glass-frame");
+    const label=document.createElement("span");label.className="code-edge";label.textContent="NODE_"+String(i+1).padStart(2,"0")+" / AHE";el.append(label);
+  });
+})();
+</script>
+</body></html>
