@@ -377,9 +377,13 @@ main{padding-top:70px}
   box-shadow:0 0 .6em .2em var(--glow-color),0 0 2.2em .7em var(--glow-spread-color),inset 0 0 .5em .18em rgba(255,232,190,.3);
   transform:translateY(0);
 }
-.hero-actions .uiverse-orbit:first-child{transform:translate(15%,10%)}
-.hero-actions .uiverse-orbit:first-child:hover,.hero-actions .uiverse-orbit:first-child:focus-visible{transform:translate(15%,calc(10% - 2px))}
-.hero-actions .uiverse-orbit:first-child:active{transform:translate(15%,10%) scale(.97)}
+/* Reserve real flex-row space for the first CTA: 30% of its 174px minimum
+   button width. This prevents VIEW SOURCE from overlapping while keeping
+   both labels on the same baseline. The side-panel Explore control is untouched. */
+.hero-actions .uiverse-orbit:first-child{margin-left:52px;transform:none}
+.hero-actions .uiverse-orbit:first-child:hover,.hero-actions .uiverse-orbit:first-child:focus-visible{transform:translateY(-2px)}
+.hero-actions .uiverse-orbit:first-child:active{transform:scale(.97)}
+@media(max-width:720px){.hero-actions .uiverse-orbit:first-child{margin-left:18px}}
 @media(prefers-reduced-motion:reduce){
   .hero-actions .uiverse-orbit:after{transition:none}
   .hero-actions .uiverse-orbit{transition:none}
