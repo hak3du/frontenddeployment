@@ -337,6 +337,7 @@ main{padding-top:70px}
    Adapted for the existing hero CTAs: preserve the animated gold gradient at rest
    and add the supplied glow treatment on hover/focus. All selectors are scoped. */
 .hero-actions .uiverse-orbit{
+  --c-color-1:rgba(197,173,131,.58);--c-color-2:#e7d5b4;--c-color-3:#a88b5f;--c-color-4:rgba(255,232,190,.72);--c-shadow:rgba(211,177,119,.5);--c-shadow-inset-top:rgba(255,239,207,.72);--c-shadow-inset-bottom:rgba(255,250,215,.35);
   --glow-color:rgba(226,202,157,.92);
   --glow-spread-color:rgba(197,157,91,.42);
   --enhanced-glow-color:#fff0cf;
@@ -351,7 +352,7 @@ main{padding-top:70px}
   transition:box-shadow .3s ease;
 }
 .hero-actions .uiverse-orbit:after{
-  background-color:var(--glow-spread-color);
+  background:var(--glow-spread-color);
   filter:blur(1.35em);
   opacity:.42;
   transform:perspective(1.5em) rotateX(35deg) scale(1,.6);
@@ -376,8 +377,9 @@ main{padding-top:70px}
   box-shadow:0 0 .6em .2em var(--glow-color),0 0 2.2em .7em var(--glow-spread-color),inset 0 0 .5em .18em rgba(255,232,190,.3);
   transform:translateY(0);
 }
-.hero-side .uiverse-explore{transform:translate(60%,10%)}
-.hero-side .uiverse-explore:active{transform:translate(60%,10%) scale(.97)}
+.hero-actions .uiverse-orbit:first-child{transform:translate(15%,10%)}
+.hero-actions .uiverse-orbit:first-child:hover,.hero-actions .uiverse-orbit:first-child:focus-visible{transform:translate(15%,calc(10% - 2px))}
+.hero-actions .uiverse-orbit:first-child:active{transform:translate(15%,10%) scale(.97)}
 @media(prefers-reduced-motion:reduce){
   .hero-actions .uiverse-orbit:after{transition:none}
   .hero-actions .uiverse-orbit{transition:none}
