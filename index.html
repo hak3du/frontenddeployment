@@ -331,6 +331,58 @@ main{padding-top:70px}
   .hero-actions .uiverse-orbit,.hero-actions .uiverse-orbit:before,.hero-actions .uiverse-orbit-circle{transition:none}
 }
 
+
+/* From Uiverse.io by cssbuttons-io - https://uiverse.io/cssbuttons-io/funny-dog-69
+   MIT License, Copyright (c) cssbuttons-io (cssbuttons.io)
+   Adapted for the existing hero CTAs: preserve the animated gold gradient at rest
+   and add the supplied glow treatment on hover/focus. All selectors are scoped. */
+.hero-actions .uiverse-orbit{
+  --glow-color:rgba(226,202,157,.92);
+  --glow-spread-color:rgba(197,157,91,.42);
+  --enhanced-glow-color:#fff0cf;
+  background:rgba(8,13,16,.42);
+  border:1px solid rgba(226,202,157,.72);
+  box-shadow:0 0 .45em .08em rgba(226,202,157,.25),inset 0 0 .35em .05em rgba(226,202,157,.12);
+  text-shadow:0 0 .5em rgba(255,232,190,.2);
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.hero-actions .uiverse-orbit:before{
+  box-shadow:inset 0 3px 12px rgba(255,232,190,.12),inset 0 -3px 4px rgba(255,250,215,.08);
+  transition:box-shadow .3s ease;
+}
+.hero-actions .uiverse-orbit:after{
+  background-color:var(--glow-spread-color);
+  filter:blur(1.35em);
+  opacity:.42;
+  transform:perspective(1.5em) rotateX(35deg) scale(1,.6);
+  transition:opacity .3s ease,filter .3s ease;
+}
+.hero-actions .uiverse-orbit-circle{opacity:.72}
+.hero-actions .uiverse-orbit:hover,
+.hero-actions .uiverse-orbit:focus-visible{
+  border-color:var(--enhanced-glow-color);
+  box-shadow:0 0 1em .25em var(--glow-color),0 0 3.5em .8em var(--glow-spread-color),inset 0 0 .75em .2em rgba(255,232,190,.35);
+  outline:none;
+}
+.hero-actions .uiverse-orbit:hover:before,
+.hero-actions .uiverse-orbit:focus-visible:before{
+  box-shadow:inset 0 3px 12px rgba(255,240,207,.48),inset 0 -3px 4px rgba(255,250,215,.25);
+}
+.hero-actions .uiverse-orbit:hover:after,
+.hero-actions .uiverse-orbit:focus-visible:after{opacity:.78;filter:blur(1.7em)}
+.hero-actions .uiverse-orbit:hover .uiverse-orbit-circle,
+.hero-actions .uiverse-orbit:focus-visible .uiverse-orbit-circle{opacity:1}
+.hero-actions .uiverse-orbit:active{
+  box-shadow:0 0 .6em .2em var(--glow-color),0 0 2.2em .7em var(--glow-spread-color),inset 0 0 .5em .18em rgba(255,232,190,.3);
+  transform:translateY(0);
+}
+.hero-side .uiverse-explore{transform:translate(60%,10%)}
+.hero-side .uiverse-explore:active{transform:translate(60%,10%) scale(.97)}
+@media(prefers-reduced-motion:reduce){
+  .hero-actions .uiverse-orbit:after{transition:none}
+  .hero-actions .uiverse-orbit{transition:none}
+}
+
 </style>
 </head>
 <body>
