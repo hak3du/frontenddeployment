@@ -383,21 +383,7 @@ main{padding-top:70px}
 .hero-actions .uiverse-orbit:first-child{margin-left:52px;transform:none}
 .hero-actions .uiverse-orbit:first-child:hover,.hero-actions .uiverse-orbit:first-child:focus-visible{transform:translateY(-2px)}
 .hero-actions .uiverse-orbit:first-child:active{transform:scale(.97)}
-/* Timed teal-to-gold handoff between the two hero CTAs.
-   The orbit particles keep their existing colors and paths; the second button
-   starts half a cycle later so its motion follows the first. */
-.hero-actions .uiverse-orbit:first-child:after,
-.hero-actions .uiverse-orbit:nth-child(2):after{
-  animation:cta-glow-handoff 7s ease-in-out infinite;
-}
-.hero-actions .uiverse-orbit:nth-child(2) .uiverse-orbit-circle{
-  animation-delay:-3.5s;
-}
-.hero-actions .uiverse-orbit:nth-child(2):after{animation-delay:-3.5s}
-@keyframes cta-glow-handoff{
-  0%,100%{opacity:.22}
-  50%{opacity:.68}
-}
+
 @media(max-width:720px){.hero-actions .uiverse-orbit:first-child{margin-left:18px}}
 @media(prefers-reduced-motion:reduce){
   .hero-actions .uiverse-orbit:after{transition:none}
@@ -405,43 +391,7 @@ main{padding-top:70px}
 }
 
 
-/* Organic, continuous lava-lamp motion for the two hero buttons.
-   Closed motion paths remove the stop-and-reverse effect of the old keyframes. */
-@supports (offset-path:path("M 0 0 L 1 1")){
-  .hero-actions .uiverse-orbit-circle{
-    offset-path:path("M 10 22 C 10 -2 170 -2 170 22 C 170 46 10 46 10 22");
-    offset-anchor:center;
-    offset-rotate:0deg;
-    animation:lava-lamp-flow 18s linear infinite;
-    animation-delay:var(--flow-delay,0s);
-    opacity:.62;
-    filter:blur(var(--blur,14px));
-    mix-blend-mode:screen;
-    will-change:offset-distance,transform;
-  }
-  .hero-actions .uiverse-orbit-circle.circle-1{--flow-delay:0s}
-  .hero-actions .uiverse-orbit-circle.circle-2{--flow-delay:-1.5s}
-  .hero-actions .uiverse-orbit-circle.circle-3{--flow-delay:-3s}
-  .hero-actions .uiverse-orbit-circle.circle-4{--flow-delay:-4.5s}
-  .hero-actions .uiverse-orbit-circle.circle-5{--flow-delay:-6s}
-  .hero-actions .uiverse-orbit-circle.circle-6{--flow-delay:-7.5s}
-  .hero-actions .uiverse-orbit-circle.circle-7{--flow-delay:-9s}
-  .hero-actions .uiverse-orbit-circle.circle-8{--flow-delay:-10.5s}
-  .hero-actions .uiverse-orbit-circle.circle-9{--flow-delay:-12s}
-  .hero-actions .uiverse-orbit-circle.circle-10{--flow-delay:-13.5s}
-  .hero-actions .uiverse-orbit-circle.circle-11{--flow-delay:-15s}
-  .hero-actions .uiverse-orbit-circle.circle-12{--flow-delay:-16.5s}
-  @keyframes lava-lamp-flow{
-    from{offset-distance:0%;transform:scale(.92)}
-    25%{transform:scale(1.08,.94)}
-    50%{transform:scale(1.02,1.08)}
-    75%{transform:scale(.94,1.02)}
-    to{offset-distance:100%;transform:scale(.92)}
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  .hero-actions .uiverse-orbit-circle{animation:none;will-change:auto}
-}
+
 
 </style>
 </head>
