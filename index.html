@@ -27,14 +27,14 @@
   font-size:14px;line-height:1.2;letter-spacing:0;
   transition:background .6s,color .6s,box-shadow .7s cubic-bezier(.2,.72,.22,1),transform .7s cubic-bezier(.2,.72,.22,1),scale .15s;
   box-shadow:0 0 24px rgba(105,157,148,.16);
-  -webkit-box-reflect:below 5px linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.22));
+  -webkit-box-reflect:below 5px linear-gradient(to bottom,rgba(0,0,0,.22),rgba(0,0,0,0));
 }
 .nav .uiverse-menu-button:active{scale:.92}
 .nav .uiverse-menu-button:focus-visible{outline:1px solid rgba(197,173,131,.8);outline-offset:3px}
 .nav .uiverse-menu-button-lg{
   position:relative;display:block;overflow:hidden;border-radius:4px;
   padding:7px 10px;background-color:#0e0e1a;color:#e7e9e5;
-  box-shadow:inset 0 0 0 1px rgba(159,196,189,.2);
+  box-shadow:none;
 }
 .nav .uiverse-menu-button-slide{display:none}
 .nav .uiverse-menu-button-text{position:relative;white-space:nowrap}
@@ -46,7 +46,7 @@
 }
 .nav .uiverse-menu-button:hover .uiverse-menu-button-lg,
 .nav .uiverse-menu-button:focus-visible .uiverse-menu-button-lg{
-  background:transparent;color:#101719;box-shadow:inset 0 0 0 1px rgba(231,235,230,.24);
+  background:transparent;color:#101719;box-shadow:none;
 }
 .nav .uiverse-menu-button.nav-contact{border:0;padding:5.12px;color:#e7e9e5}
 @media(max-width:1000px){.nav .uiverse-menu-button{font-size:12px}}
