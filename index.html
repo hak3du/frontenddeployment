@@ -18,19 +18,31 @@
    Adapted for the existing static HTML navigation; selectors are scoped to menu links. */
 /* From Uiverse.io by mrhyddenn - https://uiverse.io/mrhyddenn/moody-badger-62
    MIT License, Copyright (c) mrhyddenn
-   Motion reference only: glow and shadow expansion adapted to the existing menu palette. */
+   Motion reference only: smooth growth adapted to the existing menu palette. */
+/* From Uiverse.io by cssbuttons-io - https://uiverse.io/cssbuttons-io/funny-dog-69
+   MIT License, Copyright (c) cssbuttons-io (cssbuttons.io)
+   Glow/reflection reference adapted for the existing navigation buttons. */
 .nav .uiverse-menu-button{
   -moz-appearance:none;-webkit-appearance:none;appearance:none;
-  display:block;position:relative;margin:0;padding:5.12px;
+  display:block;position:relative;isolation:isolate;margin:0;padding:5.12px;
   border:0;border-radius:6px;outline:none;background:transparent;
   color:#e7e9e5;cursor:pointer;text-transform:uppercase;font-weight:700;
   font-size:14px;line-height:1.2;letter-spacing:0;
-  transition:background .6s,color .6s,box-shadow .7s cubic-bezier(.2,.72,.22,1),transform .7s cubic-bezier(.2,.72,.22,1),scale .15s;
-  box-shadow:0 0 24px rgba(105,157,148,.16);
-  -webkit-box-reflect:below 5px linear-gradient(to bottom,rgba(0,0,0,.22),rgba(0,0,0,0));
+  transition:background .85s cubic-bezier(.2,.72,.22,1),color .85s cubic-bezier(.2,.72,.22,1),box-shadow .9s cubic-bezier(.2,.72,.22,1),transform .9s cubic-bezier(.2,.72,.22,1),scale .15s;
+  box-shadow:0 0 18px rgba(105,157,148,.09);
+  -webkit-box-reflect:below 5px linear-gradient(to bottom,rgba(0,0,0,.2) 0%,rgba(0,0,0,.09) 42%,rgba(0,0,0,0) 100%);
+}
+.nav .uiverse-menu-button::after{
+  content:"";position:absolute;pointer-events:none;z-index:-1;
+  top:112%;left:-12%;width:124%;height:100%;
+  background:radial-gradient(ellipse at center,rgba(105,157,148,.2) 0%,rgba(105,157,148,.11) 34%,rgba(197,173,131,.055) 58%,rgba(105,157,148,0) 78%);
+  filter:blur(22px);opacity:.42;
+  transform:perspective(1.5em) rotateX(35deg) scale(1,.62);
+  transform-origin:top center;
+  transition:opacity .9s cubic-bezier(.2,.72,.22,1),filter .9s cubic-bezier(.2,.72,.22,1);
 }
 .nav .uiverse-menu-button:active{scale:.92}
-.nav .uiverse-menu-button:focus-visible{outline:1px solid rgba(197,173,131,.8);outline-offset:3px}
+.nav .uiverse-menu-button:focus-visible{outline:1px solid rgba(197,173,131,.65);outline-offset:3px}
 .nav .uiverse-menu-button-lg{
   position:relative;display:block;overflow:hidden;border-radius:4px;
   padding:7px 10px;background-color:#0e0e1a;color:#e7e9e5;
@@ -39,23 +51,27 @@
 .nav .uiverse-menu-button-slide{display:none}
 .nav .uiverse-menu-button-text{position:relative;white-space:nowrap}
 .nav .uiverse-menu-button:hover,.nav .uiverse-menu-button:focus-visible{
-  background:linear-gradient(270deg,rgba(35,55,65,.94) 0%,rgba(105,157,148,.88) 60%,rgba(197,173,131,.82) 100%);
-  color:#101719;
-  transform:scale(1.035);
-  box-shadow:0 0 5px rgba(105,157,148,.38),0 0 25px rgba(105,157,148,.3),0 0 50px rgba(105,157,148,.2),0 0 100px rgba(197,173,131,.12);
+  background:linear-gradient(270deg,rgba(35,55,65,.42) 0%,rgba(105,157,148,.34) 60%,rgba(197,173,131,.28) 100%);
+  color:#e7e9e5;
+  transform:scale(1.025);
+  box-shadow:0 0 7px rgba(105,157,148,.16),0 0 22px rgba(105,157,148,.13),0 0 46px rgba(105,157,148,.09),0 0 78px rgba(197,173,131,.045);
+}
+.nav .uiverse-menu-button:hover::after,.nav .uiverse-menu-button:focus-visible::after{
+  opacity:.72;filter:blur(25px);
 }
 .nav .uiverse-menu-button:hover .uiverse-menu-button-lg,
 .nav .uiverse-menu-button:focus-visible .uiverse-menu-button-lg{
-  background:transparent;color:#101719;box-shadow:none;
+  background:transparent;color:#e7e9e5;box-shadow:none;
 }
 .nav .uiverse-menu-button.nav-contact{border:0;padding:5.12px;color:#e7e9e5}
 @media(max-width:1000px){.nav .uiverse-menu-button{font-size:12px}}
 @media(max-width:720px){
   .nav .uiverse-menu-button{width:100%;margin:0;padding:6.4px 4px;font-size:13px;-webkit-box-reflect:none}
+  .nav .uiverse-menu-button::after{display:none}
   .nav .uiverse-menu-button-lg{width:100%;text-align:center;padding:8px 9.6px}
   .nav .uiverse-menu-button.nav-contact{margin-top:9px}
 }
-@media(prefers-reduced-motion:reduce){.nav .uiverse-menu-button{transition:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.nav .uiverse-menu-button,.nav .uiverse-menu-button::after{transition:none;transform:none}}
 #menu{display:none;background:transparent;border:1px solid var(--line);padding:8px 12px;font:10px var(--mono)}
 main{padding-top:70px}
 .hero{position:relative;min-height:min(900px,calc(100svh - 70px));height:850px;max-height:980px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;background:#11191d}.hero-image{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:brightness(.57) saturate(.62) contrast(1.08);transform:scale(1.025)}.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(5,8,10,.87) 0%,rgba(5,8,10,.62) 37%,rgba(5,8,10,.12) 78%),linear-gradient(0deg,rgba(5,8,10,.88),transparent 52%),linear-gradient(180deg,rgba(5,8,10,.28),transparent 25%)}.hero:after{content:"";position:absolute;inset:1.68rem;border:1px solid rgba(237,237,228,.3);pointer-events:none;z-index:-1}.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.44fr);align-items:end;gap:50px;padding:0 0 clamp(65px,9vh,115px)}.hero-copy{max-width:900px}.hero .eyebrow{display:flex;align-items:center;gap:15px;color:#d8c6a4}.hero .eyebrow:before{content:"";width:44px;height:1px;background:var(--brass)}h1{font-size:clamp(52.2px,7.47vw,111.6px);font-weight:500;letter-spacing:-.085em;line-height:.89;margin:26px 0 26px;max-width:1000px}h1 span{display:block;color:#e1ded5;font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.07em}.hero-description{max-width:590px;color:#e1e3df;font-size:16px;line-height:1.85;margin:0}.hero-actions{display:flex;align-items:center;gap:12px;margin-top:30px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:14px 18px;font-size:9px;border:1px solid rgba(240,240,232,.52);text-shadow:0 1px 10px rgba(0,0,0,.22);transition:background .3s,color .3s,border-color .3s,transform .3s}.btn:hover{transform:translateY(-3px);background:rgba(255,255,255,.1);border-color:white}.btn.primary{background:#d4c5a8;color:#111613;border-color:#d4c5a8}.btn.primary:hover{background:#eee4d1}/* From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/chilly-newt-81
