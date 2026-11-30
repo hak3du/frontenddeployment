@@ -13,61 +13,44 @@
 :root{color-scheme:dark;--bg:#080b0e;--panel:#11181e;--ink:#f1f0eb;--muted:#b4b8b7;--dim:#899392;--brass:#c5ad83;--line:rgba(231,235,230,.2);--serif:Georgia,"Times New Roman",serif;--sans:Manrope,Arial,sans-serif;--mono:"DM Mono",monospace;--ease:cubic-bezier(.2,.72,.22,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.7 var(--sans);overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 78% 20%,rgba(105,129,135,.12),transparent 36%),linear-gradient(145deg,#080b0e,#10171b 54%,#080b0e)}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{color:inherit;cursor:pointer}img{display:block;max-width:100%}.wrap{width:min(1500px,calc(100% - 88px));margin:auto}.mono,.eyebrow,.nav,.meta,.index,.tag,.caption,.footer,.project-data,.filter,.btn,.status,.api-label{font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em}.mono,.eyebrow,.index{font-size:10px;color:var(--brass)}
 #loader{position:fixed;inset:0;z-index:999;background:#080b0e;display:grid;place-items:center;transition:opacity .55s,visibility .55s}.loaded #loader{opacity:0;visibility:hidden}.loader-mark{font:10px var(--mono);letter-spacing:.3em;color:var(--brass)}.loader-line{width:190px;height:1px;background:#30383a;margin-top:16px;overflow:hidden}.loader-line i{display:block;height:100%;width:0;background:#d6c5a5;animation:load 1s .15s forwards}@keyframes load{to{width:100%}}@keyframes reveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}@keyframes lightmove{0%,100%{transform:translateX(-5%)}50%{transform:translateX(5%)}}
-.header{position:fixed;z-index:100;top:0;left:0;right:0;padding:18px 0;background:rgba(8,11,14,.72);border-bottom:1px solid rgba(231,235,230,.1);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}.head-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}.brand{display:flex;align-items:center;gap:13px;font:11px var(--mono);letter-spacing:.18em;transform:translateX(-24px)}.brand-symbol{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(197,173,131,.65);color:var(--brass);font-size:13px}.brand small{display:block;color:var(--dim);font-size:8px;margin-top:3px;letter-spacing:.12em}.brand-wordmark{display:block}.brand-clock{display:flex;align-items:center;gap:6px;margin-top:7px;color:#d0c2a5;font:8px/1.2 var(--mono);letter-spacing:.08em;white-space:nowrap;font-variant-numeric:tabular-nums}.brand-clock-separator{color:#77817d}.brand-clock-zone{color:#8f9a94;font-size:7px;letter-spacing:.12em}.nav{display:flex;align-items:center;gap:clamp(13px,2.2vw,32px)}.nav a{font-size:9px;color:#c3c8c6;transition:color .2s}.nav a:hover{color:white}.nav .nav-contact{border:1px solid rgba(197,173,131,.6);padding:10px 14px;color:var(--brass)}/* From Uiverse.io by mrhyddenn - https://uiverse.io/mrhyddenn/tricky-baboon-12
-   MIT License, Copyright (c) mrhyddenn
-   Adapted for the existing navigation links; all selectors are component-scoped. */
+.header{position:fixed;z-index:100;top:0;left:0;right:0;padding:18px 0;background:rgba(8,11,14,.72);border-bottom:1px solid rgba(231,235,230,.1);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}.head-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}.brand{display:flex;align-items:center;gap:13px;font:11px var(--mono);letter-spacing:.18em;transform:translateX(-24px)}.brand-symbol{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(197,173,131,.65);color:var(--brass);font-size:13px}.brand small{display:block;color:var(--dim);font-size:8px;margin-top:3px;letter-spacing:.12em}.brand-wordmark{display:block}.brand-clock{display:flex;align-items:center;gap:6px;margin-top:7px;color:#d0c2a5;font:8px/1.2 var(--mono);letter-spacing:.08em;white-space:nowrap;font-variant-numeric:tabular-nums}.brand-clock-separator{color:#77817d}.brand-clock-zone{color:#8f9a94;font-size:7px;letter-spacing:.12em}.nav{display:flex;align-items:center;gap:clamp(13px,2.2vw,32px)}.nav a{font-size:9px;color:#c3c8c6;transition:color .2s}.nav a:hover{color:white}.nav .nav-contact{border:1px solid rgba(197,173,131,.6);padding:10px 14px;color:var(--brass)}/* From Uiverse.io by ShrinilDhorda - https://uiverse.io/ShrinilDhorda/wicked-lionfish-83
+   MIT License, Copyright (c) ShrinilDhorda (Shrinil Dhorda)
+   Adapted for the existing static HTML navigation; selectors are scoped to menu links. */
 .nav .uiverse-menu-button{
   -moz-appearance:none;-webkit-appearance:none;appearance:none;
-  border:0;background:none;color:#c3c8c6;cursor:pointer;position:relative;
-  display:block;padding:5.12px;margin:0;text-transform:uppercase;font-weight:700;
-  font-size:14px;line-height:1.2;letter-spacing:0;transition:all .15s ease;
+  display:block;position:relative;margin:0;padding:5.12px;
+  border:0;border-radius:6px;outline:none;background:transparent;
+  color:#e7e9e5;cursor:pointer;text-transform:uppercase;font-weight:700;
+  font-size:14px;line-height:1.2;letter-spacing:0;
+  transition:background .6s,color .6s,box-shadow .6s,scale .15s;
+  box-shadow:0 0 24px rgba(105,157,148,.16);
+  -webkit-box-reflect:below 5px linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.22));
 }
-.nav .uiverse-menu-button:before,.nav .uiverse-menu-button:after{
-  content:"";display:block;position:absolute;right:0;left:0;height:calc(50% - 5px);
-  border:1px solid #7d8082;transition:all .15s ease;pointer-events:none;
-}
-.nav .uiverse-menu-button:before{top:0;border-bottom-width:0}
-.nav .uiverse-menu-button:after{bottom:0;border-top-width:0}
-.nav .uiverse-menu-button:active,.nav .uiverse-menu-button:focus{outline:none}
-.nav .uiverse-menu-button:focus-visible{outline:1px solid rgba(197,173,131,.75);outline-offset:3px}
-.nav .uiverse-menu-button:active:before,.nav .uiverse-menu-button:active:after{right:3px;left:3px}
-.nav .uiverse-menu-button:active:before{top:3px}
-.nav .uiverse-menu-button:active:after{bottom:3px}
+.nav .uiverse-menu-button:active{scale:.92}
+.nav .uiverse-menu-button:focus-visible{outline:1px solid rgba(197,173,131,.8);outline-offset:3px}
 .nav .uiverse-menu-button-lg{
-  position:relative;display:block;padding:6.4px 9.6px;color:#fff;
-  background-color:#0f1923;overflow:hidden;box-shadow:inset 0 0 0 1px transparent;
+  position:relative;display:block;overflow:hidden;border-radius:4px;
+  padding:7px 10px;background-color:#0e0e1a;color:#e7e9e5;
+  box-shadow:inset 0 0 0 1px rgba(159,196,189,.2);
 }
-.nav .uiverse-menu-button-lg:before{
-  content:"";display:block;position:absolute;top:0;left:0;width:2px;height:2px;background-color:#0f1923;
-}
-.nav .uiverse-menu-button-lg:after{
-  content:"";display:block;position:absolute;right:0;bottom:0;width:4px;height:4px;
-  background-color:#0f1923;transition:all .2s ease;
-}
-.nav .uiverse-menu-button-slide{
-  display:block;position:absolute;top:0;bottom:-1px;left:-8px;width:0;
-  background-color:#ff4655;transform:skew(-15deg);transition:all .2s ease;
-}
+.nav .uiverse-menu-button-slide{display:none}
 .nav .uiverse-menu-button-text{position:relative;white-space:nowrap}
-.nav .uiverse-menu-button:hover{color:#0f1923}
-.nav .uiverse-menu-button:hover .uiverse-menu-button-slide,
-.nav .uiverse-menu-button:focus-visible .uiverse-menu-button-slide{width:calc(100% + 15px)}
-.nav .uiverse-menu-button:hover .uiverse-menu-button-lg:after,
-.nav .uiverse-menu-button:focus-visible .uiverse-menu-button-lg:after{background-color:#fff}
-.nav .uiverse-menu-button.nav-contact{border:0;padding:5.12px;color:#c3c8c6}
-@media(max-width:1000px){
-  .nav .uiverse-menu-button{font-size:12px}
+.nav .uiverse-menu-button:hover,.nav .uiverse-menu-button:focus-visible{
+  background:linear-gradient(270deg,rgba(35,55,65,.94) 0%,rgba(105,157,148,.88) 60%,rgba(197,173,131,.82) 100%);
+  color:#101719;box-shadow:0 0 24px rgba(105,157,148,.24);
 }
+.nav .uiverse-menu-button:hover .uiverse-menu-button-lg,
+.nav .uiverse-menu-button:focus-visible .uiverse-menu-button-lg{
+  background:transparent;color:#101719;box-shadow:inset 0 0 0 1px rgba(231,235,230,.24);
+}
+.nav .uiverse-menu-button.nav-contact{border:0;padding:5.12px;color:#e7e9e5}
+@media(max-width:1000px){.nav .uiverse-menu-button{font-size:12px}}
 @media(max-width:720px){
-  .nav .uiverse-menu-button{width:100%;margin:0;padding:6.4px 4px;font-size:13px}
-  .nav .uiverse-menu-button-lg{width:100%;text-align:center;padding:7.04px 9.6px}
-  .nav .uiverse-menu-button:before,.nav .uiverse-menu-button:after{right:5px;left:5px}
+  .nav .uiverse-menu-button{width:100%;margin:0;padding:6.4px 4px;font-size:13px;-webkit-box-reflect:none}
+  .nav .uiverse-menu-button-lg{width:100%;text-align:center;padding:8px 9.6px}
   .nav .uiverse-menu-button.nav-contact{margin-top:9px}
 }
-@media(prefers-reduced-motion:reduce){
-  .nav .uiverse-menu-button,.nav .uiverse-menu-button:before,.nav .uiverse-menu-button:after,
-  .nav .uiverse-menu-button-lg:after,.nav .uiverse-menu-button-slide{transition:none}
-}
+@media(prefers-reduced-motion:reduce){.nav .uiverse-menu-button{transition:none}}
 #menu{display:none;background:transparent;border:1px solid var(--line);padding:8px 12px;font:10px var(--mono)}
 main{padding-top:70px}
 .hero{position:relative;min-height:min(900px,calc(100svh - 70px));height:850px;max-height:980px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;background:#11191d}.hero-image{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:brightness(.57) saturate(.62) contrast(1.08);transform:scale(1.025)}.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(5,8,10,.87) 0%,rgba(5,8,10,.62) 37%,rgba(5,8,10,.12) 78%),linear-gradient(0deg,rgba(5,8,10,.88),transparent 52%),linear-gradient(180deg,rgba(5,8,10,.28),transparent 25%)}.hero:after{content:"";position:absolute;inset:1.68rem;border:1px solid rgba(237,237,228,.3);pointer-events:none;z-index:-1}.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.44fr);align-items:end;gap:50px;padding:0 0 clamp(65px,9vh,115px)}.hero-copy{max-width:900px}.hero .eyebrow{display:flex;align-items:center;gap:15px;color:#d8c6a4}.hero .eyebrow:before{content:"";width:44px;height:1px;background:var(--brass)}h1{font-size:clamp(52.2px,7.47vw,111.6px);font-weight:500;letter-spacing:-.085em;line-height:.89;margin:26px 0 26px;max-width:1000px}h1 span{display:block;color:#e1ded5;font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.07em}.hero-description{max-width:590px;color:#e1e3df;font-size:16px;line-height:1.85;margin:0}.hero-actions{display:flex;align-items:center;gap:12px;margin-top:30px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:14px 18px;font-size:9px;border:1px solid rgba(240,240,232,.52);text-shadow:0 1px 10px rgba(0,0,0,.22);transition:background .3s,color .3s,border-color .3s,transform .3s}.btn:hover{transform:translateY(-3px);background:rgba(255,255,255,.1);border-color:white}.btn.primary{background:#d4c5a8;color:#111613;border-color:#d4c5a8}.btn.primary:hover{background:#eee4d1}/* From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/chilly-newt-81
@@ -165,16 +148,16 @@ main{padding-top:70px}
 @media(prefers-reduced-motion:reduce){.hero-actions .uiverse-strange-button:before,.hero-actions .uiverse-strange-button:after,.hero-actions .uiverse-glass-button:after{animation:none}}
 
 /* Corporate navigation palette: restrained slate, steel, sage and champagne; no neon glow. */
-.header .nav a{--nav-accent:#aebbc4;--nav-wash:rgba(116,139,154,.15);position:relative;border:1px solid transparent;border-radius:8px;padding:9px 11px;color:#c3c8c6;transition:color .3s,background-color .3s,border-color .3s,box-shadow .3s}
-.header .nav a:nth-child(1){--nav-accent:#aebbc4;--nav-wash:rgba(116,139,154,.16)}
-.header .nav a:nth-child(2){--nav-accent:#b7c5b4;--nav-wash:rgba(126,151,124,.16)}
-.header .nav a:nth-child(3){--nav-accent:#c5ad83;--nav-wash:rgba(197,173,131,.16)}
-.header .nav a:nth-child(4){--nav-accent:#a9bac8;--nav-wash:rgba(115,143,166,.16)}
-.header .nav a:nth-child(5){--nav-accent:#9fc4bd;--nav-wash:rgba(105,157,148,.16)}
-.header .nav a:nth-child(6){--nav-accent:#c4c0b5;--nav-wash:rgba(167,161,145,.15)}
-.header .nav a:nth-child(7){--nav-accent:#d3c09b;--nav-wash:rgba(197,173,131,.18)}
-.header .nav a:hover,.header .nav a:focus-visible{color:var(--nav-accent);background:var(--nav-wash);border-color:color-mix(in srgb,var(--nav-accent) 48%,transparent);box-shadow:inset 0 0 0 1px rgba(255,255,255,.025),0 5px 18px rgba(0,0,0,.16);outline:none}
-@media(max-width:720px){.header .nav a{padding:13px 10px}}
+.header .nav a:not(.uiverse-menu-button){--nav-accent:#aebbc4;--nav-wash:rgba(116,139,154,.15);position:relative;border:1px solid transparent;border-radius:8px;padding:9px 11px;color:#c3c8c6;transition:color .3s,background-color .3s,border-color .3s,box-shadow .3s}
+.header .nav a:not(.uiverse-menu-button):nth-child(1){--nav-accent:#aebbc4;--nav-wash:rgba(116,139,154,.16)}
+.header .nav a:not(.uiverse-menu-button):nth-child(2){--nav-accent:#b7c5b4;--nav-wash:rgba(126,151,124,.16)}
+.header .nav a:not(.uiverse-menu-button):nth-child(3){--nav-accent:#c5ad83;--nav-wash:rgba(197,173,131,.16)}
+.header .nav a:not(.uiverse-menu-button):nth-child(4){--nav-accent:#a9bac8;--nav-wash:rgba(115,143,166,.16)}
+.header .nav a:not(.uiverse-menu-button):nth-child(5){--nav-accent:#9fc4bd;--nav-wash:rgba(105,157,148,.16)}
+.header .nav a:not(.uiverse-menu-button):nth-child(6){--nav-accent:#c4c0b5;--nav-wash:rgba(167,161,145,.15)}
+.header .nav a:not(.uiverse-menu-button):nth-child(7){--nav-accent:#d3c09b;--nav-wash:rgba(197,173,131,.18)}
+.header .nav a:not(.uiverse-menu-button):hover,.header .nav a:not(.uiverse-menu-button):focus-visible{color:var(--nav-accent);background:var(--nav-wash);border-color:color-mix(in srgb,var(--nav-accent) 48%,transparent);box-shadow:inset 0 0 0 1px rgba(255,255,255,.025),0 5px 18px rgba(0,0,0,.16);outline:none}
+@media(max-width:720px){.header .nav a:not(.uiverse-menu-button){padding:13px 10px}}
 
 
 /* Desktop composition: widen the visual gap between the left and right content groups. */
