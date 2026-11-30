@@ -383,6 +383,21 @@ main{padding-top:70px}
 .hero-actions .uiverse-orbit:first-child{margin-left:52px;transform:none}
 .hero-actions .uiverse-orbit:first-child:hover,.hero-actions .uiverse-orbit:first-child:focus-visible{transform:translateY(-2px)}
 .hero-actions .uiverse-orbit:first-child:active{transform:scale(.97)}
+/* Timed teal-to-gold handoff between the two hero CTAs.
+   The orbit particles keep their existing colors and paths; the second button
+   starts half a cycle later so its motion follows the first. */
+.hero-actions .uiverse-orbit:first-child:after,
+.hero-actions .uiverse-orbit:nth-child(2):after{
+  animation:cta-glow-handoff 7s ease-in-out infinite;
+}
+.hero-actions .uiverse-orbit:nth-child(2) .uiverse-orbit-circle{
+  animation-delay:-3.5s;
+}
+.hero-actions .uiverse-orbit:nth-child(2):after{animation-delay:-3.5s}
+@keyframes cta-glow-handoff{
+  0%,100%{opacity:.22}
+  50%{opacity:.68}
+}
 @media(max-width:720px){.hero-actions .uiverse-orbit:first-child{margin-left:18px}}
 @media(prefers-reduced-motion:reduce){
   .hero-actions .uiverse-orbit:after{transition:none}
