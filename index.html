@@ -86,7 +86,7 @@ main{padding-top:70px}
 @keyframes uiverse-explore-shimmer{0%,100%{background-position:100% 50%}50%{background-position:0% 50%}}
 @media(prefers-reduced-motion:reduce){.hero-side .uiverse-explore .uiverse-explore-label{animation:none;background-position:50% 50%}.hero-side .uiverse-explore,.hero-side .uiverse-explore .uiverse-explore-icon{transition:none}}
 /* Hacker News editorial glass dispatch — scoped to the hero rail */
-.hn-dispatch{width:min(100%,340px);margin:0 0 17px -7px;padding:13px 14px 12px;border:1px solid rgba(238,235,224,.27);border-radius:3px;background:linear-gradient(135deg,rgba(238,239,232,.13),rgba(13,22,27,.36));box-shadow:0 16px 42px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.13);backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);color:#f3f0e8;overflow:hidden;position:relative}
+.hn-dispatch{width:min(100%,340px);margin:0 0 17px -7px;padding:13px 14px 12px;border:1px solid rgba(238,235,224,.27);border-radius:3px;background:linear-gradient(135deg,rgba(238,239,232,.13),rgba(13,22,27,.36));box-shadow:0 16px 42px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.13);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#f3f0e8;overflow:hidden;position:relative}
 .hn-dispatch:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,#d9c49a,rgba(217,196,154,0))}
 .hn-dispatch-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:9px;margin-bottom:9px;border-bottom:1px solid rgba(235,235,225,.17)}
 .hn-masthead{font:9px/1.2 var(--mono);letter-spacing:.17em;color:#e4d4b5;text-transform:uppercase}
@@ -450,7 +450,7 @@ main{padding-top:70px}
 <div class="hn-dispatch-head"><span class="hn-masthead">The Signal / Technology</span><span class="hn-live">Live feed</span></div>
 <div class="hn-story" id="hnStory" aria-live="polite" aria-atomic="true">
 <div class="hn-story-copy"><div class="hn-kicker" id="hnKicker">Loading the front page</div><a class="hn-story-title" id="hnTitle" href="https://news.ycombinator.com/" target="_blank" rel="noopener noreferrer">Fetching the latest stories…</a><div class="hn-story-meta" id="hnMeta">Hacker News · Top stories</div></div>
-<img class="hn-story-image" id="hnImage" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=420&q=75" alt="Abstract connected digital network" loading="eager" referrerpolicy="no-referrer">
+<img class="hn-story-image" id="hnImage" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=420&q=75" alt="Abstract connected digital network" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer">
 </div>
 <div class="hn-dispatch-foot"><span id="hnPosition">Top stories · Updating</span><a href="https://news.ycombinator.com/" target="_blank" rel="noopener noreferrer">Open Hacker News ↗</a></div>
 </section>
@@ -520,7 +520,7 @@ main{padding-top:70px}
   "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=520&q=75",
   "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=520&q=75"
  ];
- async function hnJson(path){const response=await fetch(hnBase+path,{signal:AbortSignal.timeout(9000),cache:"no-store"});if(!response.ok)throw Error("Hacker News returned "+response.status);return response.json();}
+ async function hnJson(path){const controller=new AbortController(),timeout=window.setTimeout(()=>controller.abort(),6500);try{const response=await fetch(hnBase+path,{signal:controller.signal,cache:"default"});if(!response.ok)throw Error("Hacker News returned "+response.status);return await response.json();}finally{clearTimeout(timeout);}}
  function hnAge(seconds){const minutes=Math.max(1,Math.floor((Date.now()/1000-seconds)/60));return minutes<60?minutes+"m ago":Math.floor(minutes/60)+"h ago";}
  function hnRender(index){
   if(!hnItems.length)return;
@@ -531,9 +531,9 @@ main{padding-top:70px}
    hnTitle.textContent=item.title||"Untitled Hacker News story";hnTitle.href=target;
    hnMeta.textContent=(item.score||0)+" points · "+(item.descendants||0)+" comments · "+hnAge(item.time);
    const fallback=hnFallbackImages[index%hnFallbackImages.length];
-   // thum.io supplies a visual article preview; a curated image remains as fallback.
+   // Use a lightweight local-to-page editorial image; never wait on third-party screenshot generation.
    hnImage.onerror=()=>{hnImage.onerror=null;hnImage.src=fallback;};
-   hnImage.src=item.url&&/^https?:\/\//i.test(item.url)?"https://image.thum.io/get/width/640/crop/420/noanimate/"+encodeURIComponent(item.url):fallback;
+   hnImage.src=fallback;
    hnImage.alt="Article preview for "+(item.title||"Hacker News story");
    hnPosition.textContent="TOP STORIES · "+(index+1)+" / "+hnItems.length;
    hnStory.classList.remove("is-leaving");
@@ -542,7 +542,7 @@ main{padding-top:70px}
  async function hnLoad(){
   try{
    const ids=await hnJson("/topstories.json");
-   const records=await Promise.all(ids.slice(0,14).map(id=>hnJson("/item/"+id+".json").catch(()=>null)));
+   const records=await Promise.all(ids.slice(0,5).map(id=>hnJson("/item/"+id+".json").catch(()=>null)));
    const valid=records.filter(item=>item&&!item.deleted&&!item.dead&&item.title&&(item.type==="story"||item.type==="job"));
    if(!valid.length)throw Error("No current stories were returned");
    hnItems=valid;hnIndex=0;hnRender(hnIndex);
@@ -553,7 +553,8 @@ main{padding-top:70px}
    if(!hnItems.length){hnKicker.textContent="FEED TEMPORARILY UNAVAILABLE";hnTitle.textContent="Visit Hacker News for the live front page";hnTitle.href="https://news.ycombinator.com/";hnMeta.textContent="Public feed · No sign-in required";hnPosition.textContent="LIVE FEED · RETRYING";}
   }
  }
- hnLoad();hnRefreshTimer=setInterval(hnLoad,300000);
+ // Defer non-essential news traffic until the portfolio has had time to paint.
+ window.setTimeout(()=>{hnLoad();hnRefreshTimer=setInterval(hnLoad,300000);},1400);
  if(hero&&heroImage&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!matchMedia("(pointer: coarse)").matches){hero.addEventListener("pointermove",event=>{const r=hero.getBoundingClientRect(),nx=(event.clientX-r.left)/r.width-.5,ny=(event.clientY-r.top)/r.height-.5;heroImage.style.setProperty("--hero-pan-x",(nx*-12).toFixed(1)+"px");heroImage.style.setProperty("--hero-pan-y",(ny*-9).toFixed(1)+"px");});hero.addEventListener("pointerleave",()=>{heroImage.style.setProperty("--hero-pan-x","0px");heroImage.style.setProperty("--hero-pan-y","0px");});}
  const rail=$("galleryRail"),prev=$("galleryPrev"),next=$("galleryNext");
  if(rail&&prev&&next){const step=()=>Math.max(rail.clientWidth*.72,300);prev.addEventListener("click",()=>rail.scrollBy({left:-step(),behavior:"smooth"}));next.addEventListener("click",()=>rail.scrollBy({left:step(),behavior:"smooth"}));}
