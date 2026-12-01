@@ -419,6 +419,14 @@ main{padding-top:70px}
 
 
 
+/* Keep the editorial feed aligned with the hero rail at narrow widths. */
+@media(max-width:720px){
+ .hero-side{max-width:none;width:100%;transform:none;border-left:0;padding:0;margin-top:22px}
+ .hn-dispatch{width:min(100%,390px);margin:0 0 13px;padding:11px 12px}
+ .hn-story{grid-template-columns:minmax(0,1fr) 82px;min-height:75px}
+ .hn-story-image{width:82px;height:68px}
+ .hero-side .uiverse-explore{transform:none}
+}
 </style>
 </head>
 <body>
