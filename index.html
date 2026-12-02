@@ -427,6 +427,67 @@ main{padding-top:70px}
  .hn-story-image{width:82px;height:68px}
  .hero-side .uiverse-explore{transform:none}
 }
+
+/* Layered glass card system — shared visual language across the portfolio */
+.library-grid{gap:18px;background:transparent;border:0;overflow:visible}
+.library-item{
+ isolation:isolate;overflow:visible;border:1px solid rgba(230,238,235,.19);
+ border-radius:5px;
+ background:linear-gradient(145deg,rgba(229,239,237,.105),rgba(30,43,48,.28) 48%,rgba(8,14,17,.72));
+ -webkit-backdrop-filter:blur(7px) saturate(125%);backdrop-filter:blur(7px) saturate(125%);
+ box-shadow:0 18px 42px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.15),inset 0 -1px rgba(255,255,255,.035);
+ transition:transform .35s var(--ease),border-color .35s,box-shadow .35s,background .35s;
+}
+.library-item:before{content:"";position:absolute;z-index:-1;inset:7px -7px -7px 7px;border:1px solid rgba(220,231,228,.13);border-radius:5px;background:linear-gradient(145deg,rgba(210,225,222,.055),rgba(10,17,20,.28));pointer-events:none;transition:transform .35s,border-color .35s}
+.library-item:after{z-index:0}
+.library-item:hover{transform:translateY(-5px);border-color:rgba(226,211,177,.42);background:linear-gradient(145deg,rgba(229,239,237,.15),rgba(30,43,48,.36) 48%,rgba(8,14,17,.78));box-shadow:0 25px 55px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.2)}
+.library-item:hover:before{transform:translate(3px,3px);border-color:rgba(226,211,177,.24)}
+.assurance-grid{gap:16px;border:0}
+.assurance-item{
+ position:relative;isolation:isolate;overflow:visible;padding:28px 25px 30px!important;
+ border:1px solid rgba(255,255,255,.48);border-radius:5px;
+ background:linear-gradient(145deg,rgba(255,255,255,.48),rgba(235,228,214,.2) 55%,rgba(255,255,255,.12));
+ box-shadow:0 15px 35px rgba(76,65,49,.12),inset 0 1px rgba(255,255,255,.75);
+ -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+ transition:transform .35s var(--ease),box-shadow .35s,border-color .35s;
+}
+.assurance-item:before{content:"";position:absolute;z-index:-1;inset:7px -7px -7px 7px;border:1px solid rgba(92,81,63,.18);border-radius:5px;background:rgba(255,255,255,.12);pointer-events:none;transition:transform .35s}
+.assurance-item+.assurance-item{border-left:1px solid rgba(255,255,255,.48)}
+.assurance-item:hover{transform:translateY(-5px);box-shadow:0 23px 42px rgba(76,65,49,.17),inset 0 1px rgba(255,255,255,.85)}
+.assurance-item:hover:before{transform:translate(3px,3px)}
+.reference-grid{gap:14px;border:0}
+.reference{
+ position:relative;isolation:isolate;overflow:visible;padding:21px 20px!important;
+ border:1px solid rgba(230,238,235,.16)!important;border-radius:4px;
+ background:linear-gradient(145deg,rgba(225,236,233,.09),rgba(16,25,29,.28));
+ box-shadow:0 12px 28px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.11);
+ -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+ transition:transform .3s var(--ease),border-color .3s,box-shadow .3s;
+}
+.reference:before{content:"";position:absolute;z-index:-1;inset:5px -5px -5px 5px;border:1px solid rgba(230,238,235,.1);border-radius:4px;background:rgba(220,232,229,.025);pointer-events:none;transition:transform .3s}
+.reference:hover{transform:translateY(-4px);border-color:rgba(226,211,177,.38)!important;box-shadow:0 20px 38px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.15)}
+.reference:hover:before{transform:translate(2px,2px)}
+.project-row{
+ margin:9px 0;padding:22px 20px!important;border:1px solid rgba(230,238,235,.14);border-radius:4px;
+ background:linear-gradient(110deg,rgba(225,236,233,.065),rgba(16,25,29,.16) 70%);
+ box-shadow:0 10px 25px rgba(0,0,0,.11),inset 0 1px rgba(255,255,255,.08);
+ -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+ transition:transform .3s var(--ease),border-color .3s,background .3s,box-shadow .3s;
+}
+.project-row:hover{transform:translateY(-3px);padding-left:20px!important;border-color:rgba(226,211,177,.35);background:linear-gradient(110deg,rgba(225,236,233,.11),rgba(16,25,29,.24) 70%);box-shadow:0 18px 35px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.12)}
+.hn-dispatch{border-radius:5px;box-shadow:0 15px 35px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.17),inset 0 -1px rgba(255,255,255,.04)}
+@media(max-width:720px){
+ .library-grid,.assurance-grid,.reference-grid{gap:14px}
+ .library-item{margin-right:6px}
+ .assurance-item{margin-right:6px}
+ .reference{margin-right:5px}
+ .project-row{margin:8px 0;padding:18px 15px!important}
+ .project-row:hover{padding-left:15px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .library-item,.library-item:before,.assurance-item,.assurance-item:before,.reference,.reference:before,.project-row{transition:none}
+ .library-item:hover,.assurance-item:hover,.reference:hover,.project-row:hover{transform:none}
+}
 </style>
 </head>
 <body>
