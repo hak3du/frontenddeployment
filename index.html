@@ -488,6 +488,30 @@ main{padding-top:70px}
  .library-item,.library-item:before,.assurance-item,.assurance-item:before,.reference,.reference:before,.project-row{transition:none}
  .library-item:hover,.assurance-item:hover,.reference:hover,.project-row:hover{transform:none}
 }
+
+/* Runtime performance pass: keep the visual language, remove continuous GPU-heavy work. */
+@media (prefers-reduced-motion: no-preference){
+  .hero-actions .uiverse-orbit-circle{animation:none!important;filter:blur(3px)!important;opacity:.42}
+  .hero-actions .uiverse-strange-button:before,
+  .hero-actions .uiverse-strange-button:after,
+  .hero-actions .uiverse-glass-button:after,
+  .hero-actions .uiverse-explore .uiverse-explore-label{animation:none!important}
+}
+.header{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.library-item,.assurance-item,.reference,.project-row{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important
+}
+.library-item,.assurance-item,.reference,.project-row{
+  box-shadow:0 8px 20px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.08)
+}
+.hn-dispatch{-webkit-backdrop-filter:none;backdrop-filter:none}
+@media(max-width:720px){
+  .header{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
